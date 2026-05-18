@@ -206,6 +206,8 @@ GameObject:
   - component: {fileID: 7971611729895399631}
   - component: {fileID: 266658197906937811}
   - component: {fileID: -5398097814103973688}
+  - component: {fileID: -1933770495884323770}
+  - component: {fileID: -827526780214311358}
   m_Layer: 0
   m_Name: Character_Jock_01
   m_TagString: Untagged
@@ -356,7 +358,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d40de23f8054df40b7669bcbd57f4a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.Movement.NPCMove
+--- !u!114 &-1933770495884323770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1539766096851439235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61764862198beab43a9d2d3700fb0c6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.NPCController
   target: {fileID: 0}
+--- !u!114 &-827526780214311358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1539766096851439235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d312ed49d5ac714d830b813e9c6af60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.System.Animations.AnimationController
 --- !u!1 &1595103095983528938
 GameObject:
   m_ObjectHideFlags: 0

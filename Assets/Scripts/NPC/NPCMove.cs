@@ -2,11 +2,10 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityStandardAssets.Characters.ThirdPerson;
 
-namespace VampireStudios.NPC.Movement
+namespace VampireStudios.NPC
 {
     public class NPCMove : MonoBehaviour
     {
-        [SerializeField] private Transform target;
         private NavMeshAgent agent;
         private ThirdPersonCharacter character;
         // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -22,17 +21,17 @@ namespace VampireStudios.NPC.Movement
                 if (agent.remainingDistance > agent.stoppingDistance)
                 {
                     character.Move(agent.desiredVelocity, false, false);
+                
                 }
-                else
-                {
-                    character.Move(Vector3.zero, false, false);
-            }
+                
         }
 
-        // Update is called once per frame
-        void Update()
+        public void StopMoving()
         {
-            MoveToTarget(target);
+            agent.isStopped = true;
+            character.Move(Vector3.zero, false, false);
         }
+
+
     }
 }

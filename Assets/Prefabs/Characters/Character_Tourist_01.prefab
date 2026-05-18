@@ -563,6 +563,8 @@ GameObject:
   - component: {fileID: -8631622199481781985}
   - component: {fileID: 8941732271597615015}
   - component: {fileID: 8027545786912207449}
+  - component: {fileID: 5991458924332137509}
+  - component: {fileID: -2393003317134572145}
   m_Layer: 0
   m_Name: Character_Tourist_01
   m_TagString: Untagged
@@ -713,7 +715,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d40de23f8054df40b7669bcbd57f4a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.Movement.NPCMove
+--- !u!114 &5991458924332137509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2206655545993625296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61764862198beab43a9d2d3700fb0c6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.NPCController
   target: {fileID: 0}
+--- !u!114 &-2393003317134572145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2206655545993625296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d312ed49d5ac714d830b813e9c6af60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.System.Animations.AnimationController
 --- !u!1 &2277357503003454880
 GameObject:
   m_ObjectHideFlags: 0

@@ -143,6 +143,8 @@ GameObject:
   - component: {fileID: 7686923971635362864}
   - component: {fileID: -5274525360816988845}
   - component: {fileID: -7069581825236042306}
+  - component: {fileID: 8101295454098474713}
+  - component: {fileID: 2114439792619420494}
   m_Layer: 0
   m_Name: Character_GamerGirl_01
   m_TagString: Untagged
@@ -293,7 +295,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d40de23f8054df40b7669bcbd57f4a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.Movement.NPCMove
+--- !u!114 &8101295454098474713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829633890209934389}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61764862198beab43a9d2d3700fb0c6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.NPCController
   target: {fileID: 0}
+--- !u!114 &2114439792619420494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829633890209934389}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d312ed49d5ac714d830b813e9c6af60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.System.Animations.AnimationController
 --- !u!1 &1651616567738286916
 GameObject:
   m_ObjectHideFlags: 0
