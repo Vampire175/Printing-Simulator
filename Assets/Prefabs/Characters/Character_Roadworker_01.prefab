@@ -1524,6 +1524,7 @@ GameObject:
   - component: {fileID: 6063411458369943868}
   - component: {fileID: -725066250655965373}
   - component: {fileID: -5052312549684598114}
+  - component: {fileID: -3819541421761382956}
   m_Layer: 0
   m_Name: Character_Roadworker_01
   m_TagString: Untagged
@@ -1699,6 +1700,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d312ed49d5ac714d830b813e9c6af60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.System.Animations.AnimationController
+--- !u!114 &-3819541421761382956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6818255754590851697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eb48facd52ac15409efb7d4b4e54d02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.NPCOrder
+  orderPanel: {fileID: 0}
+  filamentName: {fileID: 0}
+  filamentColor: {fileID: 0}
+  infill: {fileID: 0}
 --- !u!1 &6964396873312783706
 GameObject:
   m_ObjectHideFlags: 0

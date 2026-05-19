@@ -112,6 +112,7 @@ GameObject:
   - component: {fileID: -6833448873691129831}
   - component: {fileID: -6393892960363831597}
   - component: {fileID: -4519677742787412024}
+  - component: {fileID: 4229200237691415179}
   m_Layer: 0
   m_Name: Character_Grandma_01
   m_TagString: Untagged
@@ -287,6 +288,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d312ed49d5ac714d830b813e9c6af60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.System.Animations.AnimationController
+--- !u!114 &4229200237691415179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 788291919227456179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eb48facd52ac15409efb7d4b4e54d02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.NPCOrder
+  orderPanel: {fileID: 0}
+  filamentName: {fileID: 0}
+  filamentColor: {fileID: 0}
+  infill: {fileID: 0}
 --- !u!1 &971085602835586950
 GameObject:
   m_ObjectHideFlags: 0

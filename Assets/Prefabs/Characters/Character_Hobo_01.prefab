@@ -344,6 +344,7 @@ GameObject:
   - component: {fileID: -1657357970763791863}
   - component: {fileID: -545341610417289610}
   - component: {fileID: -8340346891849584788}
+  - component: {fileID: -7674937925633466991}
   m_Layer: 0
   m_Name: Character_Hobo_01
   m_TagString: Untagged
@@ -519,6 +520,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d312ed49d5ac714d830b813e9c6af60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.System.Animations.AnimationController
+--- !u!114 &-7674937925633466991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1856310163580176292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eb48facd52ac15409efb7d4b4e54d02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.NPCOrder
+  orderPanel: {fileID: 0}
+  filamentName: {fileID: 0}
+  filamentColor: {fileID: 0}
+  infill: {fileID: 0}
 --- !u!1 &1995554027416557274
 GameObject:
   m_ObjectHideFlags: 0

@@ -18,10 +18,12 @@ namespace VampireStudios.Player
                 if (interact == null)
                 {
                     toggle=false;
+                    return;
                 }
                 if (!interact.isInteractable)
                 {
                     toggle=false;
+                    return;
                 }
                 toggle=true;
                 

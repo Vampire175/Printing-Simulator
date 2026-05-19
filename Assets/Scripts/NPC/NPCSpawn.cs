@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System;
 using UnityEngine;
 using VampireStudios.System.Shop;
+using UnityEngine.UI;
 
 namespace VampireStudios.NPC
 {
@@ -10,7 +11,8 @@ namespace VampireStudios.NPC
         [SerializeField] private GameObject[] npcPrefabs;
         private WaitingBox[] waitingBoxes;
         private List<GameObject> waitingBoxesNO;
-
+        [SerializeField] private GameObject orderPanel;
+        [SerializeField] private Text filamentName, filamentColor, infill;
         private void Start()
         {
             waitingBoxes = FindObjectsOfType<WaitingBox>();
@@ -43,6 +45,12 @@ namespace VampireStudios.NPC
 
             GameObject npc = Instantiate(npcPrefabs[randomIndexforNPC], transform.position, Quaternion.identity);
             npc.GetComponent<NPCController>().target = targetBox.transform;
+
+            NPCOrder npcOrder = npc.GetComponent<NPCOrder>();
+            npcOrder.orderPanel = orderPanel;
+            npcOrder.filamentName = filamentName;
+            npcOrder.filamentColor = filamentColor;
+            npcOrder.infill = infill;
 
             targetBox.GetComponent<WaitingBox>().isOccupied = true;
             waitingBoxesNO.RemoveAt(0);

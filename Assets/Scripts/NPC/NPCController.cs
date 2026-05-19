@@ -1,20 +1,26 @@
 using UnityEngine;
 using VampireStudios.System.Animations;
+using VampireStudios.System.Shop;
 
 namespace VampireStudios.NPC
 {
+    
     public class NPCController : MonoBehaviour
     {
         #region Variables
         private NPCMove npcMove;
         public Transform target;
         private AnimationController animationController;
+        private NPCOrder npcOrder;
         #endregion
 
+        #region Unity Methods
         private void Start()
         {
             npcMove = GetComponent<NPCMove>();
             animationController = GetComponent<AnimationController>();
+            npcOrder=GetComponent<NPCOrder>();
+                
         }
 
         private void Update()
@@ -38,7 +44,17 @@ namespace VampireStudios.NPC
                     npcMove.StopMoving();
                 animationController.PlayNPCIdle();
                 gameObject.transform.rotation = Quaternion.Euler(0, -180, 0);
+                if (target.gameObject.GetComponent<WaitingBox>().priority != 0)
+                {
+                    //This means the NPC is waiting so we will not give them an order until they are at the front of the queue
+                }
+                else
+                {
+                    npcOrder.Order();
+                    
+                }
             }
         }
+        #endregion
     }
 }
