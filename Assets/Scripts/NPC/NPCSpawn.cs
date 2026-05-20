@@ -11,8 +11,11 @@ namespace VampireStudios.NPC
         [SerializeField] private GameObject[] npcPrefabs;
         private WaitingBox[] waitingBoxes;
         private List<GameObject> waitingBoxesNO;
-        [SerializeField] private GameObject orderPanel;
+        [SerializeField] private GameObject orderPanel, timeSliderObj;
         [SerializeField] private Text filamentName, filamentColor, infill;
+        [SerializeField] private Button acceptButton,rejectButton;
+
+
         private void Start()
         {
             waitingBoxes = FindObjectsOfType<WaitingBox>();
@@ -51,7 +54,10 @@ namespace VampireStudios.NPC
             npcOrder.filamentName = filamentName;
             npcOrder.filamentColor = filamentColor;
             npcOrder.infill = infill;
-
+            npcOrder.timeSliderObj = timeSliderObj;
+            npcOrder.timeslider = timeSliderObj.GetComponentInChildren<Slider>();
+            npcOrder.acceptButton = acceptButton;
+            npcOrder.rejectButton = rejectButton;
             targetBox.GetComponent<WaitingBox>().isOccupied = true;
             waitingBoxesNO.RemoveAt(0);
         }
