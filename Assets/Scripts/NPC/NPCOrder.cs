@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.UI;
+using CandyCoded.HapticFeedback;
+
 namespace VampireStudios.NPC
 {
     public class NPCOrder : MonoBehaviour
     {
-        [HideInInspector] public GameObject orderPanel, timeSliderObj;
+        [HideInInspector] public GameObject orderPanel, timeSliderObj, angryModePanel, happyModePanel;
         [HideInInspector] public Text filamentName, filamentColor, infill;
         private bool hasOrdered = false;
         public string orderDetails;
@@ -73,7 +75,7 @@ namespace VampireStudios.NPC
                 timeSliderObj.SetActive(true);
                 InvokeRepeating(nameof(UpdateTimeSlider), 0f, 1f);
             }
-            Invoke(nameof(AngryMode), 180f);//If the player takes more than 3 minutes to complete the order, the NPC will get angry and leave
+            Invoke(nameof(AngryMode), 2f);//If the player takes more than 3 minutes to complete the order, the NPC will get angry and leave
 
 
         }
@@ -86,6 +88,27 @@ namespace VampireStudios.NPC
         private void AngryMode()
         {
             print("NPC is angry");
+            if (standingAtPlayerDesk) {
+                angryModePanel.SetActive(true);
+                HapticFeedback.MediumFeedback();
+                Invoke(nameof(Leave), 3f);
+                
+            
+                
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
+
+        private void Leave()
+        {
+            angryModePanel.SetActive(false);
+            
+            
+            Destroy(gameObject);
+            
         }
     }
 }
