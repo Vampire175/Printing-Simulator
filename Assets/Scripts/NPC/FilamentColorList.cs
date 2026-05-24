@@ -1,6 +1,8 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.Networking;
 using UnityEngine.Rendering;
 
 namespace VampireStudios.NPC
@@ -13,15 +15,33 @@ namespace VampireStudios.NPC
 
         private void Awake()
         {
-            string colorpath = Path.Combine(Application.streamingAssetsPath, "colors.csv");
-            string[] colorcsvdata = File.ReadAllLines(colorpath);
-            filamentColors = new List<string>(colorcsvdata);
-
-            string filamentPath = Path.Combine(Application.streamingAssetsPath, "filaments.csv");
-            string[] filamentCsvData = File.ReadAllLines(filamentPath);
-            filaments = new List<string>(filamentCsvData);
+            StartCoroutine(LoadCSVFiles());
         }
-    
+
+        private IEnumerator LoadCSVFiles()
+        {
+            // Load colors.csv
+            string colorPath = Path.Combine(Application.streamingAssetsPath, "colors.csv");
+            using (UnityWebRequest colorRequest = UnityWebRequest.Get(colorPath))
+            {
+                yield return colorRequest.SendWebRequest();
+                string[] colorCsvData = colorRequest.downloadHandler.text.Split('\n');
+                filamentColors = new List<string>(colorCsvData);
+            }
+
+            // Load filaments.csv
+            string filamentPath = Path.Combine(Application.streamingAssetsPath, "filaments.csv");
+            using (UnityWebRequest filamentRequest = UnityWebRequest.Get(filamentPath))
+            {
+                yield return filamentRequest.SendWebRequest();
+                string[] filamentCsvData = filamentRequest.downloadHandler.text.Split('\n');
+                filaments = new List<string>(filamentCsvData);
+            }
+
+         
+        }
+
+
 
     }
 }
