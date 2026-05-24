@@ -3,7 +3,8 @@ using System.Collections.Generic;
 
 public enum SoundType
 {
-    Order
+    Order,
+    Angry
 }
 
 [System.Serializable]

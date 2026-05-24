@@ -2705,6 +2705,8 @@ MonoBehaviour:
   soundClips:
   - soundType: 0
     clip: {fileID: 8300000, guid: 5e35620130e92cf45867c8a7193c8324, type: 3}
+  - soundType: 1
+    clip: {fileID: 8300000, guid: e523519b5c0122d4fbf1aff59b251040, type: 3}
 --- !u!82 &1178026853
 AudioSource:
   m_ObjectHideFlags: 0
@@ -10561,8 +10563,8 @@ OcclusionArea:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3581863651586814879}
   serializedVersion: 2
-  m_Size: {x: 303.46686, y: 39.211365, z: 272.06503}
-  m_Center: {x: 135.67844, y: 19.105682, z: 121.839096}
+  m_Size: {x: 303.46686, y: 39.211365, z: 273.1214}
+  m_Center: {x: 135.67844, y: 19.105682, z: 121.31091}
   m_IsViewVolume: 1
 --- !u!23 &5220190341135939426
 MeshRenderer:

@@ -91,10 +91,11 @@ namespace VampireStudios.NPC
             if (standingAtPlayerDesk) {
                 angryModePanel.SetActive(true);
                 HapticFeedback.MediumFeedback();
+                SoundManager.PlaySound(SoundType.Angry);
+                filamentName.text = "";
+                filamentColor.text = "";
+                infill.text = "";
                 Invoke(nameof(Leave), 3f);
-                
-            
-                
             }
             else
             {
@@ -104,6 +105,7 @@ namespace VampireStudios.NPC
 
         private void Leave()
         {
+            
             angryModePanel.SetActive(false);
             
             
