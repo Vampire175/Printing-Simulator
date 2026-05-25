@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Networking;
-using UnityEngine.Rendering;
 
 namespace VampireStudios.NPC
 {
@@ -16,8 +15,9 @@ namespace VampireStudios.NPC
         private void Awake()
         {
             StartCoroutine(LoadCSVFiles());
+            
         }
-
+        
         private IEnumerator LoadCSVFiles()
         {
             // Load colors.csv
@@ -27,6 +27,7 @@ namespace VampireStudios.NPC
                 yield return colorRequest.SendWebRequest();
                 string[] colorCsvData = colorRequest.downloadHandler.text.Split('\n');
                 filamentColors = new List<string>(colorCsvData);
+                
             }
 
             // Load filaments.csv
@@ -38,7 +39,9 @@ namespace VampireStudios.NPC
                 filaments = new List<string>(filamentCsvData);
             }
 
-         
+            filamentColors.RemoveAll(color => string.IsNullOrWhiteSpace(color)); // Remove empty lines
+                filaments.RemoveAll(filament => string.IsNullOrWhiteSpace(filament)); // Remove empty lines
+
         }
 
 

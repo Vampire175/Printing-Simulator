@@ -1032,7 +1032,6 @@ Transform:
   m_Children:
   - {fileID: 4871564912341055479}
   - {fileID: 5366405979131197103}
-  - {fileID: 1558909702112747011}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!95 &8749128154973181427
@@ -1199,10 +1198,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.NPCOrder
   orderPanel: {fileID: 0}
+  timeSliderObj: {fileID: 0}
+  angryModePanel: {fileID: 0}
+  happyModePanel: {fileID: 0}
   filamentName: {fileID: 0}
   filamentColor: {fileID: 0}
   infill: {fileID: 0}
   orderDetails: 
+  timeslider: {fileID: 0}
+  acceptButton: {fileID: 0}
+  rejectButton: {fileID: 0}
 --- !u!1 &5466344932293746945
 GameObject:
   m_ObjectHideFlags: 0
@@ -1943,69 +1948,3 @@ CapsuleCollider:
   m_Height: 1.9952103
   m_Direction: 1
   m_Center: {x: 0.003931739, y: 0.965259, z: -0.031121803}
---- !u!1001 &2764204902919273290
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 4679250876236935956}
-    m_Modifications:
-    - target: {fileID: 3746486554482337097, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.285
-      objectReference: {fileID: 0}
-    - target: {fileID: 3746486554482337097, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.459
-      objectReference: {fileID: 0}
-    - target: {fileID: 3746486554482337097, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.328
-      objectReference: {fileID: 0}
-    - target: {fileID: 3746486554482337097, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3746486554482337097, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3746486554482337097, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3746486554482337097, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3746486554482337097, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 3746486554482337097, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3746486554482337097, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 6021973084410959026, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
-      propertyPath: m_Name
-      value: Pendrive
-      objectReference: {fileID: 0}
-    - target: {fileID: 6021973084410959026, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
---- !u!4 &1558909702112747011 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3746486554482337097, guid: ab6d283154d45aa4ea0b1a636c3ee4e5, type: 3}
-  m_PrefabInstance: {fileID: 2764204902919273290}
-  m_PrefabAsset: {fileID: 0}

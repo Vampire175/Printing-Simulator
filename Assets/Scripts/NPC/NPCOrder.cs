@@ -10,13 +10,13 @@ namespace VampireStudios.NPC
         [HideInInspector] public Text filamentName, filamentColor, infill;
         private bool hasOrdered = false;
         public string orderDetails;
-        private GameObject pendrive;
+      
         private bool standingAtPlayerDesk = false;
         [HideInInspector]public Slider timeslider;
         [HideInInspector]public Button acceptButton,rejectButton;
         private void Start()
         {
-            pendrive = GetComponentInChildren<Transform>().Find("Pendrive").gameObject;
+  
             acceptButton.onClick.AddListener(AcceptOrder);
         }
 
@@ -60,7 +60,7 @@ namespace VampireStudios.NPC
         {
             if (standingAtPlayerDesk)
             {
-                pendrive.SetActive(true);
+                
                 Destroy(acceptButton.gameObject);
                 Destroy(rejectButton.gameObject);
             }
