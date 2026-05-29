@@ -22,6 +22,10 @@ namespace VampireStudios.Player
             if (Physics.Raycast(ray, out RaycastHit hit, 8f) &&
                 hit.collider.GetComponent<Interact>().isInteractable)
             {
+                if(hit.collider.CompareTag("Computer"))
+                {
+                    hit.collider.GetComponent<ComputerInteract>().ToggleComputer();
+                }
             }
         }
 

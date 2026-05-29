@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 8df96ea60cfa2f444ad791ac268dc29b
+guid: 0f1f086d96b46d54ba909b8c50bf7299
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,13 +110,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Dialogue Box_0
+      name: Wallpaper_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 563
-        height: 360
+        width: 1024
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -125,8 +125,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ccdbb0ab9d8df784ba6ad2ab0f2331c7
-      internalID: -14240494
+      spriteID: db0254f9fd0b5374897d3eda3f58c143
+      internalID: -185419155
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 9efa24e49b585e647bd0d579292cb698
+    spriteID: 208dd44057edfa24eacd14f398b1f223
     internalID: 0
     vertices: []
     indices: 
@@ -145,7 +145,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Dialogue Box_0: -14240494
+      Wallpaper_0: -185419155
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
