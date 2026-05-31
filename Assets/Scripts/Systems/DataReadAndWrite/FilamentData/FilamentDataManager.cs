@@ -9,20 +9,26 @@ namespace VampireStudios.System.Data
     public class FilamentDataManager : MonoBehaviour
     {
         [SerializeField]private GameObject[] filamentsPrefab;
+        private string[] files;
+        private string data;
         private void Start()
         {
-            string[] files = Directory.GetFiles(AllPaths.filamentDirectoryPath, "*.json");
+            
             try
             {
+                files = Directory.GetFiles(AllPaths.filamentDirectoryPath, "*.json");
                 foreach (var item in files)
                 {
-                    ReadFiles.Load(item);
+                   data = ReadFiles.Load(item);
+                     
                 }
             }
-            catch(DirectoryNotFoundException ex)
+            catch(DirectoryNotFoundException)
             {
-                
+                Directory.CreateDirectory(AllPaths.filamentDirectoryPath);
+                return;
             }
+            FilamentDataInstantiator(data);
         }
 
         [ContextMenu("Save Data")]
@@ -57,13 +63,10 @@ namespace VampireStudios.System.Data
             {
                 if (item.name == filamentData.filamentName)
                 {
-                   
-                    if (filamentData.filamentColor == "Red")
-                    {
-                        
-                    }
-      
-                    //filament.GetComponent<FilamentData>().left = filamentData.left;
+                   GameObject filament = Instantiate(item);
+                     filament.GetComponent<FilamentData>().filamentName = filamentData.filamentName;
+                    filament.GetComponent<FilamentData>().filamentColor = filamentData.filamentColor;
+                        filament.GetComponent<FilamentData>().left = filamentData.left;
                 }
             }
         }

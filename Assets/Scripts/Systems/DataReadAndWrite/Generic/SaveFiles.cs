@@ -7,7 +7,6 @@ namespace VampireStudios.System.Data
 {
     public class SaveFiles : MonoBehaviour
     {
-
         public static void Save(string data,string path)
         {
             using var aes = Aes.Create();
