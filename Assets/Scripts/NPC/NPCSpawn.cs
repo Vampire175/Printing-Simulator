@@ -11,10 +11,10 @@ namespace VampireStudios.NPC
         [SerializeField] private GameObject[] npcPrefabs;
         private WaitingBox[] waitingBoxes;
         private List<GameObject> waitingBoxesNO;
-        [SerializeField] private GameObject orderPanel, timeSliderObj, angryModePanel, happyModePanel;
+        [SerializeField] private GameObject orderPanel, timeSliderObj, angryModePanel, happyModePanel, imageShowingTab;
         [SerializeField] private Text filamentName, filamentColor, infill;
         [SerializeField] private Button acceptButton,rejectButton;
-
+        [SerializeField] private Sprite[] productImagesonSlicingApp;
 
         private void Start()
         {
@@ -42,6 +42,7 @@ namespace VampireStudios.NPC
         private void Spawn()
         {
             int randomIndexforNPC = UnityEngine.Random.Range(0, npcPrefabs.Length);
+            int randomIndexforImage = UnityEngine.Random.Range(0, productImagesonSlicingApp.Length);
 
             // Always take the first box in the queue — no random
             GameObject targetBox = waitingBoxesNO[0];
@@ -60,7 +61,8 @@ namespace VampireStudios.NPC
             npcOrder.rejectButton = rejectButton;
             npcOrder.angryModePanel = angryModePanel;
             npcOrder.happyModePanel = happyModePanel;
-
+            npcOrder.imageShowingTab = imageShowingTab;
+            npcOrder.productImageonSlicingApp = productImagesonSlicingApp[randomIndexforImage];
             targetBox.GetComponent<WaitingBox>().isOccupied = true;
             waitingBoxesNO.RemoveAt(0);
         }

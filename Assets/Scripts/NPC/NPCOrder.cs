@@ -6,7 +6,7 @@ namespace VampireStudios.NPC
 {
     public class NPCOrder : MonoBehaviour
     {
-        [HideInInspector] public GameObject orderPanel, timeSliderObj, angryModePanel, happyModePanel;
+        [HideInInspector] public GameObject orderPanel, timeSliderObj, angryModePanel, happyModePanel,imageShowingTab;
         [HideInInspector] public Text filamentName, filamentColor, infill;
         private bool hasOrdered = false;
         public string orderDetails;
@@ -14,6 +14,7 @@ namespace VampireStudios.NPC
         private bool standingAtPlayerDesk = false;
         [HideInInspector]public Slider timeslider;
         [HideInInspector]public Button acceptButton,rejectButton;
+        [HideInInspector] public Sprite productImageonSlicingApp;
         private void Start()
         {
   
@@ -60,7 +61,7 @@ namespace VampireStudios.NPC
         {
             if (standingAtPlayerDesk)
             {
-                
+                imageShowingTab.GetComponent<Image>().sprite = productImageonSlicingApp;
                 Destroy(acceptButton.gameObject);
                 Destroy(rejectButton.gameObject);
             }
@@ -75,7 +76,7 @@ namespace VampireStudios.NPC
                 timeSliderObj.SetActive(true);
                 InvokeRepeating(nameof(UpdateTimeSlider), 0f, 1f);
             }
-            Invoke(nameof(AngryMode), 2f);//If the player takes more than 3 minutes to complete the order, the NPC will get angry and leave
+            Invoke(nameof(AngryMode), 180f);//If the player takes more than 3 minutes to complete the order, the NPC will get angry and leave
 
 
         }
