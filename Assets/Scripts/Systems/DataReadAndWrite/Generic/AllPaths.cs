@@ -1,16 +1,52 @@
+using System.IO;
 using System.Text;
 using UnityEngine;
 
 namespace VampireStudios.System.Data
 {
-    public class AllPaths
+    public class AllPaths : MonoBehaviour
     {
-        public static readonly string filamentDirectoryPath = Application.persistentDataPath + "/Data/Filaments/";
+        public static string dataPath
+        {
+            get
+            {
+                string path = Application.persistentDataPath + "/Data/";
+                return path;
+            }
+        }
+        public static string filamentDirectoryPath { get
+            {
+                string path = dataPath + "/FilamentData/";
+                return path;
+            }
+        }   
 
-        public static readonly string filamentInfoPath = filamentDirectoryPath + "filamentInfo.json";
-        
+        public static string filamentInfoPath { get
+            {
+                string path = filamentDirectoryPath + "filamentInfo";
+                return path;
+            }
+        }
 
-        public static readonly byte[] KEY = Encoding.UTF8.GetBytes("1234567890123456"); // 16 chars
-        public static readonly byte[] IV = Encoding.UTF8.GetBytes("abcdefghijklmnop"); // 16 chars
+        private void Start()
+        {
+            if(!Directory.Exists(dataPath)) Directory.CreateDirectory(dataPath);
+        }
+
+    
+
+        [ContextMenu("Delete All Paths")]
+        public void DeleteAllPaths()
+        {
+            if (Directory.Exists(dataPath))
+            {
+                Directory.Delete(dataPath, true);
+                Debug.Log("All paths deleted successfully.");
+            }
+            else
+            {
+                //donothing
+            }
+        }
     }
 }

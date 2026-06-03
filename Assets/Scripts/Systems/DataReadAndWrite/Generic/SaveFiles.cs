@@ -1,28 +1,33 @@
+using System;
 using System.IO;
-using System.Security.Cryptography;
-using System.Text;
+using System.Runtime.Serialization.Formatters.Binary;
 using UnityEngine;
 
-namespace VampireStudios.System.Data
+namespace VampireStudios.Systems.SaveAndReadFiles
 {
     public class SaveFiles : MonoBehaviour
     {
-        public static void Save(string data,string path)
+        public static SaveFiles instance;
+
+        private void Awake()
         {
-            using var aes = Aes.Create();
-            aes.Key = AllPaths.KEY; aes.IV = AllPaths.IV;
-            byte[] encrypted;
-            using (var ms = new MemoryStream())
-            {
-                using var cs = new CryptoStream(ms, aes.CreateEncryptor(), CryptoStreamMode.Write);
-                using var sw = new StreamWriter(cs);
-                sw.Write(data);
-                cs.FlushFinalBlock();
-                encrypted = ms.ToArray();
-            }
-            File.WriteAllBytes(path, encrypted);
+            instance = this;
         }
 
-        
+
+        public static void Save(string data, string path)
+        {
+            
+            BinaryFormatter formatter = new BinaryFormatter();
+            try {
+                FileStream stream = new FileStream(path, FileMode.Create);
+                formatter.Serialize(stream, data);
+                stream.Close();
+                //print($"Saved {data} to {path}");
+            }
+            catch (DirectoryNotFoundException)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+            }
     }
-}
+    } }

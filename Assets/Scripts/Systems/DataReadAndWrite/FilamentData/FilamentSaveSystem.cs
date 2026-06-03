@@ -1,0 +1,88 @@
+using System;
+using System.IO;
+using System.Text.RegularExpressions;
+using UnityEngine;
+using VampireStudios.Systems.SaveAndReadFiles;
+
+namespace VampireStudios.System.Data
+{
+
+    public class FilamentSaveSystem : MonoBehaviour
+    {
+        [Header("Filament Database")]
+        [SerializeField] private FilamentScriptableObject[] allFilaments;
+
+        private void Start()
+        {
+            if (!Directory.Exists(AllPaths.filamentDirectoryPath))
+            {
+                Directory.CreateDirectory(AllPaths.filamentDirectoryPath);
+            }
+
+            LoadFilaments();
+        }
+
+        [ContextMenu("Save Filaments")]
+        public void SaveFilaments()
+        {
+            #region Reset Directory
+            Directory.Delete(AllPaths.filamentDirectoryPath, recursive: true);
+            Directory.CreateDirectory(AllPaths.filamentDirectoryPath);
+            #endregion
+            GameObject[] activeFilaments = GameObject.FindGameObjectsWithTag("Filament");
+
+            for(int i=0; i<activeFilaments.Length; i++)
+            {
+                FilamentData data = activeFilaments[i].GetComponent<FilamentData>();
+                string json = JsonUtility.ToJson(data, prettyPrint: true);
+                SaveFiles.Save(json, $"{AllPaths.filamentDirectoryPath}filament_{i}.vmbin");
+            }
+
+            Debug.Log($"FilamentSaveSystem: Successfully saved {activeFilaments.Length} filaments.");
+        }
+
+
+        public void LoadFilaments()
+        {
+            string[] files = Directory.GetFiles(AllPaths.filamentDirectoryPath, "*.vmbin", SearchOption.AllDirectories);
+            int fileCount = files.Length;
+
+            for (int i = 0; i < fileCount; i++)
+            {
+                string filePath = $"{AllPaths.filamentDirectoryPath}filament_{i}.vmbin";
+
+                if (!File.Exists(filePath)) continue;
+
+                string json = ReadFiles.Load(filePath);
+
+                // 1. Extract the color string directly from the raw JSON text using a Regex match
+                string targetColor = ExtractColorFromJsonText(json);
+
+                // 2. Find the correct prefab matching that color
+                GameObject filamentPrefab = Array.Find(allFilaments, f => f.color == targetColor)?.filamentPrefab;
+
+                if (filamentPrefab != null)
+                {
+                    // 3. Instantiate the prefab first
+                    GameObject instantiatedFilament = Instantiate(filamentPrefab, Vector3.zero, Quaternion.identity);
+                    FilamentData component = instantiatedFilament.GetComponent<FilamentData>();
+
+                    // 4. Safely overwrite the newly created component with your JSON file
+                    JsonUtility.FromJsonOverwrite(json, component);
+                }
+                else
+                {
+                    Debug.LogWarning($"FilamentSaveSystem: Could not find a prefab with color '{targetColor}' in the database.");
+                }
+            }
+        }
+
+        // Helper method to grab the value of "color" straight out of the text
+        private string ExtractColorFromJsonText(string json)
+        {
+            // Looks for "color": "value" inside the text file
+            Match match = Regex.Match(json, @"""color""\s*:\s*""([^""]+)""");
+            return match.Success ? match.Groups[1].Value : string.Empty;
+        }
+    }
+}

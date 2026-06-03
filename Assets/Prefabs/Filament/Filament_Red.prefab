@@ -283,7 +283,7 @@ GameObject:
   - component: {fileID: 7656143604066752314}
   m_Layer: 0
   m_Name: Filament_Red
-  m_TagString: Untagged
+  m_TagString: Filament
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -344,7 +344,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.System.Data.FilamentData
   filamentName: 
-  filamentColor: 
+  color: Red
   left: 
 --- !u!1 &3920323733334858163
 GameObject:

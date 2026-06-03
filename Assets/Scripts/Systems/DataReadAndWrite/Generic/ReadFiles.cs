@@ -1,23 +1,46 @@
+using System;
 using System.IO;
+using System.Runtime.Serialization;
+using System.Runtime.Serialization.Formatters.Binary;
 using System.Security.Cryptography;
-using UnityEditor.Overlays;
+using System.Text;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-namespace VampireStudios.System.Data
+namespace VampireStudios.Systems.SaveAndReadFiles
 {
     public class ReadFiles : MonoBehaviour
     {
+        public static ReadFiles instance;
+
+        private void Awake()
+        {
+            instance = this;
+        }
+
+       
         public static string Load(string path)
         {
-            if (!File.Exists(path)) return null;
-            byte[] data = File.ReadAllBytes(path);
-            using var aes = Aes.Create();
-            aes.Key = AllPaths.KEY; aes.IV = AllPaths.IV;
-            using var ms = new MemoryStream(data);
-            using var cs = new CryptoStream(ms, aes.CreateDecryptor(), CryptoStreamMode.Read);
-            using var sr = new StreamReader(cs);
-            return sr.ReadToEnd();
+            try
+            {
+                BinaryFormatter formatter = new BinaryFormatter();
+                FileStream stream = new FileStream(path, FileMode.Open);
+                string data = formatter.Deserialize(stream) as string;
+                stream.Close();
+                return data;
+            }
+            catch (DirectoryNotFoundException)
+            {
+                print("File Not Found!");
+                return "";
+            }
+            catch (NullReferenceException)
+            {
+                return ""; // Wrong password or corrupted data
+            }
+            catch (SerializationException) {
+                print("Player is caught cheating!");
+                return ""; 
+            }
         }
     }
 }
