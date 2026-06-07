@@ -15,6 +15,7 @@ namespace VampireStudios.NPC
         [HideInInspector]public Slider timeslider;
         [HideInInspector]public Button acceptButton,rejectButton;
         [HideInInspector] public Sprite productImageonSlicingApp;
+        private Image image;
         private void Start()
         {
   
@@ -61,7 +62,9 @@ namespace VampireStudios.NPC
         {
             if (standingAtPlayerDesk)
             {
-                imageShowingTab.GetComponent<Image>().sprite = productImageonSlicingApp;
+                image = imageShowingTab.GetComponent<Image>();
+                image.color = Color.white;
+                image.sprite = productImageonSlicingApp;
                 Destroy(acceptButton.gameObject);
                 Destroy(rejectButton.gameObject);
             }
@@ -109,7 +112,7 @@ namespace VampireStudios.NPC
             
             angryModePanel.SetActive(false);
             
-            
+            image.color = Color.black;
             Destroy(gameObject);
             
         }
