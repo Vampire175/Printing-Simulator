@@ -1,0 +1,31 @@
+using UnityEngine;
+using VampireStudios.System.Data;
+using VampireStudios.Systems.SaveAndReadFiles;
+
+namespace VampireStudios.Systems
+{
+    public class BuyFilaments : MonoBehaviour
+    {
+        [SerializeField] private GameObject[] websiteScreens;
+        
+        public void BuyFilament()
+        {
+            foreach (var item in websiteScreens)
+            {
+                if (item.activeInHierarchy)
+                {
+                    FilamentConnector filamentConnector = item.GetComponent<FilamentConnector>();
+                    GameObject filament=filamentConnector.filamentScriptableObject.filamentPrefab;
+                    for (int i = 0; i < 20; i++)
+                    {
+                        GameObject instantiatedFilament = Instantiate(filament, new Vector3(0, 0, 0), Quaternion.identity);
+                        instantiatedFilament.GetComponent<FilamentData>().filamentName = filamentConnector.filamentScriptableObject.filamentName;
+                        instantiatedFilament.GetComponent<FilamentData>().left = "100";
+                        instantiatedFilament.GetComponent<FilamentData>().isAnythingChanged=true;
+                    }
+                }
+            }
+            FilamentSaveSystem.SaveFilaments();
+        }
+    }
+}

@@ -1,4 +1,6 @@
+
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
 using UnityEngine;
@@ -23,22 +25,29 @@ namespace VampireStudios.System.Data
         }
 
         [ContextMenu("Save Filaments")]
-        public void SaveFilaments()
+        public static void SaveFilaments()
         {
-            #region Reset Directory
-            Directory.Delete(AllPaths.filamentDirectoryPath, recursive: true);
-            Directory.CreateDirectory(AllPaths.filamentDirectoryPath);
-            #endregion
             GameObject[] activeFilaments = GameObject.FindGameObjectsWithTag("Filament");
 
-            for(int i=0; i<activeFilaments.Length; i++)
+            List<GameObject> filamentsToSave = new List<GameObject>();
+            foreach (var item in activeFilaments)
             {
-                FilamentData data = activeFilaments[i].GetComponent<FilamentData>();
-                string json = JsonUtility.ToJson(data, prettyPrint: true);
-                SaveFiles.Save(json, $"{AllPaths.filamentDirectoryPath}filament_{i}.vmbin");
+                if (item.GetComponent<FilamentData>().isAnythingChanged)
+                {
+                    filamentsToSave.Add(item);
+                }
+                else;//doNothing
             }
 
-            Debug.Log($"FilamentSaveSystem: Successfully saved {activeFilaments.Length} filaments.");
+            for (int i=0; i< filamentsToSave.Count; i++)
+            {
+                FilamentData data = filamentsToSave[i].GetComponent<FilamentData>();
+                string json = JsonUtility.ToJson(data, prettyPrint: true);
+                SaveFiles.Save(json, $"{AllPaths.filamentDirectoryPath}filament_{Directory.GetFiles(AllPaths.filamentDirectoryPath, "*.vmbin", SearchOption.AllDirectories).Length+1}.vmbin");
+                data.isAnythingChanged = false;
+            }
+
+            Debug.Log($"FilamentSaveSystem: Successfully saved {filamentsToSave.Count} filaments.");
         }
 
 

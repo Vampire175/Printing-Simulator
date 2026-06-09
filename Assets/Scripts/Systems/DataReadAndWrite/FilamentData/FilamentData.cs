@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 namespace VampireStudios.System.Data
 {
@@ -7,5 +8,8 @@ namespace VampireStudios.System.Data
         public string filamentName;
         public string color;
         public string left;
+
+        [NonSerialized]
+        public bool isAnythingChanged=false;
     }
 }
