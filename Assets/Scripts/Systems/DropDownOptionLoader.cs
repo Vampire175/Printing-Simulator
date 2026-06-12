@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using VampireStudios.NPC;
@@ -33,7 +34,8 @@ namespace VampireStudios.System.Shop
 
             if (filamentDropdown)
             {
-                dropdown.AddOptions(FilamentColorList.filaments);
+                
+                dropdown.AddOptions(FilamentColorList.filamentsForDropDown);
                 return;
             }
         }

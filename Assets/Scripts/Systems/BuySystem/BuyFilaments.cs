@@ -1,6 +1,6 @@
 using UnityEngine;
 using VampireStudios.System.Data;
-using VampireStudios.Systems.SaveAndReadFiles;
+
 
 namespace VampireStudios.Systems
 {
@@ -22,6 +22,7 @@ namespace VampireStudios.Systems
                         instantiatedFilament.GetComponent<FilamentData>().filamentName = filamentConnector.filamentScriptableObject.filamentName;
                         instantiatedFilament.GetComponent<FilamentData>().left = "100";
                         instantiatedFilament.GetComponent<FilamentData>().isAnythingChanged=true;
+                        FilamentChecker.filamentObjects.Add(instantiatedFilament.GetComponent<FilamentData>());
                     }
                 }
             }

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
 using UnityEngine;
+using VampireStudios.Systems;
 using VampireStudios.Systems.SaveAndReadFiles;
 
 namespace VampireStudios.System.Data
@@ -78,12 +79,15 @@ namespace VampireStudios.System.Data
 
                     // 4. Safely overwrite the newly created component with your JSON file
                     JsonUtility.FromJsonOverwrite(json, component);
+                    FilamentChecker.filamentObjects.Add(component);
+
                 }
                 else
                 {
                     Debug.LogWarning($"FilamentSaveSystem: Could not find a prefab with color '{targetColor}' in the database.");
                 }
             }
+
         }
 
         // Helper method to grab the value of "color" straight out of the text

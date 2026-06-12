@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -10,7 +11,7 @@ namespace VampireStudios.NPC
     {
  
         public static List<string> filamentColors;
-        public static List<string> filaments;
+        public static List<string> filaments,filamentsForDropDown;
 
         private void Awake()
         {
@@ -39,8 +40,9 @@ namespace VampireStudios.NPC
                 filaments = new List<string>(filamentCsvData);
             }
 
-            filamentColors.RemoveAll(color => string.IsNullOrWhiteSpace(color)); // Remove empty lines
-                filaments.RemoveAll(filament => string.IsNullOrWhiteSpace(filament)); // Remove empty lines
+            filamentColors.RemoveAll(color => color.Trim() == ""); // Remove empty lines
+                filaments.RemoveAll(filament => filament.Trim() == ""); // Remove empty lines
+            filamentsForDropDown=filaments.Skip(1).ToList();
 
         }
 
