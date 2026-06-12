@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c8900f46f999f04da1dac36130e1201, type: 3}
   m_Name: PLA_Green
   m_EditorClassIdentifier: Assembly-CSharp::FilamentScriptableObject
-  filamentName: PLA Basic
+  filamentName: PLA
   color: Green
   filamentPrefab: {fileID: 3625745485740089319, guid: acc145704943d0d449671117b41dc6f0, type: 3}
