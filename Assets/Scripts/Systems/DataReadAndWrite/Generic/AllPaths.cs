@@ -2,7 +2,7 @@ using System.IO;
 using System.Text;
 using UnityEngine;
 
-namespace VampireStudios.System.Data
+namespace VampireStudios.Systems.Data
 {
     public class AllPaths : MonoBehaviour
     {

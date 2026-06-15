@@ -281,6 +281,7 @@ GameObject:
   - component: {fileID: 3980053473953988164}
   - component: {fileID: 2674797938098898286}
   - component: {fileID: 7656143604066752314}
+  - component: {fileID: 3684242802469194252}
   m_Layer: 0
   m_Name: Filament_Red
   m_TagString: Filament
@@ -346,6 +347,18 @@ MonoBehaviour:
   filamentName: 
   color: Red
   left: 
+--- !u!114 &3684242802469194252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3625745485740089319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5758a59e6953d7349b2f21b8824b8e4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Systems.FilamentUpdater
 --- !u!1 &3920323733334858163
 GameObject:
   m_ObjectHideFlags: 0

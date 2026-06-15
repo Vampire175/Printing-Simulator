@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace VampireStudios.System
+namespace VampireStudios.Systems
 {
     public class ScreenController : MonoBehaviour
     {

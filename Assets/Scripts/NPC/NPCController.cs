@@ -1,6 +1,7 @@
 using UnityEngine;
-using VampireStudios.System.Animations;
-using VampireStudios.System.Shop;
+using VampireStudios.Systems.Animations;
+using VampireStudios.Systems.Shop;
+
 
 namespace VampireStudios.NPC
 {

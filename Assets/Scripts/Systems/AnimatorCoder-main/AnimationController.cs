@@ -1,7 +1,7 @@
 using SHG.AnimatorCoder;
 using UnityEngine;
 
-namespace VampireStudios.System.Animations
+namespace VampireStudios.Systems.Animations
 {
     public class AnimationController : AnimatorCoder
     {

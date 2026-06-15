@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using VampireStudios.NPC;
 
-namespace VampireStudios.System.Shop
+namespace VampireStudios.Systems.Shop
 {
     public class DropDownOptionLoader : MonoBehaviour
     {

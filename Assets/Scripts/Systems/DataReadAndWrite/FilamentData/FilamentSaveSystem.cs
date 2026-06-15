@@ -7,7 +7,7 @@ using UnityEngine;
 using VampireStudios.Systems;
 using VampireStudios.Systems.SaveAndReadFiles;
 
-namespace VampireStudios.System.Data
+namespace VampireStudios.Systems.Data
 {
 
     public class FilamentSaveSystem : MonoBehaviour

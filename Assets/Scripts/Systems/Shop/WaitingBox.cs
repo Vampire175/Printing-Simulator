@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace VampireStudios.System.Shop
+namespace VampireStudios.Systems.Shop
 {
     public class WaitingBox : MonoBehaviour
     {

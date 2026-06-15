@@ -1,7 +1,7 @@
 using UnityEngine;
 using System;
 
-namespace VampireStudios.System.Data
+namespace VampireStudios.Systems.Data
 {
     public class FilamentData : MonoBehaviour
     {

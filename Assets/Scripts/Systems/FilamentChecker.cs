@@ -1,10 +1,8 @@
-using System;
 using System.Collections.Generic;
-using System.Linq; // Required for FirstOrDefault
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using VampireStudios.System.Data;
+using VampireStudios.Systems.Data;
 
 
 namespace VampireStudios.Systems
@@ -15,19 +13,23 @@ namespace VampireStudios.Systems
         [SerializeField] private List<FilamentData> filamentDataList = new List<FilamentData>();
         [SerializeField] private TextMeshProUGUI nameText, colorText, leftText;
         [SerializeField] private Text avaibalityText;
+        [SerializeField]private Button printButton;
+        [SerializeField] private GameObject printingUI;
+        private PrintModel printModel;
         private void Awake()
         {
             // Link them when the game starts so the static list has the Inspector data
             filamentObjects = filamentDataList;
+            printModel = GetComponent<PrintModel>();
         }
 
-        private void Start()
+        public void OnTableDropdownChanged(int tableid)
         {
-            FindFilament(false);
+            bool found;
+            FindFilament(false, tableid, out found);
         }
 
-
-        public void FindFilament(bool foundFilament)
+        public void FindFilament(bool foundFilament,int tableid,out bool filamentFound)
         {
             if (!foundFilament)
             {
@@ -35,28 +37,50 @@ namespace VampireStudios.Systems
                 {
                     if(nameText.text.Trim() == filament.filamentName.Trim()&& colorText.text.Trim() == filament.color.Trim()&& int.Parse(leftText.text.Replace("%", "").Trim()) <= int.Parse(filament.left.Trim()))
                     {
-                        print("Filament Found: " + filament.filamentName.Trim());
-                        avaibalityText.text = "Available";
-                        avaibalityText.color = Color.green;
+                        if (tableid == 0)
+                        {
+                            print("Filament Found: " + filament.filamentName.Trim());
+                            avaibalityText.text = "Available";
+                            avaibalityText.color = Color.green;
+                            foundFilament = true;
+                            printButton.gameObject.SetActive(true);
+                            printButton.onClick.RemoveAllListeners(); // Clear previous listeners to avoid multiple calls
+                            printButton.onClick.AddListener(() => 
+                            {
+                                printingUI.SetActive(true);
+                                // You can also pass filament data to the printing UI here if needed
+                                printModel.Print(filament, tableid, int.Parse(leftText.text.Replace("%", "").Trim()));
+
+                            });
+                        }
+                        filamentFound = true;
                         foundFilament = true;
                         return;
                     }
 
                     else
                     {
-                                               print("Filament Not Found: " + filament.filamentName.Trim());
-                        avaibalityText.text = "Not Available";
-                        avaibalityText.color = Color.red;
-                    }
-
-                    
-                        
+                        if (tableid == 0)
+                        {
+                            print("Filament Not Found: " + filament.filamentName.Trim());
+                            avaibalityText.text = "Not Available";
+                            avaibalityText.color = Color.red;
+                            printButton.gameObject.SetActive(false);
+                        }
+                        filamentFound = false;
+                    }   
                 }
+                filamentFound = false;
             }
             else
             {
                 //donothing
+                filamentFound = false;
             }
         }
+
+        
+
+
     }
 }

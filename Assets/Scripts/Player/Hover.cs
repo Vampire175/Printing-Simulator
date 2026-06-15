@@ -5,7 +5,6 @@ namespace VampireStudios.Player
     public class Hover : MonoBehaviour
     {
         [SerializeField] private GameObject interactButton;
-        private bool toggle=false;
         // Update is called once per frame
         void Update()
         {
@@ -17,27 +16,17 @@ namespace VampireStudios.Player
                 Interact interact = hit.collider.GetComponent<Interact>();
                 if (interact == null)
                 {
-                    toggle=false;
+                    interactButton.SetActive(false);
                     return;
                 }
                 if (!interact.isInteractable)
                 {
-                    toggle=false;
+                    interactButton.SetActive(false);
                     return;
                 }
-                toggle=true;
-                
-            }
-
-
-            if(toggle)
-            {
                 interactButton.SetActive(true);
             }
-            else
-            {
-                interactButton.SetActive(false);
-            }
+
         }
     }
 }
