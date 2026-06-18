@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using CandyCoded.HapticFeedback;
+using VampireStudios.Systems;
+using VampireStudios.Player;
 
 namespace VampireStudios.NPC
 {
@@ -9,13 +11,17 @@ namespace VampireStudios.NPC
         [HideInInspector] public GameObject orderPanel, timeSliderObj, angryModePanel, happyModePanel,imageShowingTab;
         [HideInInspector] public Text filamentName, filamentColor, infill;
         private bool hasOrdered = false;
-        public string orderDetails;
+        private string orderDetails;
       
         private bool standingAtPlayerDesk = false;
         [HideInInspector]public Slider timeslider;
         [HideInInspector]public Button acceptButton,rejectButton;
         [HideInInspector] public Sprite productImageonSlicingApp;
         private Image image;
+        private GameObject cashierDesk;
+        private int currentfilamentIndex,currentFilamentColor,currentInfillindex;
+        public int imageIndex;
+        public bool orderDelivered=false;
         private void Start()
         {
   
@@ -41,6 +47,9 @@ namespace VampireStudios.NPC
                     infill.text = $"Infill:-{infillIndex}%";
                 }
 
+                currentfilamentIndex= filamentIndex;
+                currentFilamentColor = colorIndex;
+                currentInfillindex = infillIndex;
 
                 orderDetails = $"Order Details:\nFilament: {FilamentColorList.filaments[filamentIndex]}\nColor: {FilamentColorList.filamentColors[colorIndex]}\nInfill: {infillIndex}%";
             }
@@ -55,6 +64,7 @@ namespace VampireStudios.NPC
             if (collision.gameObject.CompareTag("PlayerDesk"))
             {
                 standingAtPlayerDesk = true;
+                cashierDesk = collision.gameObject;
             }
         }
 
@@ -74,6 +84,8 @@ namespace VampireStudios.NPC
 
         private void StartWaiting()
         {
+            CashCounterManager cashCounterManager = cashierDesk.GetComponent<CashCounterManager>();
+            cashCounterManager.imageIndex= imageIndex;
             if (standingAtPlayerDesk)
             {
                 timeSliderObj.SetActive(true);
@@ -115,6 +127,32 @@ namespace VampireStudios.NPC
             image.color = Color.black;
             Destroy(gameObject);
             
+        }
+
+        string CleanString(string input)
+        {
+            if (string.IsNullOrEmpty(input)) return string.Empty;
+
+            return input.ToLower()
+                        .Replace("%", "")
+                        .Replace("\r", "") // Removes Carriage Returns
+                        .Replace("\n", "") // Removes Newlines
+                        .Trim('\uFEFF', '\u200B', ' '); // Trims hidden chars AND spaces all at once at the end
+        }
+
+        private void Update()
+        {
+            if (orderDelivered)
+            {
+                if (string.Equals(CleanString(gameObject.GetComponentInChildren<ModelLogic>().orderDetailsonModel),CleanString(orderDetails)))
+                {
+                    print("Correct order delivered");
+                }
+                else
+                {
+                    print("Wrong order");
+                }
+            }
         }
     }
 }

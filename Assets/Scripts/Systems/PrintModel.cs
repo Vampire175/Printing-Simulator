@@ -1,20 +1,24 @@
 using UnityEngine;
+using VampireStudios.NPC;
+using VampireStudios.Player;
 using VampireStudios.Systems.Data;
-using System.Collections.Generic;
 
 namespace VampireStudios.Systems
 {
     public class PrintModel : MonoBehaviour
     {
-        private static int tableidGiven;
-        private static FilamentData filamentDataGiven;
-        [SerializeField] private GameObject modelReadyText;
+        private int tableidGiven;
+        private FilamentData filamentDataGiven;
+        [SerializeField] private GameObject modelReadyText,currentlyPrintingUI;
         private int infillGiven;
-        public void Print(FilamentData data,int tableid,int infill)
+        private string colorGiven,filamentNameGiven;
+      public string orderDetails;
+        [SerializeField]private GameObject[] printedObjects;
+        [SerializeField] private Transform playerHand;
+        public void Print(FilamentData data,int tableid,string filamentName,string color,int infill)
         {
             tableidGiven = tableid;
             filamentDataGiven = data;
-            infillGiven = infill;
             if (tableid == 0)
             {
                 data.gameObject.transform.localPosition= new Vector3(295.391998f, 3.13499999f, 147.110001f);
@@ -23,11 +27,14 @@ namespace VampireStudios.Systems
 
             TableDataManager.printers[tableid].isPrinting = true;
             Invoke(nameof(PrintingComplete), TableDataManager.printers[tableid].printingTime);
+            filamentNameGiven= filamentName;
+            colorGiven = color;
+            infillGiven = infill;
         }
 
         private void PrintingComplete()
         {
-            
+            orderDetails = $"Order Details:\nFilament: {filamentNameGiven}\nColor: {colorGiven}\nInfill: {infillGiven}%";
             TableDataManager.printers[tableidGiven].isPrinting = false;
             if(tableidGiven == 0)
             {
@@ -39,7 +46,43 @@ namespace VampireStudios.Systems
             int remainingFilament = int.Parse(filamentDataGiven.left.Replace("%", "").Trim());
             remainingFilament -= infillGiven;
             filamentDataGiven.left = remainingFilament.ToString();
-            
+            currentlyPrintingUI.SetActive(false);
+
+            //3d printed object instantiate
+            GameObject printedObject = Instantiate(printedObjects[TableDataManager.printers[tableidGiven].npcData.imageIndex]);
+            ModelLogic model = printedObject.GetComponent<ModelLogic>();
+            model.playerHand = playerHand;
+            #region Assigning Color
+            if (colorGiven.Trim().ToLower() == "red")
+            {
+                printedObject.GetComponent<Renderer>().material.color = Color.red;
+            }
+            if (colorGiven.Trim().ToLower() == "blue")
+            {
+                printedObject.GetComponent<Renderer>().material.color = Color.darkBlue;
+            }
+            if (colorGiven.Trim().ToLower() == "green")
+            {
+                printedObject.GetComponent<Renderer>().material.color = Color.green;
+            }
+            if (colorGiven.Trim().ToLower() == "yellow")
+            {
+                printedObject.GetComponent<Renderer>().material.color = Color.yellow;
+            }
+            if (colorGiven.Trim().ToLower() == "white")
+            {
+                printedObject.GetComponent<Renderer>().material.color = Color.white;
+            }
+            if (colorGiven.Trim().ToLower() == "grey")
+            {
+                printedObject.GetComponent<Renderer>().material.color = Color.grey;
+            }
+            if (colorGiven.Trim().ToLower() == "black")
+            {
+                printedObject.GetComponent<Renderer>().material.color = Color.black;
+            }
+            #endregion
+            model.orderDetailsonModel=orderDetails;
         }
     }
 }

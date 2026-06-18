@@ -3,6 +3,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using VampireStudios.Systems.Shop;
+using VampireStudios.Player;
 
 namespace VampireStudios.NPC
 {
@@ -64,6 +65,8 @@ namespace VampireStudios.NPC
             npcOrder.happyModePanel = happyModePanel;
             npcOrder.imageShowingTab = imageShowingTab;
             npcOrder.productImageonSlicingApp = productImagesonSlicingApp[randomIndexforModel];
+            npcOrder.imageIndex = randomIndexforModel;
+
             targetBox.GetComponent<WaitingBox>().isOccupied = true;
             waitingBoxesNO.RemoveAt(0);
         }

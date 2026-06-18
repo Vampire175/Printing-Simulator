@@ -113,9 +113,10 @@ GameObject:
   - component: {fileID: -6393892960363831597}
   - component: {fileID: -4519677742787412024}
   - component: {fileID: 4229200237691415179}
+  - component: {fileID: 4372703512675995025}
   m_Layer: 0
   m_Name: Character_Grandma_01
-  m_TagString: Untagged
+  m_TagString: Customer
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -206,9 +207,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 1
+  m_Height: 2.3665946
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.68329656, z: 0}
 --- !u!114 &-7662672894303279277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -308,11 +309,25 @@ MonoBehaviour:
   filamentName: {fileID: 0}
   filamentColor: {fileID: 0}
   infill: {fileID: 0}
-  orderDetails: 
   timeslider: {fileID: 0}
   acceptButton: {fileID: 0}
   rejectButton: {fileID: 0}
   productImageonSlicingApp: {fileID: 0}
+  imageIndex: 0
+  orderDelivered: 0
+--- !u!114 &4372703512675995025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 788291919227456179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ef990fac9d98354db81877e2ac30655, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Player.Interact
+  isInteractable: 1
 --- !u!1 &971085602835586950
 GameObject:
   m_ObjectHideFlags: 0

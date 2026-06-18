@@ -500,9 +500,10 @@ GameObject:
   - component: {fileID: -1123590641082619630}
   - component: {fileID: 3117993734162963002}
   - component: {fileID: -2900760842108051462}
+  - component: {fileID: -3154652438716191795}
   m_Layer: 0
   m_Name: Character_Biker_01
-  m_TagString: Untagged
+  m_TagString: Customer
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -593,9 +594,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 1
+  m_Height: 2.3857384
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.6928686, z: 0}
 --- !u!114 &-256131826546019805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -691,13 +692,29 @@ MonoBehaviour:
   timeSliderObj: {fileID: 0}
   angryModePanel: {fileID: 0}
   happyModePanel: {fileID: 0}
+  imageShowingTab: {fileID: 0}
   filamentName: {fileID: 0}
   filamentColor: {fileID: 0}
   infill: {fileID: 0}
-  orderDetails: 
   timeslider: {fileID: 0}
   acceptButton: {fileID: 0}
   rejectButton: {fileID: 0}
+  productImageonSlicingApp: {fileID: 0}
+  imageIndex: 0
+  orderDelivered: 0
+--- !u!114 &-3154652438716191795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2608064381318245329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ef990fac9d98354db81877e2ac30655, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Player.Interact
+  isInteractable: 1
 --- !u!1 &2724616046225363565
 GameObject:
   m_ObjectHideFlags: 0
@@ -1696,9 +1713,10 @@ GameObject:
   - component: {fileID: 2887380732530911583}
   - component: {fileID: 2835320853951860747}
   - component: {fileID: 6660643706392593386}
+  - component: {fileID: 5931081266750043554}
   m_Layer: 0
   m_Name: Character_Biker
-  m_TagString: Untagged
+  m_TagString: Customer
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1850,6 +1868,19 @@ CapsuleCollider:
   m_Height: 1.903963
   m_Direction: 1
   m_Center: {x: 0.0026874924, y: 0.9357443, z: -0.0053314823}
+--- !u!114 &5931081266750043554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8013219852950648302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ef990fac9d98354db81877e2ac30655, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Player.Interact
+  isInteractable: 1
 --- !u!1 &8053210002442192603
 GameObject:
   m_ObjectHideFlags: 0

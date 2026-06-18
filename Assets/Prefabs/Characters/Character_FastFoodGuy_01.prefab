@@ -1171,9 +1171,10 @@ GameObject:
   - component: {fileID: 5776699673055364007}
   - component: {fileID: -2285988360542152271}
   - component: {fileID: 5938193589196041887}
+  - component: {fileID: 7072154394662510487}
   m_Layer: 0
   m_Name: Character_FastFoodGuy_01
-  m_TagString: Untagged
+  m_TagString: Customer
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1264,9 +1265,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 1
+  m_Height: 2.412991
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.70649385, z: 0}
 --- !u!114 &-8824570383429943424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1362,13 +1363,29 @@ MonoBehaviour:
   timeSliderObj: {fileID: 0}
   angryModePanel: {fileID: 0}
   happyModePanel: {fileID: 0}
+  imageShowingTab: {fileID: 0}
   filamentName: {fileID: 0}
   filamentColor: {fileID: 0}
   infill: {fileID: 0}
-  orderDetails: 
   timeslider: {fileID: 0}
   acceptButton: {fileID: 0}
   rejectButton: {fileID: 0}
+  productImageonSlicingApp: {fileID: 0}
+  imageIndex: 0
+  orderDelivered: 0
+--- !u!114 &7072154394662510487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6258020063539042822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ef990fac9d98354db81877e2ac30655, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Player.Interact
+  isInteractable: 1
 --- !u!1 &6360731585330578020
 GameObject:
   m_ObjectHideFlags: 0

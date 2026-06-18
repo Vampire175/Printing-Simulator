@@ -49,7 +49,7 @@ namespace VampireStudios.Systems
                             {
                                 printingUI.SetActive(true);
                                 // You can also pass filament data to the printing UI here if needed
-                                printModel.Print(filament, tableid, int.Parse(leftText.text.Replace("%", "").Trim()));
+                                printModel.Print(filament, tableid, nameText.text.Trim(), colorText.text.Trim(), int.Parse(leftText.text.Replace("%", "").Trim()));
 
                             });
                         }

@@ -11,6 +11,8 @@ TagManager:
   - Filament
   - Envelope
   - Printer
+  - Model
+  - Customer
   layers:
   - Default
   - TransparentFX

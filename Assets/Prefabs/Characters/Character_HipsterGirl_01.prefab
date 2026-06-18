@@ -1136,9 +1136,10 @@ GameObject:
   - component: {fileID: -5412411528747771563}
   - component: {fileID: -5948107972644691668}
   - component: {fileID: -6600320863728854211}
+  - component: {fileID: 1324931100938735687}
   m_Layer: 0
   m_Name: Character_HipsterGirl_01
-  m_TagString: Untagged
+  m_TagString: Customer
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1229,9 +1230,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 1
+  m_Height: 2.3884916
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.69424474, z: 0}
 --- !u!114 &6024314116583598698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1327,13 +1328,29 @@ MonoBehaviour:
   timeSliderObj: {fileID: 0}
   angryModePanel: {fileID: 0}
   happyModePanel: {fileID: 0}
+  imageShowingTab: {fileID: 0}
   filamentName: {fileID: 0}
   filamentColor: {fileID: 0}
   infill: {fileID: 0}
-  orderDetails: 
   timeslider: {fileID: 0}
   acceptButton: {fileID: 0}
   rejectButton: {fileID: 0}
+  productImageonSlicingApp: {fileID: 0}
+  imageIndex: 0
+  orderDelivered: 0
+--- !u!114 &1324931100938735687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6969973607881731306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ef990fac9d98354db81877e2ac30655, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Player.Interact
+  isInteractable: 1
 --- !u!1 &7091672958662851639
 GameObject:
   m_ObjectHideFlags: 0
