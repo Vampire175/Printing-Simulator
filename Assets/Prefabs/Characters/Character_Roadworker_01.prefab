@@ -1526,6 +1526,7 @@ GameObject:
   - component: {fileID: -5052312549684598114}
   - component: {fileID: -3819541421761382956}
   - component: {fileID: 5338931992057107550}
+  - component: {fileID: -7315776107491650075}
   m_Layer: 0
   m_Name: Character_Roadworker_01
   m_TagString: Customer
@@ -1740,6 +1741,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Player.Interact
   isInteractable: 1
+--- !u!114 &-7315776107491650075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6818255754590851697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95b425f59db873248bad50e6eb3bb583, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.RatingSystem
+  rating: 0
+  ratingText: {fileID: 0}
 --- !u!1 &6964396873312783706
 GameObject:
   m_ObjectHideFlags: 0

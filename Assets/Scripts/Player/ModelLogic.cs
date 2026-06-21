@@ -6,6 +6,7 @@ namespace VampireStudios.Player
     {
         public Transform playerHand;
         public string orderDetailsonModel;
+        public int time, quality; 
         public void PickupModel()
         {
             gameObject.transform.position=playerHand.position;

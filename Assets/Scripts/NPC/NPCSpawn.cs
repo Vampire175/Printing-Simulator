@@ -3,7 +3,6 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using VampireStudios.Systems.Shop;
-using VampireStudios.Player;
 
 namespace VampireStudios.NPC
 {
@@ -12,12 +11,11 @@ namespace VampireStudios.NPC
         [SerializeField] private GameObject[] npcPrefabs;
         private WaitingBox[] waitingBoxes;
         private List<GameObject> waitingBoxesNO;
-        [SerializeField] private GameObject orderPanel, timeSliderObj, angryModePanel, happyModePanel, imageShowingTab;
-        [SerializeField] private Text filamentName, filamentColor, infill;
+        [SerializeField] private GameObject orderPanel, timeSliderObj, angryModePanel, happyModePanel, imageShowingTab, modelReadyText;
+        [SerializeField] private Text filamentName, filamentColor, infill,rating;
         [SerializeField] private Button acceptButton,rejectButton;
         [SerializeField] private Sprite[] productImagesonSlicingApp;
         public static int randomIndexforModel;
-
         private void Start()
         {
             waitingBoxes = FindObjectsOfType<WaitingBox>();
@@ -66,7 +64,8 @@ namespace VampireStudios.NPC
             npcOrder.imageShowingTab = imageShowingTab;
             npcOrder.productImageonSlicingApp = productImagesonSlicingApp[randomIndexforModel];
             npcOrder.imageIndex = randomIndexforModel;
-
+            npc.GetComponent<RatingSystem>().ratingText = rating;
+            npcOrder.modelReadyText = modelReadyText;
             targetBox.GetComponent<WaitingBox>().isOccupied = true;
             waitingBoxesNO.RemoveAt(0);
         }

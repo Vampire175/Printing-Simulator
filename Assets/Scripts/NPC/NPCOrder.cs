@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using CandyCoded.HapticFeedback;
 using VampireStudios.Systems;
 using VampireStudios.Player;
+using TMPro;
 
 namespace VampireStudios.NPC
 {
@@ -19,9 +20,10 @@ namespace VampireStudios.NPC
         [HideInInspector] public Sprite productImageonSlicingApp;
         private Image image;
         private GameObject cashierDesk;
-        private int currentfilamentIndex,currentFilamentColor,currentInfillindex;
+        public GameObject modelReadyText;
         public int imageIndex;
         public bool orderDelivered=false;
+
         private void Start()
         {
   
@@ -47,9 +49,6 @@ namespace VampireStudios.NPC
                     infill.text = $"Infill:-{infillIndex}%";
                 }
 
-                currentfilamentIndex= filamentIndex;
-                currentFilamentColor = colorIndex;
-                currentInfillindex = infillIndex;
 
                 orderDetails = $"Order Details:\nFilament: {FilamentColorList.filaments[filamentIndex]}\nColor: {FilamentColorList.filamentColors[colorIndex]}\nInfill: {infillIndex}%";
             }
@@ -144,13 +143,20 @@ namespace VampireStudios.NPC
         {
             if (orderDelivered)
             {
-                if (string.Equals(CleanString(gameObject.GetComponentInChildren<ModelLogic>().orderDetailsonModel),CleanString(orderDetails)))
+                if (standingAtPlayerDesk)
+                {
+                    modelReadyText.SetActive(false);
+                }
+                ModelLogic model = gameObject.GetComponentInChildren<ModelLogic>();
+                if (string.Equals(CleanString(model.orderDetailsonModel),CleanString(orderDetails)))
                 {
                     print("Correct order delivered");
+                    gameObject.GetComponentInChildren<RatingSystem>().Rate(true, model.time, model.quality);
                 }
                 else
                 {
                     print("Wrong order");
+                    gameObject.GetComponentInChildren<RatingSystem>().Rate(false, model.time, model.quality);
                 }
             }
         }

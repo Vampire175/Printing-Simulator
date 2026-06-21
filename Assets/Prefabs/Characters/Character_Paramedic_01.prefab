@@ -1015,6 +1015,7 @@ GameObject:
   - component: {fileID: -7598972931227548087}
   - component: {fileID: -6632443290085100173}
   - component: {fileID: 7526645468613088141}
+  - component: {fileID: -2197826025526484204}
   m_Layer: 0
   m_Name: Character_Paramedic_01
   m_TagString: Customer
@@ -1229,6 +1230,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Player.Interact
   isInteractable: 1
+--- !u!114 &-2197826025526484204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6011669615637014538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95b425f59db873248bad50e6eb3bb583, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.RatingSystem
+  rating: 0
+  ratingText: {fileID: 0}
 --- !u!1 &6069306139089098244
 GameObject:
   m_ObjectHideFlags: 0

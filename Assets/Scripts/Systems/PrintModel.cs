@@ -46,12 +46,15 @@ namespace VampireStudios.Systems
             int remainingFilament = int.Parse(filamentDataGiven.left.Replace("%", "").Trim());
             remainingFilament -= infillGiven;
             filamentDataGiven.left = remainingFilament.ToString();
+            filamentDataGiven.isAnythingChanged = true;
+            FilamentSaveSystem.SaveFilaments();
             currentlyPrintingUI.SetActive(false);
 
             //3d printed object instantiate
             GameObject printedObject = Instantiate(printedObjects[TableDataManager.printers[tableidGiven].npcData.imageIndex]);
             ModelLogic model = printedObject.GetComponent<ModelLogic>();
             model.playerHand = playerHand;
+
             #region Assigning Color
             if (colorGiven.Trim().ToLower() == "red")
             {
@@ -82,7 +85,11 @@ namespace VampireStudios.Systems
                 printedObject.GetComponent<Renderer>().material.color = Color.black;
             }
             #endregion
+            
             model.orderDetailsonModel=orderDetails;
+            model.quality = TableDataManager.printers[tableidGiven].printingQuality;
+            model.time = TableDataManager.printers[tableidGiven].printingTime;
+
         }
     }
 }

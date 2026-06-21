@@ -346,6 +346,7 @@ GameObject:
   - component: {fileID: -8340346891849584788}
   - component: {fileID: -7674937925633466991}
   - component: {fileID: 1716622551439748902}
+  - component: {fileID: -1669182583731618790}
   m_Layer: 0
   m_Name: Character_Hobo_01
   m_TagString: Customer
@@ -560,6 +561,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Player.Interact
   isInteractable: 1
+--- !u!114 &-1669182583731618790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1856310163580176292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95b425f59db873248bad50e6eb3bb583, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.RatingSystem
+  rating: 0
+  ratingText: {fileID: 0}
 --- !u!1 &1995554027416557274
 GameObject:
   m_ObjectHideFlags: 0

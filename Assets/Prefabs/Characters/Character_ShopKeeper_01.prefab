@@ -1332,6 +1332,7 @@ GameObject:
   - component: {fileID: -2698133868044613543}
   - component: {fileID: 2321157587250207736}
   - component: {fileID: -2483922571436676724}
+  - component: {fileID: 313077765225653273}
   m_Layer: 0
   m_Name: Character_ShopKeeper_01
   m_TagString: Customer
@@ -1546,6 +1547,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Player.Interact
   isInteractable: 1
+--- !u!114 &313077765225653273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5597357759739193736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95b425f59db873248bad50e6eb3bb583, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.RatingSystem
+  rating: 0
+  ratingText: {fileID: 0}
 --- !u!1 &5757635301307438366
 GameObject:
   m_ObjectHideFlags: 0

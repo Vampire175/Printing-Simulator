@@ -378,6 +378,7 @@ GameObject:
   - component: {fileID: -4407674104476257281}
   - component: {fileID: -4444058599738177367}
   - component: {fileID: -4420297067983740566}
+  - component: {fileID: 3757554212626761237}
   m_Layer: 0
   m_Name: Character_PunkGirl_01
   m_TagString: Customer
@@ -592,6 +593,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Player.Interact
   isInteractable: 1
+--- !u!114 &3757554212626761237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1559070536554402374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95b425f59db873248bad50e6eb3bb583, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.RatingSystem
+  rating: 0
+  ratingText: {fileID: 0}
 --- !u!1 &1865060240948421261
 GameObject:
   m_ObjectHideFlags: 0

@@ -5,7 +5,7 @@ namespace VampireStudios.Systems
     public class Printer : MonoBehaviour
     {
         [SerializeField]private GameObject npcDataObject;
-        public float printingTime = 100,printingQuality=30;
+        public int printingTime = 100,printingQuality=1;
         public bool isPrinting = false;
         public CashCounterManager npcData;
 

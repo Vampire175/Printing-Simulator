@@ -114,6 +114,7 @@ GameObject:
   - component: {fileID: -4519677742787412024}
   - component: {fileID: 4229200237691415179}
   - component: {fileID: 4372703512675995025}
+  - component: {fileID: 8475795070854202881}
   m_Layer: 0
   m_Name: Character_Grandma_01
   m_TagString: Customer
@@ -328,6 +329,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Player.Interact
   isInteractable: 1
+--- !u!114 &8475795070854202881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 788291919227456179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95b425f59db873248bad50e6eb3bb583, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.NPC.RatingSystem
+  rating: 0
+  ratingText: {fileID: 0}
 --- !u!1 &971085602835586950
 GameObject:
   m_ObjectHideFlags: 0
