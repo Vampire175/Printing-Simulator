@@ -8,16 +8,63 @@ namespace VampireStudios.NPC
 {
     public class NPCSpawn : MonoBehaviour
     {
+        [Header("NPC Settings")]
         [SerializeField] private GameObject[] npcPrefabs;
-        private List<GameObject> waitingBoxesNO = new List<GameObject>();
-        [SerializeField] private GameObject orderPanel, timeSliderObj, angryModePanel, happyModePanel, imageShowingTab, modelReadyText;
-        [SerializeField] private Text filamentName, filamentColor, infill, rating;
-        [SerializeField] private Button acceptButton, rejectButton;
         [SerializeField] private Sprite[] productImagesonSlicingApp;
         public static int randomIndexforModel;
 
-        public WaitingBox[] waitingBoxesAll;
+        [Header("UI & Reference Panels")]
+        [SerializeField] private GameObject orderPanel;
+        [SerializeField] private GameObject timeSliderObj;
+        [SerializeField] private GameObject angryModePanel;
+        [SerializeField] private GameObject happyModePanel;
+        [SerializeField] private GameObject imageShowingTab;
+        [SerializeField] private GameObject modelReadyText;
+        [SerializeField] private Text filamentName, filamentColor, infill, rating;
+        [SerializeField] private Button acceptButton, rejectButton;
 
+        [Header("Spawn Timing")]
+        public float minSpawnTime = 0.5f;
+        public float maxSpawnTime = 15.0f;
+
+        private List<GameObject> waitingBoxesNO = new List<GameObject>();
+        private WaitingBox[] waitingBoxesAll;
+        private float spawnTimer;
+        private float currentSpawnDelay;
+
+        private void Start()
+        {
+            // Calculate our first spawn delay interval
+            UpdateSpawnDelay();
+        }
+
+        private void Update()
+        {
+            if (int.Parse(rating.text) == 0)
+            {
+                Invoke(nameof(Spawn), 10f);
+            }
+            // Handle spawning with a clean deltaTime timer
+            spawnTimer += Time.deltaTime;
+            if (spawnTimer >= currentSpawnDelay)
+            {
+                Spawn();
+                spawnTimer = 0f; // Reset timer
+                UpdateSpawnDelay(); // Recalculate next delay based on rating
+            }
+        }
+
+        private void UpdateSpawnDelay()
+        {
+            if (int.TryParse(rating.text, out int currentRank))
+            {
+                currentSpawnDelay = SpawnTime(currentRank);
+            }
+            else
+            {
+                currentSpawnDelay = maxSpawnTime; // Fallback
+            }
+        }
 
         private void SearchForBoxes()
         {
@@ -32,59 +79,69 @@ namespace VampireStudios.NPC
             }
         }
 
-
         [ContextMenu("Spawn NPC")]
         public void Spawn()
         {
             SearchForBoxes();
-            if (waitingBoxesNO.Count > 0)
+
+            if (waitingBoxesNO.Count <= 0)
             {
-                int randomIndexforNPC = Random.Range(0, npcPrefabs.Length);
-                randomIndexforModel = Random.Range(0, productImagesonSlicingApp.Length);
-
-
-                GameObject targetBox = waitingBoxesNO[Random.Range(0, waitingBoxesNO.Count)];
-                targetBox.GetComponent<WaitingBox>().isOccupied = true;
-                GameObject npc = Instantiate(npcPrefabs[randomIndexforNPC], transform.position, Quaternion.identity);
-                npc.GetComponent<NPCController>().target = targetBox.transform;
-
-                NPCOrder npcOrder = npc.GetComponent<NPCOrder>();
-                npcOrder.orderPanel = orderPanel;
-                npcOrder.filamentName = filamentName;
-                npcOrder.filamentColor = filamentColor;
-                npcOrder.infill = infill;
-                npcOrder.timeSliderObj = timeSliderObj;
-                npcOrder.timeslider = timeSliderObj.GetComponentInChildren<Slider>();
-                npcOrder.acceptButton = acceptButton;
-                npcOrder.rejectButton = rejectButton;
-                npcOrder.angryModePanel = angryModePanel;
-                npcOrder.happyModePanel = happyModePanel;
-                npcOrder.imageShowingTab = imageShowingTab;
-                npcOrder.productImageonSlicingApp = productImagesonSlicingApp[randomIndexforModel];
-                npcOrder.imageIndex = randomIndexforModel;
-                npc.GetComponent<RatingSystem>().ratingText = rating;
-                npcOrder.modelReadyText = modelReadyText;
-                NavMeshAgent npcNav = npc.GetComponent<NavMeshAgent>();
-
-                if (!npcNav.pathPending)
-                {
-                    if (npcNav.remainingDistance <= npcNav.stoppingDistance)
-                    {
-                        if (!npcNav.hasPath || npcNav.velocity.sqrMagnitude == 0f)
-                        {
-                            
-                            print("Ordered");
-                            npcOrder.waitingBox = targetBox;
-                            npcOrder.Order();
-                        }
-                    }
-                }
+                Debug.Log("No empty waiting boxes available.");
+                return;
             }
 
-            else
-            {
-                print("Customers are present");
-            }
+            int randomIndexforNPC = Random.Range(0, npcPrefabs.Length);
+            randomIndexforModel = Random.Range(0, productImagesonSlicingApp.Length);
+
+            // Select and occupy a random empty box
+            GameObject targetBox = waitingBoxesNO[Random.Range(0, waitingBoxesNO.Count)];
+            targetBox.GetComponent<WaitingBox>().isOccupied = true;
+
+            // Spawn the NPC
+            GameObject npc = Instantiate(npcPrefabs[randomIndexforNPC], transform.position, Quaternion.identity);
+
+            // Set up the movement target
+            npc.GetComponent<NPCController>().target = targetBox.transform;
+
+            // Pass down UI data to the NPC's order script
+            NPCOrder npcOrder = npc.GetComponent<NPCOrder>();
+            npcOrder.orderPanel = orderPanel;
+            npcOrder.filamentName = filamentName;
+            npcOrder.filamentColor = filamentColor;
+            npcOrder.infill = infill;
+            npcOrder.timeSliderObj = timeSliderObj;
+            npcOrder.timeslider = timeSliderObj.GetComponentInChildren<Slider>();
+            npcOrder.acceptButton = acceptButton;
+            npcOrder.rejectButton = rejectButton;
+            npcOrder.angryModePanel = angryModePanel;
+            npcOrder.happyModePanel = happyModePanel;
+            npcOrder.imageShowingTab = imageShowingTab;
+            npcOrder.productImageonSlicingApp = productImagesonSlicingApp[randomIndexforModel];
+            npcOrder.imageIndex = randomIndexforModel;
+            npcOrder.modelReadyText = modelReadyText;
+            npcOrder.waitingBox = targetBox;
+
+            npc.GetComponent<RatingSystem>().ratingText = rating;
+
+            // NOTE: The NavMesh checking logic should be handled inside the NPCController script 
+            // when it actually detects it has reached 'targetBox.transform'.
+        }
+
+        private float SpawnTime(int rank)
+        {
+            // Clamp the rank so it never exceeds your max score or drops below 0
+            float clampedRank = Mathf.Clamp((float)rank, 0f, 108000f);
+
+            // Normalize the score to a 0.0 to 1.0 range
+            float normalizedRank = clampedRank / 108000f;
+
+            // Control how aggressive the curve drops. 
+            // A value of 3.0 means it drops quickly at first, then slows down.
+            float curveSharpness = 3.0f;
+            float decayFactor = Mathf.Exp(-normalizedRank * curveSharpness);
+
+            // This smoothly transitions from maxSpawnTime down toward minSpawnTime
+            return minSpawnTime + (maxSpawnTime - minSpawnTime) * decayFactor;
         }
     }
 }

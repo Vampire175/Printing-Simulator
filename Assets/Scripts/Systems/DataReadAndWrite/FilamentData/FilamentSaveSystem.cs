@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
 using UnityEngine;
-using VampireStudios.Systems;
 using VampireStudios.Systems.SaveAndReadFiles;
 
 namespace VampireStudios.Systems.Data
@@ -22,6 +21,10 @@ namespace VampireStudios.Systems.Data
                 Directory.CreateDirectory(AllPaths.filamentDirectoryPath);
             }
 
+            if (!File.Exists(AllPaths.filamentCount + ".vmbin"))
+            {
+                SaveFiles.Save("0", $"{AllPaths.filamentCount}.vmbin");
+            }
             LoadFilaments();
         }
 
@@ -45,6 +48,8 @@ namespace VampireStudios.Systems.Data
                 FilamentData data = filamentsToSave[i].GetComponent<FilamentData>();
                 string json = JsonUtility.ToJson(data, prettyPrint: true);
                 SaveFiles.Save(json, $"{AllPaths.filamentDirectoryPath}filament_{Directory.GetFiles(AllPaths.filamentDirectoryPath, "*.vmbin", SearchOption.AllDirectories).Length+1}.vmbin");
+
+                SaveFiles.Save(Directory.GetFiles(AllPaths.filamentDirectoryPath, "*.vmbin", SearchOption.AllDirectories).Length.ToString(), $"{AllPaths.filamentCount}.vmbin");
                 data.isAnythingChanged = false;
             }
 
@@ -54,8 +59,8 @@ namespace VampireStudios.Systems.Data
 
         public void LoadFilaments()
         {
-            string[] files = Directory.GetFiles(AllPaths.filamentDirectoryPath, "*.vmbin", SearchOption.AllDirectories);
-            int fileCount = files.Length;
+            
+            int fileCount = int.Parse(ReadFiles.Load($"{AllPaths.filamentCount}.vmbin"));
 
             for (int i = 0; i < fileCount; i++)
             {

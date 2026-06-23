@@ -28,6 +28,15 @@ namespace VampireStudios.Systems.Data
             }
         }
 
+        public static string filamentCount
+        {
+            get
+            {
+                string path = dataPath + "filamentCount";
+                return path;
+            }
+        }
+
         private void Start()
         {
             if(!Directory.Exists(dataPath)) Directory.CreateDirectory(dataPath);

@@ -58,7 +58,10 @@ namespace VampireStudios.NPC
             #endregion
 
             
-
+            if(int.Parse(ratingText.text) >= 0)
+            {
+                rating = 0;
+            }
             
 
             ratingText.text = $"{int.Parse(ratingText.text)+rating}";
