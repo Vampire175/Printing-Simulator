@@ -1,6 +1,6 @@
 using System.Collections.Generic;
-using System;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.UI;
 using VampireStudios.Systems.Shop;
 
@@ -9,65 +9,82 @@ namespace VampireStudios.NPC
     public class NPCSpawn : MonoBehaviour
     {
         [SerializeField] private GameObject[] npcPrefabs;
-        private WaitingBox[] waitingBoxes;
-        private List<GameObject> waitingBoxesNO;
+        private List<GameObject> waitingBoxesNO = new List<GameObject>();
         [SerializeField] private GameObject orderPanel, timeSliderObj, angryModePanel, happyModePanel, imageShowingTab, modelReadyText;
-        [SerializeField] private Text filamentName, filamentColor, infill,rating;
-        [SerializeField] private Button acceptButton,rejectButton;
+        [SerializeField] private Text filamentName, filamentColor, infill, rating;
+        [SerializeField] private Button acceptButton, rejectButton;
         [SerializeField] private Sprite[] productImagesonSlicingApp;
         public static int randomIndexforModel;
-        private void Start()
+
+        public WaitingBox[] waitingBoxesAll;
+
+
+        private void SearchForBoxes()
         {
-            waitingBoxes = FindObjectsOfType<WaitingBox>();
-
-            // Sort boxes by their priority field so queue order is predictable
-            Array.Sort(waitingBoxes, (a, b) => a.priority.CompareTo(b.priority));
-
-            waitingBoxesNO = new List<GameObject>();
-            for (int i = 0; i < waitingBoxes.Length; i++)
+            waitingBoxesAll = FindObjectsByType<WaitingBox>(FindObjectsSortMode.None);
+            waitingBoxesNO.Clear();
+            foreach (var item in waitingBoxesAll)
             {
-                if (!waitingBoxes[i].isOccupied)
+                if (!item.isOccupied)
                 {
-                    waitingBoxesNO.Add(waitingBoxes[i].gameObject);
+                    waitingBoxesNO.Add(item.gameObject);
                 }
-            }
-
-            if (waitingBoxesNO.Count > 0)
-            {
-                Spawn();
             }
         }
 
+
         [ContextMenu("Spawn NPC")]
-        private void Spawn()
+        public void Spawn()
         {
-            int randomIndexforNPC = UnityEngine.Random.Range(0, npcPrefabs.Length);
-            randomIndexforModel = UnityEngine.Random.Range(0, productImagesonSlicingApp.Length);
+            SearchForBoxes();
+            if (waitingBoxesNO.Count > 0)
+            {
+                int randomIndexforNPC = Random.Range(0, npcPrefabs.Length);
+                randomIndexforModel = Random.Range(0, productImagesonSlicingApp.Length);
 
-            // Always take the first box in the queue — no random
-            GameObject targetBox = waitingBoxesNO[0];
 
-            GameObject npc = Instantiate(npcPrefabs[randomIndexforNPC], transform.position, Quaternion.identity);
-            npc.GetComponent<NPCController>().target = targetBox.transform;
+                GameObject targetBox = waitingBoxesNO[Random.Range(0, waitingBoxesNO.Count)];
+                targetBox.GetComponent<WaitingBox>().isOccupied = true;
+                GameObject npc = Instantiate(npcPrefabs[randomIndexforNPC], transform.position, Quaternion.identity);
+                npc.GetComponent<NPCController>().target = targetBox.transform;
 
-            NPCOrder npcOrder = npc.GetComponent<NPCOrder>();
-            npcOrder.orderPanel = orderPanel;
-            npcOrder.filamentName = filamentName;
-            npcOrder.filamentColor = filamentColor;
-            npcOrder.infill = infill;
-            npcOrder.timeSliderObj = timeSliderObj;
-            npcOrder.timeslider = timeSliderObj.GetComponentInChildren<Slider>();
-            npcOrder.acceptButton = acceptButton;
-            npcOrder.rejectButton = rejectButton;
-            npcOrder.angryModePanel = angryModePanel;
-            npcOrder.happyModePanel = happyModePanel;
-            npcOrder.imageShowingTab = imageShowingTab;
-            npcOrder.productImageonSlicingApp = productImagesonSlicingApp[randomIndexforModel];
-            npcOrder.imageIndex = randomIndexforModel;
-            npc.GetComponent<RatingSystem>().ratingText = rating;
-            npcOrder.modelReadyText = modelReadyText;
-            targetBox.GetComponent<WaitingBox>().isOccupied = true;
-            waitingBoxesNO.RemoveAt(0);
+                NPCOrder npcOrder = npc.GetComponent<NPCOrder>();
+                npcOrder.orderPanel = orderPanel;
+                npcOrder.filamentName = filamentName;
+                npcOrder.filamentColor = filamentColor;
+                npcOrder.infill = infill;
+                npcOrder.timeSliderObj = timeSliderObj;
+                npcOrder.timeslider = timeSliderObj.GetComponentInChildren<Slider>();
+                npcOrder.acceptButton = acceptButton;
+                npcOrder.rejectButton = rejectButton;
+                npcOrder.angryModePanel = angryModePanel;
+                npcOrder.happyModePanel = happyModePanel;
+                npcOrder.imageShowingTab = imageShowingTab;
+                npcOrder.productImageonSlicingApp = productImagesonSlicingApp[randomIndexforModel];
+                npcOrder.imageIndex = randomIndexforModel;
+                npc.GetComponent<RatingSystem>().ratingText = rating;
+                npcOrder.modelReadyText = modelReadyText;
+                NavMeshAgent npcNav = npc.GetComponent<NavMeshAgent>();
+
+                if (!npcNav.pathPending)
+                {
+                    if (npcNav.remainingDistance <= npcNav.stoppingDistance)
+                    {
+                        if (!npcNav.hasPath || npcNav.velocity.sqrMagnitude == 0f)
+                        {
+                            
+                            print("Ordered");
+                            npcOrder.waitingBox = targetBox;
+                            npcOrder.Order();
+                        }
+                    }
+                }
+            }
+
+            else
+            {
+                print("Customers are present");
+            }
         }
     }
 }

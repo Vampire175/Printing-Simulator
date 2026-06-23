@@ -4,6 +4,7 @@ using CandyCoded.HapticFeedback;
 using VampireStudios.Systems;
 using VampireStudios.Player;
 using TMPro;
+using VampireStudios.Systems.Shop;
 
 namespace VampireStudios.NPC
 {
@@ -19,11 +20,11 @@ namespace VampireStudios.NPC
         [HideInInspector]public Button acceptButton,rejectButton;
         [HideInInspector] public Sprite productImageonSlicingApp;
         private Image image;
-        private GameObject cashierDesk;
         public GameObject modelReadyText;
         public int imageIndex;
         public bool orderDelivered=false;
-
+        public int waitingBoxPriority;
+        public GameObject waitingBox;
         private void Start()
         {
   
@@ -40,30 +41,25 @@ namespace VampireStudios.NPC
                 int colorIndex = Random.Range(0, FilamentColorList.filamentColors.Count);
                 int infillIndex = Random.Range(0, 101);
 
-                if (standingAtPlayerDesk)
+                if (waitingBox.GetComponent<WaitingBox>().priority==0)
                 {
+                    standingAtPlayerDesk = true;
                     SoundManager.PlaySound(SoundType.Order);
                     orderPanel.SetActive(true);
                     filamentName.text = $"Filament:-{FilamentColorList.filaments[filamentIndex]}";
                     filamentColor.text = $"Color:-{FilamentColorList.filamentColors[colorIndex]}";
                     infill.text = $"Infill:-{infillIndex}%";
+                    acceptButton.gameObject.SetActive(true);
+                    rejectButton.gameObject.SetActive(true);
                 }
 
 
                 orderDetails = $"Order Details:\nFilament: {FilamentColorList.filaments[filamentIndex]}\nColor: {FilamentColorList.filamentColors[colorIndex]}\nInfill: {infillIndex}%";
+                
             }
             else
             {
                 //donothing
-            }
-        }
-
-        private void OnCollisionEnter(Collision collision)
-        {
-            if (collision.gameObject.CompareTag("PlayerDesk"))
-            {
-                standingAtPlayerDesk = true;
-                cashierDesk = collision.gameObject;
             }
         }
 
@@ -74,8 +70,8 @@ namespace VampireStudios.NPC
                 image = imageShowingTab.GetComponent<Image>();
                 image.color = Color.white;
                 image.sprite = productImageonSlicingApp;
-                Destroy(acceptButton.gameObject);
-                Destroy(rejectButton.gameObject);
+                acceptButton.gameObject.SetActive(false);
+                rejectButton.gameObject.SetActive(false);
             }
             StartWaiting();
 
@@ -83,10 +79,11 @@ namespace VampireStudios.NPC
 
         private void StartWaiting()
         {
-            CashCounterManager cashCounterManager = cashierDesk.GetComponent<CashCounterManager>();
-            cashCounterManager.imageIndex= imageIndex;
+            
             if (standingAtPlayerDesk)
             {
+                CashCounterManager cashCounterManager = waitingBox.GetComponent<CashCounterManager>();
+                cashCounterManager.imageIndex = imageIndex;
                 timeSliderObj.SetActive(true);
                 InvokeRepeating(nameof(UpdateTimeSlider), 0f, 1f);
             }
@@ -143,6 +140,11 @@ namespace VampireStudios.NPC
         {
             if (orderDelivered)
             {
+                timeSliderObj.GetComponentInChildren<Slider>().value = timeSliderObj.GetComponentInChildren<Slider>().maxValue;
+                timeSliderObj.SetActive(false);
+                filamentName.text = "";
+                filamentColor.text = "";
+                infill.text = "";
                 if (standingAtPlayerDesk)
                 {
                     modelReadyText.SetActive(false);
@@ -151,13 +153,15 @@ namespace VampireStudios.NPC
                 if (string.Equals(CleanString(model.orderDetailsonModel),CleanString(orderDetails)))
                 {
                     print("Correct order delivered");
-                    gameObject.GetComponentInChildren<RatingSystem>().Rate(true, model.time, model.quality);
+                    gameObject.GetComponent<RatingSystem>().Rate(true, model.time, model.quality);
+
                 }
                 else
                 {
                     print("Wrong order");
-                    gameObject.GetComponentInChildren<RatingSystem>().Rate(false, model.time, model.quality);
+                    gameObject.GetComponent<RatingSystem>().Rate(false, model.time, model.quality);
                 }
+                waitingBox.GetComponent<WaitingBox>().isOccupied = false;
             }
         }
     }
