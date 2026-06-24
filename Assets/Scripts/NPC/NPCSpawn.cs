@@ -24,14 +24,14 @@ namespace VampireStudios.NPC
         [SerializeField] private Button acceptButton, rejectButton;
 
         [Header("Spawn Timing")]
-        public float minSpawnTime = 0.5f;
-        public float maxSpawnTime = 15.0f;
+        public float minSpawnTime = 4f;
+        public float maxSpawnTime = 60f;
 
         private List<GameObject> waitingBoxesNO = new List<GameObject>();
         private WaitingBox[] waitingBoxesAll;
         private float spawnTimer;
         private float currentSpawnDelay;
-
+        private bool firstCustomerSpawned=false;
         private void Start()
         {
             // Calculate our first spawn delay interval
@@ -40,11 +40,18 @@ namespace VampireStudios.NPC
 
         private void Update()
         {
-            if (int.Parse(rating.text) == 0)
+
+            if (int.Parse(rating.text) == 0 && !firstCustomerSpawned)
             {
                 Invoke(nameof(Spawn), 10f);
+                firstCustomerSpawned = true;
+
+                // Reset the main timer to 0 so it starts ticking ONLY after the first spawn
+                spawnTimer = 0f;
+                return; 
             }
-            // Handle spawning with a clean deltaTime timer
+
+         
             spawnTimer += Time.deltaTime;
             if (spawnTimer >= currentSpawnDelay)
             {

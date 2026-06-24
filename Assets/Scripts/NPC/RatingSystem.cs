@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.UI;
+using VampireStudios.Systems.SaveAndReadFiles;
 
 
 namespace VampireStudios.NPC
@@ -61,6 +62,8 @@ namespace VampireStudios.NPC
             
 
             ratingText.text = $"{int.Parse(ratingText.text)+rating}";
+            RatingSaveManager.instance.SaveRating();
+
             Destroy(gameObject);
         }
     }

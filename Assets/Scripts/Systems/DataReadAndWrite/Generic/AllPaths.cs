@@ -37,6 +37,24 @@ namespace VampireStudios.Systems.Data
             }
         }
 
+        public static string playerDirectoryPath
+        {
+            get
+            {
+                string path = dataPath + "/Player/";
+                return path;
+            }
+        }
+
+        public static string ratingPath
+        {
+            get
+            {
+                string path = playerDirectoryPath + "rating";
+                return path;
+            }
+        }
+
         private void Start()
         {
             if(!Directory.Exists(dataPath)) Directory.CreateDirectory(dataPath);
