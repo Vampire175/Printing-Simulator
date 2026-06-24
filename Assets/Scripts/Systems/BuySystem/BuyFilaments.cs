@@ -16,14 +16,11 @@ namespace VampireStudios.Systems
                 {
                     FilamentConnector filamentConnector = item.GetComponent<FilamentConnector>();
                     GameObject filament=filamentConnector.filamentScriptableObject.filamentPrefab;
-                    for (int i = 0; i < 20; i++)
-                    {
-                        GameObject instantiatedFilament = Instantiate(filament, new Vector3(0, 0, 0), Quaternion.identity);
-                        instantiatedFilament.GetComponent<FilamentData>().filamentName = filamentConnector.filamentScriptableObject.filamentName;
-                        instantiatedFilament.GetComponent<FilamentData>().left = "100";
-                        instantiatedFilament.GetComponent<FilamentData>().isAnythingChanged=true;
-                        FilamentChecker.filamentObjects.Add(instantiatedFilament.GetComponent<FilamentData>());
-                    }
+                    GameObject instantiatedFilament = Instantiate(filament, new Vector3(0, 0, 0), Quaternion.identity);
+                    instantiatedFilament.GetComponent<FilamentData>().filamentName = filamentConnector.filamentScriptableObject.filamentName;
+                    instantiatedFilament.GetComponent<FilamentData>().left = "2000";
+                    instantiatedFilament.GetComponent<FilamentData>().isAnythingChanged = true;
+                    FilamentChecker.filamentObjects.Add(instantiatedFilament.GetComponent<FilamentData>());
                 }
             }
             FilamentSaveSystem.SaveFilaments();
