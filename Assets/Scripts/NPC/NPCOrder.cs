@@ -10,24 +10,24 @@ namespace VampireStudios.NPC
 {
     public class NPCOrder : MonoBehaviour
     {
-        [HideInInspector] public GameObject orderPanel, timeSliderObj, angryModePanel, happyModePanel,imageShowingTab;
+        [HideInInspector] public GameObject orderPanel, timeSliderObj, angryModePanel, happyModePanel, imageShowingTab;
         [HideInInspector] public Text filamentName, filamentColor, infill;
         private bool hasOrdered = false;
         private string orderDetails;
-      
+        private string rawFilamentName;
         private bool standingAtPlayerDesk = false;
-        [HideInInspector]public Slider timeslider;
-        [HideInInspector]public Button acceptButton,rejectButton;
+        [HideInInspector] public Slider timeslider;
+        [HideInInspector] public Button acceptButton, rejectButton;
         [HideInInspector] public Sprite productImageonSlicingApp;
         private Image image;
         public GameObject modelReadyText;
         public int imageIndex;
-        public bool orderDelivered=false;
+        public bool orderDelivered = false;
         public int waitingBoxPriority;
         public GameObject waitingBox;
+        private int infillIndex;
         private void Start()
         {
-  
             acceptButton.onClick.AddListener(AcceptOrder);
         }
 
@@ -39,27 +39,23 @@ namespace VampireStudios.NPC
 
                 int filamentIndex = Random.Range(0, FilamentColorList.filaments.Count);
                 int colorIndex = Random.Range(0, FilamentColorList.filamentColors.Count);
-                int infillIndex = Random.Range(0, 101);
+                infillIndex = Random.Range(0, 101);
 
-                if (waitingBox.GetComponent<WaitingBox>().priority==0)
+                rawFilamentName = FilamentColorList.filaments[filamentIndex];
+
+                if (waitingBox.GetComponent<WaitingBox>().priority == 0)
                 {
                     standingAtPlayerDesk = true;
                     SoundManager.PlaySound(SoundType.Order);
                     orderPanel.SetActive(true);
-                    filamentName.text = $"Filament:-{FilamentColorList.filaments[filamentIndex]}";
+                    filamentName.text = $"Filament:-{rawFilamentName}";
                     filamentColor.text = $"Color:-{FilamentColorList.filamentColors[colorIndex]}";
                     infill.text = $"Infill:-{infillIndex}%";
                     acceptButton.gameObject.SetActive(true);
                     rejectButton.gameObject.SetActive(true);
                 }
 
-
-                orderDetails = $"Order Details:\nFilament: {FilamentColorList.filaments[filamentIndex]}\nColor: {FilamentColorList.filamentColors[colorIndex]}\nInfill: {infillIndex}%";
-                
-            }
-            else
-            {
-                //donothing
+                orderDetails = $"Order Details:\nFilament: {rawFilamentName}\nColor: {FilamentColorList.filamentColors[colorIndex]}\nInfill: {infillIndex}%";
             }
         }
 
@@ -74,12 +70,10 @@ namespace VampireStudios.NPC
                 rejectButton.gameObject.SetActive(false);
             }
             StartWaiting();
-
         }
 
         private void StartWaiting()
         {
-            
             if (standingAtPlayerDesk)
             {
                 CashCounterManager cashCounterManager = waitingBox.GetComponent<CashCounterManager>();
@@ -87,9 +81,7 @@ namespace VampireStudios.NPC
                 timeSliderObj.SetActive(true);
                 InvokeRepeating(nameof(UpdateTimeSlider), 0f, 1f);
             }
-            Invoke(nameof(AngryMode), 180f);//If the player takes more than 3 minutes to complete the order, the NPC will get angry and leave
-
-
+            Invoke(nameof(AngryMode), 180f);
         }
 
         private void UpdateTimeSlider()
@@ -100,7 +92,8 @@ namespace VampireStudios.NPC
         private void AngryMode()
         {
             print("NPC is angry");
-            if (standingAtPlayerDesk) {
+            if (standingAtPlayerDesk)
+            {
                 angryModePanel.SetActive(true);
                 HapticFeedback.MediumFeedback();
                 SoundManager.PlaySound(SoundType.Angry);
@@ -117,50 +110,53 @@ namespace VampireStudios.NPC
 
         private void Leave()
         {
-            
             angryModePanel.SetActive(false);
-            
             image.color = Color.black;
             Destroy(gameObject);
-            
         }
 
         string CleanString(string input)
         {
             if (string.IsNullOrEmpty(input)) return string.Empty;
 
-            return input.ToLower()
+            return input
                         .Replace("%", "")
-                        .Replace("\r", "") // Removes Carriage Returns
-                        .Replace("\n", "") // Removes Newlines
-                        .Trim('\uFEFF', '\u200B', ' '); // Trims hidden chars AND spaces all at once at the end
+                        .Replace("\r", "")
+                        .Replace("\n", "")
+                        .Trim('\uFEFF', '\u200B', ' ');
         }
 
         private void Update()
         {
             if (orderDelivered)
             {
+                orderDelivered = false;
+
+                
                 timeSliderObj.GetComponentInChildren<Slider>().value = timeSliderObj.GetComponentInChildren<Slider>().maxValue;
                 timeSliderObj.SetActive(false);
                 filamentName.text = "";
                 filamentColor.text = "";
                 infill.text = "";
+
                 if (standingAtPlayerDesk)
                 {
                     modelReadyText.SetActive(false);
                 }
+
                 ModelLogic model = gameObject.GetComponentInChildren<ModelLogic>();
-                if (string.Equals(CleanString(model.orderDetailsonModel),CleanString(orderDetails)))
+                if (string.Equals(CleanString(model.orderDetailsonModel.ToLower()), CleanString(orderDetails.ToLower())))
                 {
                     print("Correct order delivered");
                     gameObject.GetComponent<RatingSystem>().Rate(true, model.time, model.quality);
-
+                    CurrencySystem.UpdateCoins(PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex);
                 }
                 else
                 {
                     print("Wrong order");
                     gameObject.GetComponent<RatingSystem>().Rate(false, model.time, model.quality);
                 }
+
                 waitingBox.GetComponent<WaitingBox>().isOccupied = false;
             }
         }

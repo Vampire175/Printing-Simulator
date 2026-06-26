@@ -21,6 +21,7 @@ namespace VampireStudios.Systems
                     instantiatedFilament.GetComponent<FilamentData>().left = "2000";
                     instantiatedFilament.GetComponent<FilamentData>().isAnythingChanged = true;
                     FilamentChecker.filamentObjects.Add(instantiatedFilament.GetComponent<FilamentData>());
+                    CurrencySystem.UpdateCoins(-30);//This is for example a filament costs $30
                 }
             }
             FilamentSaveSystem.SaveFilaments();

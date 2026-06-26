@@ -55,6 +55,17 @@ namespace VampireStudios.Systems.Data
             }
         }
 
+        public static string storeData
+        {
+            get
+            {
+                string path = dataPath + "/Store/";
+                return path;
+            }
+        }
+
+        
+
         private void Start()
         {
             if(!Directory.Exists(dataPath)) Directory.CreateDirectory(dataPath);
