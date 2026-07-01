@@ -100,7 +100,8 @@ namespace VampireStudios.NPC
                 filamentName.text = "";
                 filamentColor.text = "";
                 infill.text = "";
-                Invoke(nameof(Leave), 3f);
+                transform.Find("Bad Experience").gameObject.SetActive(true);
+                Invoke(nameof(Leave), 10f);
             }
             else
             {
@@ -111,6 +112,7 @@ namespace VampireStudios.NPC
         private void Leave()
         {
             angryModePanel.SetActive(false);
+            happyModePanel.SetActive(false);
             image.color = Color.black;
             Destroy(gameObject);
         }
@@ -150,11 +152,22 @@ namespace VampireStudios.NPC
                     print("Correct order delivered");
                     gameObject.GetComponent<RatingSystem>().Rate(true, model.time, model.quality);
                     CurrencySystem.UpdateCoins(PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex);
+                    if (standingAtPlayerDesk)
+                    {
+                        happyModePanel.SetActive(true);
+                        transform.Find("Good Experience").gameObject.SetActive(true);
+                        SoundManager.PlaySound(SoundType.Happy);
+                        Invoke(nameof(Leave), 5f);
+                    }
                 }
                 else
                 {
                     print("Wrong order");
                     gameObject.GetComponent<RatingSystem>().Rate(false, model.time, model.quality);
+                    AngryMode();
+
+                    print($"Given order details {CleanString(orderDetails.ToLower())}");
+                    print($"Order details on model {CleanString(model.orderDetailsonModel.ToLower())}");
                 }
 
                 waitingBox.GetComponent<WaitingBox>().isOccupied = false;

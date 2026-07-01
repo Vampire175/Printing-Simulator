@@ -63,8 +63,6 @@ namespace VampireStudios.NPC
 
             ratingText.text = $"{int.Parse(ratingText.text)+rating}";
             RatingSaveManager.instance.SaveRating();
-
-            Destroy(gameObject);
         }
     }
 }
