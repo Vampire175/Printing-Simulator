@@ -1,7 +1,6 @@
 using UnityEngine;
+using UnityEngine.AI;
 using VampireStudios.Systems.Animations;
-using VampireStudios.Systems.Shop;
-
 
 namespace VampireStudios.NPC
 {
@@ -21,7 +20,6 @@ namespace VampireStudios.NPC
             npcMove = GetComponent<NPCMove>();
             animationController = GetComponent<AnimationController>();
             npcOrder=GetComponent<NPCOrder>();
-                
         }
 
         private void Update()
@@ -34,27 +32,20 @@ namespace VampireStudios.NPC
 
         private void OnCollisionEnter(Collision collision)
         {
-            if(collision.gameObject.CompareTag("ShopDoor"))
+            if (collision.gameObject.CompareTag("ShopDoor"))
             {
                 gameObject.transform.localPosition = new Vector3(299.6f, 0.39f, 156.62f);//Swap the npc in shop
-                npcMove.MoveToTarget(target);   
+                npcMove.MoveToTarget(target);
             }
 
-            if (collision.gameObject == target.gameObject)
+            if (collision.gameObject.CompareTag("PlayerDesk") || collision.gameObject.CompareTag("WaitingBox"))
             {
-                    npcMove.StopMoving();
+                npcMove.StopMoving();
                 animationController.PlayNPCIdle();
                 gameObject.transform.rotation = Quaternion.Euler(0, -180, 0);
-                if (target.gameObject.GetComponent<WaitingBox>().priority != 0)
-                {
-                    //This means the NPC is waiting so we will not give them an order until they are at the front of the queue
-                }
-                else
-                {
-                    npcOrder.Order();
-                    
-                }
+                npcOrder.Order();
             }
+
         }
         #endregion
     }

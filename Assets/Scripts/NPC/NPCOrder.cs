@@ -25,7 +25,7 @@ namespace VampireStudios.NPC
         public bool orderDelivered = false;
         public int waitingBoxPriority;
         public GameObject waitingBox;
-        private int infillIndex;
+        private int infillIndex,colorIndex;
         private void Start()
         {
             acceptButton.onClick.AddListener(AcceptOrder);
@@ -35,11 +35,12 @@ namespace VampireStudios.NPC
         {
             if (!hasOrdered)
             {
+               
                 hasOrdered = true;
 
                 int filamentIndex = Random.Range(0, FilamentColorList.filaments.Count);
-                int colorIndex = Random.Range(0, FilamentColorList.filamentColors.Count);
-                infillIndex = Random.Range(0, 101);
+                colorIndex = Random.Range(0, FilamentColorList.filamentColors.Count);
+                infillIndex = Random.Range(1, 101);
 
                 rawFilamentName = FilamentColorList.filaments[filamentIndex];
 
@@ -54,8 +55,12 @@ namespace VampireStudios.NPC
                     acceptButton.gameObject.SetActive(true);
                     rejectButton.gameObject.SetActive(true);
                 }
-
-                orderDetails = $"Order Details:\nFilament: {rawFilamentName}\nColor: {FilamentColorList.filamentColors[colorIndex]}\nInfill: {infillIndex}%";
+                else
+                {
+                    waitingBox.GetComponent<WaitingBox>().assignedWorker.TakeOrder(rawFilamentName, FilamentColorList.filamentColors[colorIndex], infillIndex, this);
+                }
+                    orderDetails = $"Order Details:\nFilament: {rawFilamentName}\nColor: {FilamentColorList.filamentColors[colorIndex]}\nInfill: {infillIndex}%";
+                waitingBox.GetComponent<WaitingBox>().isOccupied=true;
             }
         }
 
@@ -69,7 +74,7 @@ namespace VampireStudios.NPC
                 acceptButton.gameObject.SetActive(false);
                 rejectButton.gameObject.SetActive(false);
             }
-            StartWaiting();
+                StartWaiting();
         }
 
         private void StartWaiting()
@@ -81,7 +86,7 @@ namespace VampireStudios.NPC
                 timeSliderObj.SetActive(true);
                 InvokeRepeating(nameof(UpdateTimeSlider), 0f, 1f);
             }
-            Invoke(nameof(AngryMode), 180f);
+                Invoke(nameof(AngryMode), 180f);
         }
 
         private void UpdateTimeSlider()
@@ -172,6 +177,12 @@ namespace VampireStudios.NPC
 
                 waitingBox.GetComponent<WaitingBox>().isOccupied = false;
             }
+        }
+
+        public void RejectOrder()
+        {
+            waitingBox.GetComponent<WaitingBox>().isOccupied = false;
+            Destroy(gameObject);
         }
     }
 }

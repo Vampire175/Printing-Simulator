@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
+using VampireStudios.Player;
 using VampireStudios.Systems.Shop;
 
 namespace VampireStudios.NPC
@@ -103,9 +104,14 @@ namespace VampireStudios.NPC
             // Select and occupy a random empty box
             GameObject targetBox = waitingBoxesNO[Random.Range(0, waitingBoxesNO.Count)];
             targetBox.GetComponent<WaitingBox>().isOccupied = true;
-
+            
             // Spawn the NPC
             GameObject npc = Instantiate(npcPrefabs[randomIndexforNPC], transform.position, Quaternion.identity);
+
+            if (targetBox.GetComponent<WaitingBox>().priority > 0)
+            {
+                npc.GetComponent<Interact>().isInteractable = false;
+            }
 
             // Set up the movement target
             npc.GetComponent<NPCController>().target = targetBox.transform;

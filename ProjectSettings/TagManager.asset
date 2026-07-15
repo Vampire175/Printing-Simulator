@@ -13,6 +13,7 @@ TagManager:
   - Printer
   - Model
   - Customer
+  - WaitingBox
   layers:
   - Default
   - TransparentFX
