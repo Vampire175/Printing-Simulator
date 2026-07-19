@@ -138,16 +138,14 @@ namespace VampireStudios.NPC
             {
                 orderDelivered = false;
 
-                
-                timeSliderObj.GetComponentInChildren<Slider>().value = timeSliderObj.GetComponentInChildren<Slider>().maxValue;
-                timeSliderObj.SetActive(false);
-                filamentName.text = "";
-                filamentColor.text = "";
-                infill.text = "";
-
                 if (standingAtPlayerDesk)
                 {
                     modelReadyText.SetActive(false);
+                    timeSliderObj.GetComponentInChildren<Slider>().value = timeSliderObj.GetComponentInChildren<Slider>().maxValue;
+                    timeSliderObj.SetActive(false);
+                    filamentName.text = "";
+                    filamentColor.text = "";
+                    infill.text = "";
                 }
 
                 ModelLogic model = gameObject.GetComponentInChildren<ModelLogic>();
@@ -162,6 +160,11 @@ namespace VampireStudios.NPC
                         transform.Find("Good Experience").gameObject.SetActive(true);
                         SoundManager.PlaySound(SoundType.Happy);
                         Invoke(nameof(Leave), 5f);
+                    }
+                    else
+                    {
+                        Destroy(gameObject);
+                        waitingBox.GetComponent<WaitingBox>().isOccupied = false;
                     }
                 }
                 else
@@ -181,6 +184,14 @@ namespace VampireStudios.NPC
 
         public void RejectOrder()
         {
+            if (standingAtPlayerDesk)
+            {
+                filamentName.text = "";
+                filamentColor.text = "";
+                infill.text = "";
+                acceptButton.gameObject.SetActive(false);
+                rejectButton.gameObject.SetActive(false);
+            }
             waitingBox.GetComponent<WaitingBox>().isOccupied = false;
             Destroy(gameObject);
         }

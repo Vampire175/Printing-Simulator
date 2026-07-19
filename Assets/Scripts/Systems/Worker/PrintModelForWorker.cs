@@ -36,6 +36,7 @@ namespace VampireStudios.Systems.Worker
         printer.isPrinting = false;
         print("Printing done");
             worker.printingDone = true;
+            FilamentSaveSystem.SaveFilaments();
         return printedModel;
     }
 }
