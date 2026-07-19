@@ -7,7 +7,7 @@ namespace VampireStudios.Systems.Data
     {
         public string filamentName;
         public string color;
-        public string left;
+        public int left;
 
         [NonSerialized]
         public bool isAnythingChanged=false;

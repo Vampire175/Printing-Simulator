@@ -26,10 +26,7 @@ namespace VampireStudios.NPC
         public int waitingBoxPriority;
         public GameObject waitingBox;
         private int infillIndex,colorIndex;
-        private void Start()
-        {
-            acceptButton.onClick.AddListener(AcceptOrder);
-        }
+
 
         public void Order()
         {
@@ -54,6 +51,8 @@ namespace VampireStudios.NPC
                     infill.text = $"Infill:-{infillIndex}%";
                     acceptButton.gameObject.SetActive(true);
                     rejectButton.gameObject.SetActive(true);
+                    acceptButton.onClick.AddListener(AcceptOrder);
+                    rejectButton.onClick.AddListener(RejectOrder);
                 }
                 else
                 {
@@ -124,13 +123,13 @@ namespace VampireStudios.NPC
 
         string CleanString(string input)
         {
-            if (string.IsNullOrEmpty(input)) return string.Empty;
-
             return input
                         .Replace("%", "")
                         .Replace("\r", "")
                         .Replace("\n", "")
-                        .Trim('\uFEFF', '\u200B', ' ');
+                        .Replace("\uFEFF", "")
+                        .Replace("\u200B", "")
+                        .Trim();
         }
 
         private void Update()
@@ -176,6 +175,7 @@ namespace VampireStudios.NPC
                 }
 
                 waitingBox.GetComponent<WaitingBox>().isOccupied = false;
+             
             }
         }
 

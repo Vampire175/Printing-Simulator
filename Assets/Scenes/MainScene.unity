@@ -19415,6 +19415,7 @@ Terrain:
   m_AllowAutoConnect: 1
   m_EnableHeightmapRayTracing: 1
   m_EnableTreesAndDetailsRayTracing: 0
+  m_EnableHeightmapLODFrustumCulling: 1
   m_TreeMotionVectorModeOverride: 3
 --- !u!114 &1183618390
 MonoBehaviour:
@@ -34126,12 +34127,12 @@ Transform:
   m_GameObject: {fileID: 7750736652281528615}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 167.89833, y: 0.5699, z: 4.3999934}
-  m_LocalScale: {x: 1.2045387, y: 2.1399, z: 1.4721}
+  m_LocalPosition: {x: -1.3785748, y: 0.32712606, z: -0.09758466}
+  m_LocalScale: {x: 0.6914127, y: 1.2283158, z: 0.84499454}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3961101154018059311}
-  m_Father: {fileID: 7555112893585216374}
+  m_Father: {fileID: 8612912404023721578}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &204052192170677897
 MeshFilter:
@@ -42256,6 +42257,7 @@ GameObject:
   - component: {fileID: 6652336145498948646}
   - component: {fileID: 8612912404023721580}
   - component: {fileID: 8612912404023721579}
+  - component: {fileID: 8612912404023721581}
   m_Layer: 0
   m_Name: Character_FastFoodGuy_01
   m_TagString: Customer
@@ -45701,7 +45703,6 @@ Transform:
   - {fileID: 1321465898170099392}
   - {fileID: 7720823526565992764}
   - {fileID: 2440696787099745864}
-  - {fileID: 192112066533063041}
   - {fileID: 8371547269543132792}
   - {fileID: 8612912404023721578}
   m_Father: {fileID: 0}
@@ -46960,6 +46961,7 @@ Transform:
   - {fileID: 6839501389474405624}
   - {fileID: 8430466784563264784}
   - {fileID: 3543671635705629663}
+  - {fileID: 192112066533063041}
   m_Father: {fileID: 7555112893585216374}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8612912404023721579
@@ -46974,6 +46976,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52cb1321ef3cbd444a9df8cdcc1c01fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  printingDone: 0
+  printedFilamentName: 
+  printedColor: 
+  printedInfill: 0
 --- !u!114 &8612912404023721580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46994,6 +47000,18 @@ MonoBehaviour:
   m_MoveSpeedMultiplier: 1
   m_AnimSpeedMultiplier: 1
   m_GroundCheckDistance: 0.82
+--- !u!114 &8612912404023721581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4875356163829578654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e23ce851ff885448ae0a387233064f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!4 &8615750357085400344
 Transform:
   m_ObjectHideFlags: 0

@@ -12,6 +12,7 @@ namespace VampireStudios.Systems.Worker
         public bool printingDone;
         public string printedFilamentName, printedColor;
         public int printedInfill;
+        private GameObject printedModel;
         void Start()
         {
             character = GetComponent<ThirdPersonCharacter>();
@@ -20,30 +21,51 @@ namespace VampireStudios.Systems.Worker
 
         string CleanString(string input)
         {
-            if (string.IsNullOrEmpty(input)) return string.Empty;
-
             return input
                         .Replace("%", "")
                         .Replace("\r", "")
                         .Replace("\n", "")
-                        .Trim('\uFEFF', '\u200B', ' ').ToLower();
+                        .Replace("\uFEFF", "")
+                        .Replace("\u200B", "")
+                        .Trim();
         }
 
         public void TakeOrder(string filamentName,string color, int infill,NPCOrder npc)
         {
             customer= npc;
-            FilamentChecker.instance.FindFilament(true, 0, out bool filamentFound, out FilamentData filamentData, CleanString(filamentName), CleanString(color), infill);
+            FilamentChecker.instance.FindFilament(false, 1, out bool filamentFound, out FilamentData filamentData, CleanString(filamentName), CleanString(color), infill);
+            print("Checking filament");
             if (filamentFound == true) {
                 //Accept order and start printing
                 customer.AcceptOrder();
 
-                
+                StartPrint(filamentData, CleanString(filamentName), CleanString(color), infill);
+
+
+                print("Printing started");
             }
             else
             {
                 //Reject order if filament not found
                 customer.RejectOrder();
             }
+        }
+
+        private void Update()
+        {
+            if (printingDone)
+            {
+                printedModel.transform.SetParent(customer.transform);
+                customer.orderDelivered = true;
+                printingDone = false;
+            }
+
+        }
+
+        private async void StartPrint(FilamentData filamentData, string filamentName, string color, int infill)
+        {
+            printedModel = await GetComponent<PrintModelForWorker>().StartPrintingAsync(filamentData, CleanString(filamentName), CleanString(color), infill,this);
+            
         }
     }
 }

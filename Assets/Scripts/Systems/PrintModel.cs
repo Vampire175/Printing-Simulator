@@ -47,9 +47,9 @@ namespace VampireStudios.Systems
                 filamentDataGiven.gameObject.transform.localRotation = Quaternion.identity;
                 modelReadyText.SetActive(true);
             }
-            int remainingFilament = int.Parse(filamentDataGiven.left.Replace("%", "").Trim());
+            int remainingFilament = int.Parse(filamentDataGiven.left.ToString().Replace("%", "").Trim());
             remainingFilament -= infillGiven;
-            filamentDataGiven.left = remainingFilament.ToString();
+            filamentDataGiven.left = remainingFilament;
             filamentDataGiven.isAnythingChanged = true;
             FilamentSaveSystem.SaveFilaments();
             currentlyPrintingUI.SetActive(false);

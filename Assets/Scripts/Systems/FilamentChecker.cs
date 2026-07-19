@@ -30,7 +30,7 @@ namespace VampireStudios.Systems
             FindFilament(false, tableid, out found, out data);
         }
 
-        public void FindFilament(bool foundFilament, int tableid,out bool filamentFound,out FilamentData filamentData, string filamnentName = null, string color = null, int infill = 0)
+        public void FindFilament(bool foundFilament, int tableid, out bool filamentFound, out FilamentData filamentData, string filamnentName = null, string color = null, int infill = 0)
         {
             filamentFound = false; // default so all code paths have it assigned (e.g. empty list)
             filamentData = null; // default so all code paths have it assigned
@@ -41,9 +41,16 @@ namespace VampireStudios.Systems
                 {
                     if (tableid == 0)
                     {
-                        if (nameText.text.Trim() == filament.filamentName.Trim() && colorText.text.Trim() == filament.color.Trim() && int.Parse(leftText.text.Replace("%", "").Trim()) <= int.Parse(filament.left.Trim()))
+                        string uiName = nameText.text.Trim();
+                        string uiColor = colorText.text.Trim();
+                        int uiLeft = int.Parse(leftText.text.Replace("%", "").Trim());
+                        string filName = filament.filamentName.Trim();
+                        string filColor = filament.color.Trim();
+                        int filLeft = int.Parse(filament.left.ToString().Trim());
+
+                        if (uiName == filName && uiColor == filColor && uiLeft <= filLeft)
                         {
-                            print("Filament Found: " + filament.filamentName.Trim());
+                            
                             avaibalityText.text = "Available";
                             avaibalityText.color = Color.green;
                             foundFilament = true;
@@ -53,7 +60,7 @@ namespace VampireStudios.Systems
                             {
                                 printingUI.SetActive(true);
                                 // You can also pass filament data to the printing UI here if needed
-                                printModel.Print(filament, tableid, nameText.text.Trim(), colorText.text.Trim(), int.Parse(leftText.text.Replace("%", "").Trim()));
+                                printModel.Print(filament, tableid, uiName, uiColor, uiLeft);
                             });
                             filamentFound = true;
                             foundFilament = true;
@@ -62,7 +69,8 @@ namespace VampireStudios.Systems
                         }
                         else
                         {
-                            print("Filament Not Found: " + filament.filamentName.Trim());
+                            
+
                             avaibalityText.text = "Not Available";
                             avaibalityText.color = Color.red;
                             printButton.gameObject.SetActive(false);
@@ -73,12 +81,17 @@ namespace VampireStudios.Systems
                     //For worker
                     else
                     {
-                        if (filamnentName == filament.filamentName.Trim() && color == filament.color.Trim() && infill <= int.Parse(filament.left.Trim()))
+                        string filName = filament.filamentName.Trim();
+                        string filColor = filament.color.Trim();
+
+                        if (filamnentName == filName && color == filColor && infill <= filament.left)
                         {
                             filamentFound = true;
-                            filamentData=filament; // Assign the found filament data
+                            filamentData = filament; // Assign the found filament data
+
                             return;
                         }
+                        
                     }
                     filamentFound = false;
                 }

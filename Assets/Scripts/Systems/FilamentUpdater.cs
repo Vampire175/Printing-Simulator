@@ -16,7 +16,7 @@ namespace VampireStudios.Systems
         // Update is called once per frame
         void Update()
         {
-            if (int.Parse(filamentData.left.Trim()) <= 0)
+            if (int.Parse(filamentData.left.ToString().Trim()) <= 0)
             {
                 Destroy(gameObject);
             }
