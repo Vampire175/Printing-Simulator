@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using VampireStudios.Systems;
 using VampireStudios.Systems.Animations;
 
 namespace VampireStudios.NPC
@@ -40,6 +41,10 @@ namespace VampireStudios.NPC
 
             if (collision.gameObject.CompareTag("PlayerDesk") || collision.gameObject.CompareTag("WaitingBox"))
             {
+                if(TutorialSystem.currentTask == Tasks.WaitForCustomer&&!TutorialSystem.isTutorialFinished)
+                {
+                    TutorialSystem.currentTask++;
+                }
                 npcMove.StopMoving();
                 animationController.PlayNPCIdle();
                 gameObject.transform.rotation = Quaternion.Euler(0, -180, 0);

@@ -10,6 +10,10 @@ namespace VampireStudios.Systems
         
         public void BuyFilament()
         {
+            if (!TutorialSystem.isTutorialFinished)
+            {
+                TutorialSystem.currentTask++;
+            }
             foreach (var item in websiteScreens)
             {
                 if (item.activeInHierarchy)

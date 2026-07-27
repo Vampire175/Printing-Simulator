@@ -54,6 +54,14 @@ namespace VampireStudios.Systems.Data
                 return path;
             }
         }
+        public static string firsttime
+        {
+            get
+            {
+                string path = playerDirectoryPath + "fs";
+                return path;
+            }
+        }
 
         public static string storeData
         {
@@ -63,6 +71,8 @@ namespace VampireStudios.Systems.Data
                 return path;
             }
         }
+
+        
 
         
 

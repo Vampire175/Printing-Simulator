@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
 using VampireStudios.Player;
+using VampireStudios.Systems;
 using VampireStudios.Systems.Shop;
 
 namespace VampireStudios.NPC
@@ -46,7 +47,7 @@ namespace VampireStudios.NPC
             {
                 Invoke(nameof(Spawn), 10f);
                 firstCustomerSpawned = true;
-
+                
                 // Reset the main timer to 0 so it starts ticking ONLY after the first spawn
                 spawnTimer = 0f;
                 return; 

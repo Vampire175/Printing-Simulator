@@ -20,6 +20,10 @@ namespace VampireStudios.Systems
         
         public void Print(FilamentData data, int tableid, string filamentName, string color, int infill,WorkerController workerdata=null)
         {
+            if (!TutorialSystem.isTutorialFinished)
+            {
+                TutorialSystem.currentTask++;
+            }
             tableidGiven = tableid;
             filamentDataGiven = data;
             workerdataGiven= workerdata;

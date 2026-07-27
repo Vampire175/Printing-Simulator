@@ -6,7 +6,8 @@ public enum SoundType
     Order,
     Angry,
     PrintComplete,
-    Happy
+    Happy,
+    TutCom
 }
 
 [System.Serializable]

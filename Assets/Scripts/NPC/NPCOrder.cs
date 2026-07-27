@@ -46,9 +46,20 @@ namespace VampireStudios.NPC
                     standingAtPlayerDesk = true;
                     SoundManager.PlaySound(SoundType.Order);
                     orderPanel.SetActive(true);
-                    filamentName.text = $"Filament:-{rawFilamentName}";
-                    filamentColor.text = $"Color:-{FilamentColorList.filamentColors[colorIndex]}";
-                    infill.text = $"Infill:-{infillIndex}%";
+                    if (!TutorialSystem.isTutorialFinished)
+                    {
+                        filamentName.text = "Filament:-PLA";
+                        filamentColor.text = "Color:-Red";
+                        orderDetails = $"Order Details:\nFilament: PLA\nColor: Red\nInfill: {infillIndex}%";
+                        infill.text = $"Infill:-{infillIndex}%";
+                    }
+                    else
+                    {
+                        filamentName.text = $"Filament:-{rawFilamentName}";
+                        filamentColor.text = $"Color:-{FilamentColorList.filamentColors[colorIndex]}";
+                        infill.text = $"Infill:-{infillIndex}%";
+                        orderDetails = $"Order Details:\nFilament: {rawFilamentName}\nColor: {FilamentColorList.filamentColors[colorIndex]}\nInfill: {infillIndex}%";
+                    }
                     acceptButton.gameObject.SetActive(true);
                     rejectButton.gameObject.SetActive(true);
                     acceptButton.onClick.AddListener(AcceptOrder);
@@ -57,8 +68,8 @@ namespace VampireStudios.NPC
                 else
                 {
                     waitingBox.GetComponent<WaitingBox>().assignedWorker.TakeOrder(rawFilamentName, FilamentColorList.filamentColors[colorIndex], infillIndex, this);
-                }
                     orderDetails = $"Order Details:\nFilament: {rawFilamentName}\nColor: {FilamentColorList.filamentColors[colorIndex]}\nInfill: {infillIndex}%";
+                }
                 waitingBox.GetComponent<WaitingBox>().isOccupied=true;
             }
         }
@@ -85,7 +96,13 @@ namespace VampireStudios.NPC
                 timeSliderObj.SetActive(true);
                 InvokeRepeating(nameof(UpdateTimeSlider), 0f, 1f);
             }
+            if (TutorialSystem.isTutorialFinished)
+            {
                 Invoke(nameof(AngryMode), 180f);
+            }
+            else { 
+                //donothing
+            }
         }
 
         private void UpdateTimeSlider()

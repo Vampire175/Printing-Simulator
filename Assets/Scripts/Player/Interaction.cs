@@ -1,5 +1,6 @@
 using UnityEngine;
 using VampireStudios.NPC;
+using VampireStudios.Systems;
 using VampireStudios.Systems.Shop;
 
 namespace VampireStudios.Player
@@ -58,6 +59,10 @@ namespace VampireStudios.Player
                 if(hit.collider.CompareTag("Computer"))
                 {
                     hit.collider.GetComponent<ComputerInteract>().ToggleComputer();
+                    if (!TutorialSystem.isTutorialFinished && TutorialSystem.currentTask == Tasks.AccessComputer)
+                    {
+                        TutorialSystem.currentTask++;
+                    }
                 }
 
                 if(hit.collider.CompareTag("Model"))
@@ -69,6 +74,10 @@ namespace VampireStudios.Player
 
                 if (hit.collider.CompareTag("Customer") && hasModelinHand)
                 {
+                    if (!TutorialSystem.isTutorialFinished)
+                    {
+                        TutorialSystem.currentTask++;
+                    }
                     hit.collider.GetComponent<NPCOrder>().orderDelivered = true;
                     model.transform.SetParent(hit.transform);
                     MakeTransparent(model, 0);
