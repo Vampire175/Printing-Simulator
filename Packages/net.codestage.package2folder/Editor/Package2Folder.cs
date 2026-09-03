@@ -405,6 +405,7 @@ namespace CodeStage.PackageToFolder
 		[SerializeField] private string[] originalPaths;
 		[SerializeField] private string selectedFolder;
 
+		[Obsolete]
 		internal static void ShowForImportWindow(EditorWindow importWindow)
 		{
 			var id = importWindow.GetInstanceID();
@@ -460,6 +461,7 @@ namespace CodeStage.PackageToFolder
 			);
 		}
 
+		[Obsolete]
 		private void OnEnable()
 		{
 			if (importWindow != null)
@@ -517,6 +519,7 @@ namespace CodeStage.PackageToFolder
 			Repaint();
 		}
 
+		[Obsolete]
 		private void OnDestroy()
 		{
 			if (importWindow != null)

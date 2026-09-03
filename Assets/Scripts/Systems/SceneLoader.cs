@@ -11,8 +11,9 @@ namespace VampireStudios.Systems
         [SerializeField] private GameObject loadingUI;
         public void Play()
         {
-            slider.value = 0;
             loadingUI.SetActive(true);
+            slider.value = 0;
+            
             StartCoroutine(LoadSceneAsync());
         }
 
