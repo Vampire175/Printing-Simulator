@@ -72,9 +72,26 @@ namespace VampireStudios.Systems.Data
             }
         }
 
-        
+        public static string playernamePath
+        {
+            get
+            {
+                string path = playerDirectoryPath + "username";
+                return path;
+            }
+        }
 
-        
+        public static string playerPassPath
+        {
+            get
+            {
+                string path = playerDirectoryPath + "pass";
+                return path;
+            }
+        }
+
+
+
 
         private void Start()
         {

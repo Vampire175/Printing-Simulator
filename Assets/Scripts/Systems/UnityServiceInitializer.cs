@@ -43,7 +43,7 @@ namespace VampireStudios.Systems
                 {
                     Debug.LogWarning("Signed out from Unity Authentication");
                 };
-                await AuthenticationService.Instance.SignInAnonymouslyAsync(new SignInOptions() { CreateAccount = true });
+                gameObject.SetActive(true);
             }
             catch (Exception exception)
             {
@@ -51,17 +51,6 @@ namespace VampireStudios.Systems
             }
         }
 
-        private void Update()
-        {
-            if (UnityServices.State == ServicesInitializationState.Initialized)
-            {
-                print("Initialized");
-            }
-
-            else
-            {
-                print("Not Initialized");
-            }
-        }
+        
     }
 }

@@ -21,61 +21,38 @@ namespace VampireStudios.NPC
 
         private IEnumerator LoadCSVFiles()
         {
-            #region colors
-            // Load the file as a TextAsset via Addressables
-            var handle = Addressables.LoadAssetAsync<TextAsset>("colors");
-            yield return handle;
-            if (handle.Status != AsyncOperationStatus.Succeeded)
-            {
-                Debug.LogError($"Failed to load banned words: {handle.OperationException}");
-                yield break;
-            }
-            
-            byte[] data = handle.Result.bytes;
-            using (MemoryStream stream = new MemoryStream(data))
-            using (var reader = ExcelReaderFactory.CreateReader(stream))
-            {
-                while (reader.Read())
-                {
-                    if (reader.FieldCount == 0) continue;
-                    var value = reader.GetValue(0);
-                    if (value == null) continue;
-                    string word = value.ToString().Trim().ToLower();
-                    if (!string.IsNullOrEmpty(word))
-                        filamentColors.Add(word);
-                }
-            }
-            // Release the asset handle to free memory
-            Addressables.Release(handle);
-            #endregion
+            // Load colors.csv
+            AsyncOperationHandle<TextAsset> colorHandle = Addressables.LoadAssetAsync<TextAsset>("colors");
+            yield return colorHandle;
 
-            #region filament
-            // Load the .bytes file as a TextAsset via Addressables
-            var filamentHandler = Addressables.LoadAssetAsync<TextAsset>("filaments");
-            yield return filamentHandler;
-            if (handle.Status != AsyncOperationStatus.Succeeded)
+            if (colorHandle.Status == AsyncOperationStatus.Succeeded)
             {
-                Debug.LogError($"Failed to load banned words: {filamentHandler.OperationException}");
-                yield break;
+                string[] colorCsvData = colorHandle.Result.text.Split('\n');
+                filamentColors = new List<string>(colorCsvData);
             }
+            else
+            {
+                Debug.LogError("Failed to load colors.csv from Addressables: " + colorHandle.OperationException);
+                filamentColors = new List<string>();
+            }
+            Addressables.Release(colorHandle);
 
-            byte[] filamentData = filamentHandler.Result.bytes;
-            using (MemoryStream filamentStream = new MemoryStream(filamentData))
-            using (var filamentReader = ExcelReaderFactory.CreateReader(filamentStream))
+            // Load filaments.csv
+            AsyncOperationHandle<TextAsset> filamentHandle = Addressables.LoadAssetAsync<TextAsset>("filaments");
+            yield return filamentHandle;
+
+            if (filamentHandle.Status == AsyncOperationStatus.Succeeded)
             {
-                while (filamentReader.Read())
-                {
-                    if (filamentReader.FieldCount == 0) continue;
-                    var value = filamentReader.GetValue(0);
-                    if (value == null) continue;
-                    string word = value.ToString().Trim().ToLower();
-                    if (!string.IsNullOrEmpty(word))
-                        filaments.Add(word);
-                }
+                string[] filamentCsvData = filamentHandle.Result.text.Split('\n');
+                filaments = new List<string>(filamentCsvData);
             }
-            // Release the asset handle to free memory
-            Addressables.Release(filamentHandler);
-            #endregion
+            else
+            {
+                Debug.LogError("Failed to load filaments.csv from Addressables: " + filamentHandle.OperationException);
+                filaments = new List<string>();
+            }
+            Addressables.Release(filamentHandle);
+
             filamentColors.RemoveAll(color => color.Trim() == ""); // Remove empty lines
             filaments.RemoveAll(filament => filament.Trim() == ""); // Remove empty lines
             filamentsForDropDown = filaments.Skip(1).ToList();

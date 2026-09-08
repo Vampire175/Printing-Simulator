@@ -195,7 +195,9 @@ namespace VampireStudios.NPC
                 }
 
                 waitingBox.GetComponent<WaitingBox>().isOccupied = false;
-             
+
+
+                LeaderboardsMenu.AddScore();
             }
         }
 

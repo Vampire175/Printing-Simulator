@@ -1,7 +1,11 @@
 using System.Collections;
+using System.IO;
+using Unity.Services.Authentication;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using VampireStudios.Systems.Data;
+using VampireStudios.Systems.SaveAndReadFiles;
 
 namespace VampireStudios.Systems
 {
@@ -21,6 +25,12 @@ namespace VampireStudios.Systems
         {
             Application.Quit();
         }
+
+        public void MainMenu()
+        {
+            SceneManager.LoadScene(0);
+        }
+        
 
         IEnumerator LoadSceneAsync()
         {

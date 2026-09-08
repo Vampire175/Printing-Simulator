@@ -5,6 +5,8 @@ using UnityEngine;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
 using VampireStudios.Systems;
+using VampireStudios.Systems.Data;
+using VampireStudios.Systems.SaveAndReadFiles;
 
 public class MenuManager : MonoBehaviour
 {
@@ -56,7 +58,7 @@ public class MenuManager : MonoBehaviour
             if (UnityServices.State != ServicesInitializationState.Initialized)
             {
                 var options = new InitializationOptions();
-                options.SetProfile("default_profile");
+                options.SetProfile("production");
                 await UnityServices.InitializeAsync();
             }
             
@@ -67,7 +69,14 @@ public class MenuManager : MonoBehaviour
 
             if (AuthenticationService.Instance.SessionTokenExists)
             {
-                SignInAnonymouslyAsync();
+                if(AuthenticationService.Instance.IsSignedIn)
+                {
+                    SignInConfirmAsync();
+                }
+                else
+                {
+                    SignInAnonymouslyAsync();
+                }
             }
             else
             {
@@ -103,6 +112,8 @@ public class MenuManager : MonoBehaviour
         try
         {
             await AuthenticationService.Instance.SignInWithUsernamePasswordAsync(username, password);
+            SaveFiles.Save(username, AllPaths.playernamePath+".vmbin");
+            SaveFiles.Save(password, AllPaths.playerPassPath+".vmbin");
         }
         catch (AuthenticationException exception)
         {
@@ -129,6 +140,11 @@ public class MenuManager : MonoBehaviour
             try
             {
                 await AuthenticationService.Instance.SignUpWithUsernamePasswordAsync(username, password);
+
+                SaveFiles.Save(username, AllPaths.playernamePath+".vmbin");
+                SaveFiles.Save(password, AllPaths.playerPassPath+".vmbin");
+
+                LeaderboardsMenu.AddScore();
             }
             
             catch (AuthenticationException exception)

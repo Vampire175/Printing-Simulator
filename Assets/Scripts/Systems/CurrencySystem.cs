@@ -29,6 +29,8 @@ namespace VampireStudios.Systems
         {
             coins += value;
             SaveFiles.Save(coins.ToString(),AllPaths.playerDirectoryPath+"coins.vmbin");
+
+            
         }
     }
 }

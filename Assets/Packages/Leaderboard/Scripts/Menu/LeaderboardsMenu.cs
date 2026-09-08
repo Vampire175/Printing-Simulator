@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Threading.Tasks;
 using TMPro;
 using Unity.Services.Authentication;
@@ -7,6 +8,8 @@ using Unity.Services.Core.Environments;
 using Unity.Services.Leaderboards;
 using UnityEngine;
 using UnityEngine.UI;
+using VampireStudios.Systems.Data;
+using VampireStudios.Systems.SaveAndReadFiles;
 
 public class LeaderboardsMenu : Panel
 {
@@ -73,27 +76,29 @@ public class LeaderboardsMenu : Panel
         }
     }
 
-    private void AddScore()
+    public static void AddScore()
     {
-        AddScoreAsync(10);
+        if (File.Exists(AllPaths.ratingPath + ".vmbin") && File.Exists(AllPaths.playerDirectoryPath + "/coins.vmbin"))
+            AddScoreAsync(int.Parse(ReadFiles.Load(AllPaths.ratingPath + ".vmbin")) + int.Parse(ReadFiles.Load(AllPaths.playerDirectoryPath + "/coins.vmbin")));
+        else AddScoreAsync(0);
     }
 
-    public async void AddScoreAsync(int score)
+    public static async void AddScoreAsync(int score)
     {
         
 
-        addScoreButton.interactable = false;
+        
         try
         {
             var playerEntry = await LeaderboardsService.Instance.AddPlayerScoreAsync("PrintingSimulator", score);
             Debug.Log($"Score added: {playerEntry.Score}");
-            LoadPlayers(currentPage);
+
         }
         catch (Exception exception)
         {
             Debug.LogError($"Failed to add score: {exception.Message}");
         }
-        addScoreButton.interactable = true;
+
     }
 
     private async void LoadPlayers(int page)

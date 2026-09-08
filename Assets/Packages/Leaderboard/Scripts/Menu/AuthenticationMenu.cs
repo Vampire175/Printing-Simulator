@@ -22,6 +22,7 @@ public class AuthenticationMenu : Panel
         anonymousButton.onClick.AddListener(AnonymousSignIn);
         signinButton.onClick.AddListener(SignIn);
         signupButton.onClick.AddListener(SignUp);
+        
         base.Initialize();
     }
 
@@ -41,6 +42,7 @@ public class AuthenticationMenu : Panel
     {
         string user = usernameInput.text.Trim();
         string pass = passwordInput.text.Trim();
+    
         if (string.IsNullOrEmpty(user) == false && string.IsNullOrEmpty(pass) == false)
         {
             MenuManager.Singleton.SignInWithUsernameAndPasswordAsync(user, pass);
@@ -49,6 +51,7 @@ public class AuthenticationMenu : Panel
 
     private void SignUp()
     {
+
         string user = usernameInput.text.Trim();
         string pass = passwordInput.text.Trim();
         if (string.IsNullOrEmpty(user) == false && string.IsNullOrEmpty(pass) == false)
