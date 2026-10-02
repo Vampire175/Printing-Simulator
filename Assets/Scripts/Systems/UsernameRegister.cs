@@ -1,8 +1,10 @@
 using ExcelDataReader;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.AddressableAssets.ResourceLocators;
@@ -17,8 +19,8 @@ namespace VampireStudios.Systems
 
         private void Start()
         {
-            
-          
+
+
 
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
             StartCoroutine(LoadBannedWords());
@@ -62,7 +64,7 @@ namespace VampireStudios.Systems
         }
 
 
-        
+
 
         public static bool CheckForProfanity(string username)
         {
@@ -87,9 +89,9 @@ namespace VampireStudios.Systems
             }
 
             username = username.Replace(" ", "");
-            username= username.Replace("*", "i");
-            username= username.Replace("l", "i");
-            username= username.Replace("1", "i");
+            username = username.Replace("*", "i");
+            username = username.Replace("l", "i");
+            username = username.Replace("1", "i");
 
             foreach (string word in bannedWords)
             {
@@ -149,7 +151,7 @@ namespace VampireStudios.Systems
             }
 
             username = username.Replace(" ", "");
-            username= username.Replace("7", "t");
+            username = username.Replace("7", "t");
 
             foreach (string word in bannedWords)
             {
@@ -159,5 +161,20 @@ namespace VampireStudios.Systems
 
             return false;
         }
+
+        public async void DeleteAccount()
+        {
+            try
+            {
+                
+                await Unity.Services.Authentication.AuthenticationService.Instance.DeleteAccountAsync();
+                Debug.Log("Account deleted successfully");
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"Delete account failed: {ex}");
+            }
+        }
+
     }
 }

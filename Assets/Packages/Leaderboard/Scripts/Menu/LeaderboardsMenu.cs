@@ -80,7 +80,7 @@ public class LeaderboardsMenu : Panel
     {
         if (File.Exists(AllPaths.ratingPath + ".vmbin") && File.Exists(AllPaths.playerDirectoryPath + "/coins.vmbin"))
             AddScoreAsync(int.Parse(ReadFiles.Load(AllPaths.ratingPath + ".vmbin")) + int.Parse(ReadFiles.Load(AllPaths.playerDirectoryPath + "/coins.vmbin")));
-        else AddScoreAsync(0);
+        else AddScoreAsync(100);//100 is initial score
     }
 
     public static async void AddScoreAsync(int score)

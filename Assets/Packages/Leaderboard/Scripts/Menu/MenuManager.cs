@@ -141,6 +141,8 @@ public class MenuManager : MonoBehaviour
             {
                 await AuthenticationService.Instance.SignUpWithUsernamePasswordAsync(username, password);
 
+                await AuthenticationService.Instance.UpdatePlayerNameAsync(username);
+
                 SaveFiles.Save(username, AllPaths.playernamePath+".vmbin");
                 SaveFiles.Save(password, AllPaths.playerPassPath+".vmbin");
 

@@ -19,23 +19,24 @@ namespace VampireStudios.Systems
     }
     public class TutorialSystem : MonoBehaviour
     {
-        private bool firstTime;
+        [SerializeField] private bool firstTime;
         private Interact[] interactables;
         public static Tasks currentTask;
         public static bool isTutorialFinished;
-        [SerializeField] private GameObject tutorialUI,buttonsForFilament,buttonForColors,printButton,shopEditButton;
-        [SerializeField] private TextMeshProUGUI tutorialText,tutorialComplete;
+        [SerializeField] private GameObject tutorialUI, buttonsForFilament, buttonForColors, printButton, shopEditButton;
+        [SerializeField] private TextMeshProUGUI tutorialText, tutorialComplete;
         [SerializeField] private Interact computerInteract;
         void Start()
         {
+
             try
             {
-                firstTime = Boolean.Parse(ReadFiles.Load(AllPaths.firsttime));
+                firstTime = Boolean.Parse(ReadFiles.Load(AllPaths.firsttime + ".vmbin"));
             }
             catch (FileNotFoundException)
             {
                 firstTime = true;
-                SaveFiles.Save(AllPaths.firsttime, firstTime.ToString());
+                SaveFiles.Save(firstTime.ToString(), AllPaths.firsttime + ".vmbin");
             }
             interactables = FindObjectsByType<Interact>(FindObjectsSortMode.None);
             if (firstTime)
@@ -47,6 +48,18 @@ namespace VampireStudios.Systems
                     currentTask = Tasks.WaitForCustomer;
                 }
                 isTutorialFinished = false;
+            }
+            else
+            {
+                foreach (var item in interactables)
+                {
+                    item.isInteractable = true;
+                }
+
+                Destroy(tutorialUI);
+                Destroy(tutorialComplete.gameObject);
+                Destroy(tutorialText.gameObject);
+                Destroy(gameObject);
             }
         }
 
@@ -60,11 +73,11 @@ namespace VampireStudios.Systems
 
             if (currentTask == Tasks.AccessComputer)
             {
-                computerInteract.isInteractable=true;
+                computerInteract.isInteractable = true;
                 tutorialText.text = "Access computer on table";
             }
 
-            if(currentTask == Tasks.BuyFilament)
+            if (currentTask == Tasks.BuyFilament)
             {
                 tutorialText.text = "Buy filament from the website";
                 shopEditButton.SetActive(false);
@@ -89,33 +102,48 @@ namespace VampireStudios.Systems
             {
                 print("Tutorial Over");
                 FinishTutorial();
+                firstTime = false;
+
+            }
+
+            if (!firstTime)
+            {
+                foreach (var item in interactables)
+                {
+                    item.isInteractable = true;
+                }
+                Destroy(tutorialUI);
+                Destroy(tutorialComplete.gameObject);
+                Destroy(tutorialText.gameObject);
+                Destroy(gameObject);
             }
         }
 
         private void FinishTutorial()
         {
-            
+
             isTutorialFinished = true;
             tutorialUI.SetActive(false);
-            SaveFiles.Save(AllPaths.firsttime, false.ToString());
+            firstTime = false;
+            SaveFiles.Save(firstTime.ToString(), AllPaths.firsttime + ".vmbin");
             buttonForColors.SetActive(true);
             buttonsForFilament.SetActive(true);
             shopEditButton.SetActive(true);
             printButton.SetActive(true);
             tutorialComplete.gameObject.SetActive(true);
             SoundManager.PlaySound(SoundType.TutCom);
-            Invoke(nameof(RemoveCompleteText),4f);
-            
+            Invoke(nameof(RemoveCompleteText), 4f);
+
         }
 
         private void RemoveCompleteText()
         {
             tutorialComplete.gameObject.SetActive(true);
             CurrencySystem.UpdateCoins(50);//Give a bonus of $50
-            firstTime = false;
-            SaveFiles.Save(AllPaths.firsttime, firstTime.ToString());
+            
             Destroy(tutorialUI);
             Destroy(gameObject);
         }
+
     }
 }
