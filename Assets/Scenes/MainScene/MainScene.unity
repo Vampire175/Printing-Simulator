@@ -11973,7 +11973,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 688872373}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2a0a47758aed3a4ba48b2129c99ecb9, type: 3}
   m_Name: 
@@ -13893,7 +13893,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 829715832}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2a0a47758aed3a4ba48b2129c99ecb9, type: 3}
   m_Name: 
@@ -22963,7 +22963,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1420192701
 RectTransform:
   m_ObjectHideFlags: 0
@@ -24428,7 +24428,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1531966659}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2a0a47758aed3a4ba48b2129c99ecb9, type: 3}
   m_Name: 
@@ -27229,7 +27229,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1683602896}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2a0a47758aed3a4ba48b2129c99ecb9, type: 3}
   m_Name: 
@@ -28043,7 +28043,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1729912593}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2a0a47758aed3a4ba48b2129c99ecb9, type: 3}
   m_Name: 
@@ -31018,6 +31018,7 @@ GameObject:
   - component: {fileID: 1928958117}
   - component: {fileID: 1928958116}
   - component: {fileID: 1928958115}
+  - component: {fileID: 1928958118}
   m_Layer: 0
   m_Name: Buying App
   m_TagString: Untagged
@@ -31100,6 +31101,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1928958118}
+        m_TargetAssemblyTypeName: VampireStudios.Systems.PriceSetter, Assembly-CSharp
+        m_MethodName: caller
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1928958116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31138,6 +31151,58 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1928958113}
   m_CullTransparentMesh: 1
+--- !u!114 &1928958118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928958113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2a0a47758aed3a4ba48b2129c99ecb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Systems.PriceSetter
+  plared: {fileID: 0}
+  plablack: {fileID: 0}
+  playellow: {fileID: 0}
+  plagrey: {fileID: 0}
+  plablue: {fileID: 0}
+  plagreen: {fileID: 0}
+  plawhite: {fileID: 0}
+  plaplusred: {fileID: 0}
+  plaplusblack: {fileID: 0}
+  plaplusyellow: {fileID: 0}
+  plaplusgrey: {fileID: 0}
+  plaplusblue: {fileID: 0}
+  plaplusgreen: {fileID: 0}
+  plapluswhite: {fileID: 0}
+  absred: {fileID: 0}
+  absblack: {fileID: 0}
+  absyellow: {fileID: 0}
+  absgrey: {fileID: 0}
+  absblue: {fileID: 0}
+  absgreen: {fileID: 0}
+  abswhite: {fileID: 0}
+  tpured: {fileID: 0}
+  tpublack: {fileID: 0}
+  tpuyellow: {fileID: 0}
+  tpugrey: {fileID: 0}
+  tpublue: {fileID: 0}
+  tpugreen: {fileID: 0}
+  tpuwhite: {fileID: 0}
+  petgred: {fileID: 0}
+  petgblack: {fileID: 0}
+  petgyellow: {fileID: 0}
+  petggrey: {fileID: 0}
+  petgblue: {fileID: 0}
+  petggreen: {fileID: 0}
+  petgwhite: {fileID: 0}
+  ispla: 0
+  isplaplus: 0
+  isabs: 0
+  istpu: 0
+  ispetg: 0
 --- !u!1 &1934138241
 GameObject:
   m_ObjectHideFlags: 0

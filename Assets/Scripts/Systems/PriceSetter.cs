@@ -1,3 +1,6 @@
+using System.Threading.Tasks;
+using Unity.Services.Authentication;
+using Unity.Services.Core;
 using Unity.Services.RemoteConfig;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,51 +12,70 @@ namespace VampireStudios.Systems
         private struct userAttributes { };
         private struct appAttributes { };
 
-        [SerializeField]private FilamentScriptableObject plared;
-        [SerializeField]private FilamentScriptableObject plablack;
-        [SerializeField]private FilamentScriptableObject playellow;
-        [SerializeField]private FilamentScriptableObject plagrey;
-        [SerializeField]private FilamentScriptableObject plablue;
-        [SerializeField]private FilamentScriptableObject plagreen;
-        [SerializeField]private FilamentScriptableObject plawhite;
-        [SerializeField]private FilamentScriptableObject plaplusred;
-        [SerializeField]private FilamentScriptableObject plaplusblack;
-        [SerializeField]private FilamentScriptableObject plaplusyellow;
-        [SerializeField]private FilamentScriptableObject plaplusgrey;
-        [SerializeField]private FilamentScriptableObject plaplusblue;
-        [SerializeField]private FilamentScriptableObject plaplusgreen;
-        [SerializeField]private FilamentScriptableObject plapluswhite;
-        [SerializeField]private FilamentScriptableObject absred;
-        [SerializeField]private FilamentScriptableObject absblack;
-        [SerializeField]private FilamentScriptableObject absyellow;
-        [SerializeField]private FilamentScriptableObject absgrey;
-        [SerializeField]private FilamentScriptableObject absblue;
-        [SerializeField]private FilamentScriptableObject absgreen;
-        [SerializeField]private FilamentScriptableObject abswhite;
-        [SerializeField]private FilamentScriptableObject tpured;
-        [SerializeField]private FilamentScriptableObject tpublack;
-        [SerializeField]private FilamentScriptableObject tpuyellow;
-        [SerializeField]private FilamentScriptableObject tpugrey;
-        [SerializeField]private FilamentScriptableObject tpublue;
-        [SerializeField]private FilamentScriptableObject tpugreen;
-        [SerializeField]private FilamentScriptableObject tpuwhite;
-        [SerializeField]private FilamentScriptableObject petgred;
-        [SerializeField]private FilamentScriptableObject petgblack;
-        [SerializeField]private FilamentScriptableObject petgyellow;
-        [SerializeField]private FilamentScriptableObject petggrey;
-        [SerializeField]private FilamentScriptableObject petgblue;
-        [SerializeField]private FilamentScriptableObject petggreen;
-        [SerializeField]private FilamentScriptableObject petgwhite;
+        [SerializeField] private FilamentScriptableObject plared;
+        [SerializeField] private FilamentScriptableObject plablack;
+        [SerializeField] private FilamentScriptableObject playellow;
+        [SerializeField] private FilamentScriptableObject plagrey;
+        [SerializeField] private FilamentScriptableObject plablue;
+        [SerializeField] private FilamentScriptableObject plagreen;
+        [SerializeField] private FilamentScriptableObject plawhite;
+        [SerializeField] private FilamentScriptableObject plaplusred;
+        [SerializeField] private FilamentScriptableObject plaplusblack;
+        [SerializeField] private FilamentScriptableObject plaplusyellow;
+        [SerializeField] private FilamentScriptableObject plaplusgrey;
+        [SerializeField] private FilamentScriptableObject plaplusblue;
+        [SerializeField] private FilamentScriptableObject plaplusgreen;
+        [SerializeField] private FilamentScriptableObject plapluswhite;
+        [SerializeField] private FilamentScriptableObject absred;
+        [SerializeField] private FilamentScriptableObject absblack;
+        [SerializeField] private FilamentScriptableObject absyellow;
+        [SerializeField] private FilamentScriptableObject absgrey;
+        [SerializeField] private FilamentScriptableObject absblue;
+        [SerializeField] private FilamentScriptableObject absgreen;
+        [SerializeField] private FilamentScriptableObject abswhite;
+        [SerializeField] private FilamentScriptableObject tpured;
+        [SerializeField] private FilamentScriptableObject tpublack;
+        [SerializeField] private FilamentScriptableObject tpuyellow;
+        [SerializeField] private FilamentScriptableObject tpugrey;
+        [SerializeField] private FilamentScriptableObject tpublue;
+        [SerializeField] private FilamentScriptableObject tpugreen;
+        [SerializeField] private FilamentScriptableObject tpuwhite;
+        [SerializeField] private FilamentScriptableObject petgred;
+        [SerializeField] private FilamentScriptableObject petgblack;
+        [SerializeField] private FilamentScriptableObject petgyellow;
+        [SerializeField] private FilamentScriptableObject petggrey;
+        [SerializeField] private FilamentScriptableObject petgblue;
+        [SerializeField] private FilamentScriptableObject petggreen;
+        [SerializeField] private FilamentScriptableObject petgwhite;
 
-        [SerializeField]private bool ispla;
-        [SerializeField]private bool isplaplus;
-        [SerializeField]private bool isabs;
-        [SerializeField]private bool istpu;
-        [SerializeField]private bool ispetg;
-        private void Awake()
+        [SerializeField] private bool ispla;
+        [SerializeField] private bool isplaplus;
+        [SerializeField] private bool isabs;
+        [SerializeField] private bool istpu;
+        [SerializeField] private bool ispetg;
+        async Task InitializeRemote()
         {
+
             RemoteConfigService.Instance.FetchCompleted += SetSettings;
-            RemoteConfigService.Instance.FetchConfigs(new userAttributes(), new appAttributes());
+            RemoteConfigService.Instance.SetEnvironmentID("production");
+            await RemoteConfigService.Instance.FetchConfigsAsync(new userAttributes(), new appAttributes());
+        }
+
+        private async void Awake()
+        {
+            try
+            {
+                await InitializeRemote();
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"Remote config init failed: {e.Message}");
+            }
+        }
+
+        private void OnDestroy()
+        {
+            RemoteConfigService.Instance.FetchCompleted -= SetSettings;
         }
 
         private void SetSettings(ConfigResponse response)
@@ -142,24 +164,31 @@ namespace VampireStudios.Systems
         {
             if (ispla)
             {
-                gameObject.GetComponent<Text>().text=$"$ {plared.price}";
+                gameObject.GetComponent<Text>().text = $"$ {plared.price}";
             }
             else if (isplaplus)
             {
-                gameObject.GetComponent<Text>().text=$"$ {plaplusred.price}";
+                gameObject.GetComponent<Text>().text = $"$ {plaplusred.price}";
             }
             else if (isabs)
             {
-                gameObject.GetComponent<Text>().text=$"$ {absred.price}";
+                gameObject.GetComponent<Text>().text = $"$ {absred.price}";
             }
             else if (istpu)
             {
-                gameObject.GetComponent<Text>().text=$"$ {tpured.price}";
+                gameObject.GetComponent<Text>().text = $"$ {tpured.price}";
             }
             else if (ispetg)
             {
-                gameObject.GetComponent<Text>().text=$"$ {petgred.price}";
+                gameObject.GetComponent<Text>().text = $"$ {petgred.price}";
             }
+
+            
+        }
+
+        public void caller()
+        {
+            RemoteConfigService.Instance.FetchConfigsAsync(new userAttributes(), new appAttributes());
         }
     }
 }
