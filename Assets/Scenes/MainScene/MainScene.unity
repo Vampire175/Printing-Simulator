@@ -1025,8 +1025,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1693902170}
   m_HandleRect: {fileID: 1693902169}
   m_Direction: 2
-  m_Value: 0.4090001
-  m_Size: 0.7104489
+  m_Value: -0.0000017588544
+  m_Size: 0.7104419
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -4432,7 +4432,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 92.28903}
+  m_AnchoredPosition: {x: 0, y: 156.1577}
   m_SizeDelta: {x: 0, y: 539.3088}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &195865448
@@ -27385,8 +27385,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1803765739}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.11842642}
-  m_AnchorMax: {x: 1, y: 0.82887536}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 0.7104419}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}

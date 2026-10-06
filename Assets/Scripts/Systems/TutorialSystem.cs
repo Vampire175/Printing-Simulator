@@ -41,7 +41,7 @@ namespace VampireStudios.Systems
             interactables = FindObjectsByType<Interact>(FindObjectsSortMode.None);
             if (firstTime)
             {
-                print("Starting Tutorial");
+                
                 foreach (var interaction in interactables)
                 {
                     interaction.isInteractable = false;//Make all interactables false

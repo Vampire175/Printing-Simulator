@@ -112,7 +112,7 @@ namespace VampireStudios.NPC
 
         private void AngryMode()
         {
-            print("NPC is angry");
+            
             if (standingAtPlayerDesk)
             {
                 angryModePanel.SetActive(true);
@@ -168,7 +168,7 @@ namespace VampireStudios.NPC
                 ModelLogic model = gameObject.GetComponentInChildren<ModelLogic>();
                 if (string.Equals(CleanString(model.orderDetailsonModel.ToLower()), CleanString(orderDetails.ToLower())))
                 {
-                    print("Correct order delivered");
+                    
                     gameObject.GetComponent<RatingSystem>().Rate(true, model.time, model.quality);
                     CurrencySystem.UpdateCoins(PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex);
                     if (standingAtPlayerDesk)
@@ -186,12 +186,9 @@ namespace VampireStudios.NPC
                 }
                 else
                 {
-                    print("Wrong order");
                     gameObject.GetComponent<RatingSystem>().Rate(false, model.time, model.quality);
                     AngryMode();
 
-                    print($"Given order details {CleanString(orderDetails.ToLower())}");
-                    print($"Order details on model {CleanString(model.orderDetailsonModel.ToLower())}");
                 }
 
                 waitingBox.GetComponent<WaitingBox>().isOccupied = false;

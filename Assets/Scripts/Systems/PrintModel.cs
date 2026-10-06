@@ -52,7 +52,9 @@ namespace VampireStudios.Systems
                 modelReadyText.SetActive(true);
             }
             int remainingFilament = int.Parse(filamentDataGiven.left.ToString().Replace("%", "").Trim());
-            remainingFilament -= infillGiven;
+            float filamentUsed = ((float)infillGiven / 100) * remainingFilament;
+            print($"Filament Used: {filamentUsed}%");
+            remainingFilament -= int.Parse(filamentUsed.ToString());
             filamentDataGiven.left = remainingFilament;
             filamentDataGiven.isAnythingChanged = true;
             FilamentSaveSystem.SaveFilaments();
