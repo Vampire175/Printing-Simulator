@@ -144,20 +144,27 @@ public class MenuManager : MonoBehaviour
                 await AuthenticationService.Instance.UpdatePlayerNameAsync(username);
 
                 SaveFiles.Save(username, AllPaths.playernamePath+".vmbin");
+                print(username);
                 SaveFiles.Save(password, AllPaths.playerPassPath+".vmbin");
-
                 LeaderboardsMenu.AddScore();
             }
             
             catch (AuthenticationException exception)
             {
-                ShowError(ErrorMenu.Action.OpenAuthMenu, "Failed to sign you up. Please check username or try again", "OK");
-                
+                if (exception.ErrorCode == AuthenticationErrorCodes.AccountAlreadyLinked)
+                {
+                    ShowError(ErrorMenu.Action.OpenAuthMenu, "This username already exists please try other username.", "OK");
+                }
+                else
+                {
+                    ShowError(ErrorMenu.Action.OpenAuthMenu, "Failed to sign you up.", "OK");
+                }
             }
             catch (RequestFailedException exception)
             {
                 ShowError(ErrorMenu.Action.OpenAuthMenu, "Failed to connect to the network.", "OK");
             }
+            
         }
     }
     

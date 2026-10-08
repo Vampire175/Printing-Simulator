@@ -23,7 +23,7 @@ namespace VampireStudios.Systems.SaveAndReadFiles
                 FileStream stream = new FileStream(path, FileMode.Create);
                 formatter.Serialize(stream, data);
                 stream.Close();
-                //print($"Saved {data} to {path}");
+                print($"Saved {data} to {path}");
             }
             catch (DirectoryNotFoundException)
             {

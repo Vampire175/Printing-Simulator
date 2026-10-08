@@ -25,7 +25,7 @@ public class LeaderboardsPlayerItem : MonoBehaviour
     {
         this.player = player;
         rankText.text = (player.Rank + 1).ToString();
-        nameText.text = player.PlayerName;
+        nameText.text = player.PlayerName.Split('#')[0];
         scoreText.text = player.Score.ToString();
     }
     
