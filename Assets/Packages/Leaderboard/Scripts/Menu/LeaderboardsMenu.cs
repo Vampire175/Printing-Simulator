@@ -3,13 +3,13 @@ using System.IO;
 using System.Threading.Tasks;
 using TMPro;
 using Unity.Services.Authentication;
-using Unity.Services.Core;
-using Unity.Services.Core.Environments;
+
 using Unity.Services.Leaderboards;
 using UnityEngine;
 using UnityEngine.UI;
 using VampireStudios.Systems.Data;
 using VampireStudios.Systems.SaveAndReadFiles;
+
 
 public class LeaderboardsMenu : Panel
 {
@@ -85,9 +85,6 @@ public class LeaderboardsMenu : Panel
 
     public static async void AddScoreAsync(int score)
     {
-        
-
-        
         try
         {
             var playerEntry = await LeaderboardsService.Instance.AddPlayerScoreAsync("PrintingSimulator", score);
@@ -191,4 +188,6 @@ public class LeaderboardsMenu : Panel
     {
         //donothing
     }
+
+   
 }

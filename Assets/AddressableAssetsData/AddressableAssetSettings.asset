@@ -15,7 +15,9 @@ MonoBehaviour:
   m_DefaultGroup: 6faa73ea86874f94fb717e5780523440
   m_currentHash:
     serializedVersion: 2
-    Hash: 00000000000000000000000000000000
+    Hash: 4af5d8eb8dd867266e2e0acb6d6f3e9e
+  m_ExtractTypeTreeData: 0
+  m_DisableWriteTypeTree: 0
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0

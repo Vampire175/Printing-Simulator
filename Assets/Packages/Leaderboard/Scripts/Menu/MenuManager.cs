@@ -7,13 +7,15 @@ using Unity.Services.Core;
 using VampireStudios.Systems;
 using VampireStudios.Systems.Data;
 using VampireStudios.Systems.SaveAndReadFiles;
+using System.Threading.Tasks;
+using System.IO;
 
 public class MenuManager : MonoBehaviour
 {
-    
+
     private bool initialized = false;
     private bool eventsInitialized = false;
-    
+
     private static MenuManager singleton = null;
 
     public static MenuManager Singleton
@@ -25,7 +27,7 @@ public class MenuManager : MonoBehaviour
                 singleton = FindFirstObjectByType<MenuManager>();
                 singleton.Initialize();
             }
-            return singleton; 
+            return singleton;
         }
     }
 
@@ -34,7 +36,7 @@ public class MenuManager : MonoBehaviour
         if (initialized) { return; }
         initialized = true;
     }
-    
+
     private void OnDestroy()
     {
         if (singleton == this)
@@ -61,7 +63,7 @@ public class MenuManager : MonoBehaviour
                 options.SetProfile("production");
                 await UnityServices.InitializeAsync();
             }
-            
+
             if (!eventsInitialized)
             {
                 SetupEvents();
@@ -69,7 +71,7 @@ public class MenuManager : MonoBehaviour
 
             if (AuthenticationService.Instance.SessionTokenExists)
             {
-                if(AuthenticationService.Instance.IsSignedIn)
+                if (AuthenticationService.Instance.IsSignedIn)
                 {
                     SignInConfirmAsync();
                 }
@@ -105,15 +107,15 @@ public class MenuManager : MonoBehaviour
             ShowError(ErrorMenu.Action.SignIn, "Failed to connect to the network.", "Retry");
         }
     }
-    
+
     public async void SignInWithUsernameAndPasswordAsync(string username, string password)
     {
         PanelManager.Open("loading");
         try
         {
             await AuthenticationService.Instance.SignInWithUsernamePasswordAsync(username, password);
-            SaveFiles.Save(username, AllPaths.playernamePath+".vmbin");
-            SaveFiles.Save(password, AllPaths.playerPassPath+".vmbin");
+            SaveFiles.Save(username, AllPaths.playernamePath + ".vmbin");
+            SaveFiles.Save(password, AllPaths.playerPassPath + ".vmbin");
         }
         catch (AuthenticationException exception)
         {
@@ -124,14 +126,14 @@ public class MenuManager : MonoBehaviour
             ShowError(ErrorMenu.Action.OpenAuthMenu, "Failed to connect to the network.", "OK");
         }
     }
-
+    
     public async void SignUpWithUsernameAndPasswordAsync(string username, string password)
     {
         print("Signing up");
         if (UsernameRegister.CheckForProfanity(username))
         {
             ShowError(ErrorMenu.Action.OpenAuthMenu, "Username contains inappropriate words. Please choose a different username.", "OK");
-            
+
             return;
         }
         else
@@ -142,39 +144,38 @@ public class MenuManager : MonoBehaviour
                 await AuthenticationService.Instance.SignUpWithUsernamePasswordAsync(username, password);
 
                 await AuthenticationService.Instance.UpdatePlayerNameAsync(username);
+                
+                SaveFiles.Save(username, AllPaths.playernamePath + ".vmbin");
 
-                SaveFiles.Save(username, AllPaths.playernamePath+".vmbin");
-                print(username);
-                SaveFiles.Save(password, AllPaths.playerPassPath+".vmbin");
+                SaveFiles.Save(password, AllPaths.playerPassPath + ".vmbin");
+
                 LeaderboardsMenu.AddScore();
             }
-            
+
             catch (AuthenticationException exception)
             {
-                if (exception.ErrorCode == AuthenticationErrorCodes.AccountAlreadyLinked)
+                if(exception.ErrorCode==AuthenticationErrorCodes.AccountAlreadyLinked)
                 {
-                    ShowError(ErrorMenu.Action.OpenAuthMenu, "This username already exists please try other username.", "OK");
+                    ShowError(ErrorMenu.Action.OpenAuthMenu, "This username is already taken. Please choose a different username.", "OK");
                 }
                 else
-                {
                     ShowError(ErrorMenu.Action.OpenAuthMenu, "Failed to sign you up.", "OK");
-                }
+
             }
             catch (RequestFailedException exception)
             {
                 ShowError(ErrorMenu.Action.OpenAuthMenu, "Failed to connect to the network.", "OK");
             }
-            
         }
     }
-    
+
     public void SignOut()
     {
         AuthenticationService.Instance.SignOut();
         PanelManager.CloseAll();
         PanelManager.Open("auth");
     }
-    
+
     private void SetupEvents()
     {
         eventsInitialized = true;
@@ -188,20 +189,20 @@ public class MenuManager : MonoBehaviour
             PanelManager.CloseAll();
             PanelManager.Open("auth");
         };
-        
+
         AuthenticationService.Instance.Expired += () =>
         {
             SignInAnonymouslyAsync();
         };
     }
-    
+
     public static void ShowError(ErrorMenu.Action action = ErrorMenu.Action.None, string error = "", string button = "")
     {
         PanelManager.Close("loading");
         ErrorMenu panel = (ErrorMenu)PanelManager.GetSingleton("error");
         panel.Open(action, error, button);
     }
-    
+
     private async void SignInConfirmAsync()
     {
         try
@@ -215,8 +216,8 @@ public class MenuManager : MonoBehaviour
         }
         catch
         {
-            
+
         }
     }
-    
+
 }

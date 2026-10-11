@@ -36,11 +36,13 @@ namespace VampireStudios.Systems.Data
             List<GameObject> filamentsToSave = new List<GameObject>();
             foreach (var item in activeFilaments)
             {
-                if (item.GetComponent<FilamentData>().isAnythingChanged)
-                {
-                    filamentsToSave.Add(item);
-                }
-                else;//doNothing
+                filamentsToSave.Add(item);
+            
+            }
+
+            string[] existingFiles = Directory.GetFiles(AllPaths.filamentDirectoryPath, "*.vmbin", SearchOption.AllDirectories);
+            foreach (string file in existingFiles) { 
+                File.Delete(file);
             }
 
             for (int i=0; i< filamentsToSave.Count; i++)
@@ -59,40 +61,63 @@ namespace VampireStudios.Systems.Data
 
         public void LoadFilaments()
         {
-            
-            int fileCount = int.Parse(ReadFiles.Load($"{AllPaths.filamentCount}.vmbin"));
+            string dir = AllPaths.filamentDirectoryPath;
 
-            for (int i = 0; i < fileCount; i++)
+            if (!Directory.Exists(dir))
             {
-                string filePath = $"{AllPaths.filamentDirectoryPath}filament_{i}.vmbin";
+                Debug.Log("FilamentSaveSystem: No filament directory found, nothing to load.");
+                return;
+            }
 
-                if (!File.Exists(filePath)) continue;
+            // Build the color -> prefab lookup once, instead of Array.Find per file
+            var prefabByColor = new Dictionary<string, GameObject>();
+            foreach (var f in allFilaments)
+            {
+                if (f != null && f.filamentPrefab != null && !prefabByColor.ContainsKey(f.color))
+                    prefabByColor.Add(f.color, f.filamentPrefab);
+            }
 
-                string json = ReadFiles.Load(filePath);
+            // The "filament_*" filter keeps the count file (or anything else) from being picked up
+            string[] files = Directory.GetFiles(dir, "filament_*.vmbin", SearchOption.TopDirectoryOnly);
 
-                // 1. Extract the color string directly from the raw JSON text using a Regex match
-                string targetColor = ExtractColorFromJsonText(json);
+            int loaded = 0;
 
-                // 2. Find the correct prefab matching that color
-                GameObject filamentPrefab = Array.Find(allFilaments, f => f.color == targetColor)?.filamentPrefab;
-
-                if (filamentPrefab != null)
+            foreach (string filePath in files)
+            {
+                try
                 {
-                    // 3. Instantiate the prefab first
-                    GameObject instantiatedFilament = Instantiate(filamentPrefab, Vector3.zero, Quaternion.identity);
-                    FilamentData component = instantiatedFilament.GetComponent<FilamentData>();
+                    string json = ReadFiles.Load(filePath);
 
-                    // 4. Safely overwrite the newly created component with your JSON file
+                    if (string.IsNullOrEmpty(json))
+                    {
+                        Debug.LogWarning($"FilamentSaveSystem: Empty or invalid file skipped: {filePath}");
+                        continue;
+                    }
+
+                    string targetColor = ExtractColorFromJsonText(json);
+
+                    if (!prefabByColor.TryGetValue(targetColor, out GameObject filamentPrefab))
+                    {
+                        Debug.LogWarning($"FilamentSaveSystem: Could not find a prefab with color '{targetColor}' in the database.");
+                        continue;
+                    }
+
+                    GameObject instance = Instantiate(filamentPrefab, Vector3.zero, Quaternion.identity);
+                    FilamentData component = instance.GetComponent<FilamentData>();
+
                     JsonUtility.FromJsonOverwrite(json, component);
                     FilamentChecker.filamentObjects.Add(component);
 
+                    loaded++;
                 }
-                else
+                catch (Exception e)
                 {
-                    Debug.LogWarning($"FilamentSaveSystem: Could not find a prefab with color '{targetColor}' in the database.");
+                    // One corrupted file shouldn't stop the rest from loading
+                    Debug.LogWarning($"FilamentSaveSystem: Failed to load {filePath}: {e.Message}");
                 }
             }
 
+            
         }
 
         // Helper method to grab the value of "color" straight out of the text
