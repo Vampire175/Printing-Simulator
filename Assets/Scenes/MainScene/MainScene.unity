@@ -10403,7 +10403,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Systems.SceneLoader
   slider: {fileID: 0}
-  loadingUI: {fileID: 0}
+  loadingScreen: {fileID: 0}
 --- !u!1 &579690675
 GameObject:
   m_ObjectHideFlags: 0
@@ -19346,7 +19346,7 @@ MonoBehaviour:
   - soundType: 3
     clip: {fileID: 8300000, guid: 8337405c510cb874f93a0e48d448e3f1, type: 3}
   - soundType: 4
-    clip: {fileID: 8300000, guid: ee4565643507aa64bbdc5be85cce3df0, type: 3}
+    clip: {fileID: 8300000, guid: 6b1f1261041cacf4a8d85326f73afee9, type: 3}
 --- !u!82 &1178026853
 AudioSource:
   m_ObjectHideFlags: 0
