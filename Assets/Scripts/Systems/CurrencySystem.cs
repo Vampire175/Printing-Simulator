@@ -8,10 +8,10 @@ namespace VampireStudios.Systems
 {
     public class CurrencySystem : MonoBehaviour
     {
-        private static int coins=100;
+        public static int coins=100;
         [SerializeField] private Text currencyText;
 
-        private void Start()
+        private void Awake()
         {
             if(!File.Exists(AllPaths.playerDirectoryPath + "coins.vmbin"))
             {

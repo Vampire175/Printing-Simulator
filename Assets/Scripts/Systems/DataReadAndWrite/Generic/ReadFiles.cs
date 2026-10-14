@@ -1,3 +1,4 @@
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System;
 using System.IO;
 using System.Runtime.Serialization;
@@ -34,7 +35,7 @@ namespace VampireStudios.Systems.SaveAndReadFiles
                 if (!File.Exists(path))
                 {
                     print("File Not Found!");
-                    return "";
+                    throw new FileNotFoundException();
                 }
 
                 string data;

@@ -20,7 +20,7 @@ namespace VampireStudios.Systems
     public class TutorialSystem : MonoBehaviour
     {
         [SerializeField] private bool firstTime;
-        private Interact[] interactables;
+        [SerializeField]private Interact[] interactables;
         public static Tasks currentTask;
         public static bool isTutorialFinished;
         [SerializeField] private GameObject tutorialUI, buttonsForFilament, buttonForColors, printButton, shopEditButton;
@@ -29,16 +29,15 @@ namespace VampireStudios.Systems
         void Start()
         {
 
-            try
+            if (CurrencySystem.coins != 100)
             {
-                firstTime = Boolean.Parse(ReadFiles.Load(AllPaths.firsttime + ".vmbin"));
+                firstTime = false;
             }
-            catch (FileNotFoundException)
+            else
             {
                 firstTime = true;
-                SaveFiles.Save(firstTime.ToString(), AllPaths.firsttime + ".vmbin");
             }
-            interactables = FindObjectsByType<Interact>(FindObjectsSortMode.None);
+                interactables = FindObjectsByType<Interact>(FindObjectsSortMode.None);
             if (firstTime)
             {
                 

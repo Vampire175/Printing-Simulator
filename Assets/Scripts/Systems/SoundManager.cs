@@ -20,7 +20,7 @@ public class SoundClip
 [RequireComponent(typeof(AudioSource))]
 public class SoundManager : MonoBehaviour
 {
-    private static SoundManager instance;
+    public static SoundManager instance;
 
     private AudioSource oneShotAudioSource;
     private AudioSource loopAudioSource;

@@ -7,7 +7,8 @@ namespace VampireStudios.Systems
     public class BuyFilaments : MonoBehaviour
     {
         [SerializeField] private GameObject[] websiteScreens;
-        
+        [SerializeField] private GameObject errorText;
+        [SerializeField]private AudioClip purchaseSound;
         public void BuyFilament()
         {
             if (!TutorialSystem.isTutorialFinished)
@@ -19,16 +20,31 @@ namespace VampireStudios.Systems
                 if (item.activeInHierarchy)
                 {
                     FilamentConnector filamentConnector = item.GetComponent<FilamentConnector>();
-                    GameObject filament=filamentConnector.filamentScriptableObject.filamentPrefab;
-                    GameObject instantiatedFilament = Instantiate(filament, new Vector3(0, 0, 0), Quaternion.identity);
-                    instantiatedFilament.GetComponent<FilamentData>().filamentName = filamentConnector.filamentScriptableObject.filamentName;
-                    instantiatedFilament.GetComponent<FilamentData>().left = 100;
-                    instantiatedFilament.GetComponent<FilamentData>().isAnythingChanged = true;
-                    FilamentChecker.filamentObjects.Add(instantiatedFilament.GetComponent<FilamentData>());
-                    CurrencySystem.UpdateCoins(-filamentConnector.filamentScriptableObject.price);
+                    if (CurrencySystem.coins >= filamentConnector.filamentScriptableObject.price)
+                    {
+                        SoundManager.instance.PlaySound(purchaseSound);
+                        GameObject filament=filamentConnector.filamentScriptableObject.filamentPrefab;
+                        GameObject instantiatedFilament = Instantiate(filament, new Vector3(0, 0, 0), Quaternion.identity);
+                        instantiatedFilament.GetComponent<FilamentData>().filamentName = filamentConnector.filamentScriptableObject.filamentName;
+                        instantiatedFilament.GetComponent<FilamentData>().left = 100;
+                        instantiatedFilament.GetComponent<FilamentData>().isAnythingChanged = true;
+                        FilamentChecker.filamentObjects.Add(instantiatedFilament.GetComponent<FilamentData>());
+                    
+                        CurrencySystem.UpdateCoins(-filamentConnector.filamentScriptableObject.price);
+                    }
+                    else
+                    {
+                        errorText.SetActive(true);
+                        Invoke(nameof(SetErrorTextFalse), 2f);
+                    }
                 }
             }
             FilamentSaveSystem.SaveFilaments();
+        }
+
+        private void SetErrorTextFalse()
+        {
+            errorText.SetActive(false);
         }
     }
 }
