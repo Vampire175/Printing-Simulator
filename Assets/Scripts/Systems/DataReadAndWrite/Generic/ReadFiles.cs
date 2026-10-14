@@ -1,8 +1,5 @@
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System;
 using System.IO;
-using System.Runtime.Serialization;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Security.Cryptography;
 using System.Text;
 using UnityEngine;

@@ -7,7 +7,7 @@ public enum SoundType
     Angry,
     PrintComplete,
     Happy,
-    TutCom
+    PurchaseSound
 }
 
 [System.Serializable]
@@ -20,7 +20,7 @@ public class SoundClip
 [RequireComponent(typeof(AudioSource))]
 public class SoundManager : MonoBehaviour
 {
-    public static SoundManager instance;
+    private static SoundManager instance;
 
     private AudioSource oneShotAudioSource;
     private AudioSource loopAudioSource;

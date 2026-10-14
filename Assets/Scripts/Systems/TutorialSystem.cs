@@ -130,7 +130,7 @@ namespace VampireStudios.Systems
             shopEditButton.SetActive(true);
             printButton.SetActive(true);
             tutorialComplete.gameObject.SetActive(true);
-            SoundManager.PlaySound(SoundType.TutCom);
+           
             Invoke(nameof(RemoveCompleteText), 4f);
 
         }

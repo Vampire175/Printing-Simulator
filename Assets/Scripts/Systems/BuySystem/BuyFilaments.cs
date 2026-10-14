@@ -8,7 +8,7 @@ namespace VampireStudios.Systems
     {
         [SerializeField] private GameObject[] websiteScreens;
         [SerializeField] private GameObject errorText;
-        [SerializeField]private AudioClip purchaseSound;
+        
         public void BuyFilament()
         {
             if (!TutorialSystem.isTutorialFinished)
@@ -22,7 +22,7 @@ namespace VampireStudios.Systems
                     FilamentConnector filamentConnector = item.GetComponent<FilamentConnector>();
                     if (CurrencySystem.coins >= filamentConnector.filamentScriptableObject.price)
                     {
-                        SoundManager.instance.PlaySound(purchaseSound);
+                        SoundManager.PlaySound(SoundType.PurchaseSound);
                         GameObject filament=filamentConnector.filamentScriptableObject.filamentPrefab;
                         GameObject instantiatedFilament = Instantiate(filament, new Vector3(0, 0, 0), Quaternion.identity);
                         instantiatedFilament.GetComponent<FilamentData>().filamentName = filamentConnector.filamentScriptableObject.filamentName;
