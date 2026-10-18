@@ -3,6 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using Unity.Services.Authentication;
+using Unity.Services.CloudSave;
 using UnityEngine;
 using VampireStudios.Systems.SaveAndReadFiles;
 
@@ -33,31 +36,38 @@ namespace VampireStudios.Systems.Data
         {
             GameObject[] activeFilaments = GameObject.FindGameObjectsWithTag("Filament");
 
-            List<GameObject> filamentsToSave = new List<GameObject>();
-            foreach (var item in activeFilaments)
-            {
-                filamentsToSave.Add(item);
-            
-            }
-
+            // delete old local files
             string[] existingFiles = Directory.GetFiles(AllPaths.filamentDirectoryPath, "*.vmbin", SearchOption.AllDirectories);
-            foreach (string file in existingFiles) { 
+            foreach (string file in existingFiles)
                 File.Delete(file);
-            }
 
-            for (int i=0; i< filamentsToSave.Count; i++)
+            List<string> filamentJsons = new List<string>();
+
+            for (int i = 0; i < activeFilaments.Length; i++)
             {
-                FilamentData data = filamentsToSave[i].GetComponent<FilamentData>();
+                FilamentData data = activeFilaments[i].GetComponent<FilamentData>();
                 string json = JsonUtility.ToJson(data, prettyPrint: true);
-                SaveFiles.Save(json, $"{AllPaths.filamentDirectoryPath}filament_{Directory.GetFiles(AllPaths.filamentDirectoryPath, "*.vmbin", SearchOption.AllDirectories).Length+1}.vmbin");
 
-                SaveFiles.Save(Directory.GetFiles(AllPaths.filamentDirectoryPath, "*.vmbin", SearchOption.AllDirectories).Length.ToString(), $"{AllPaths.filamentCount}.vmbin");
+                SaveFiles.Save(json, $"{AllPaths.filamentDirectoryPath}filament_{i + 1}.vmbin");
+                filamentJsons.Add(json);
                 data.isAnythingChanged = false;
             }
 
-            Debug.Log($"FilamentSaveSystem: Successfully saved {filamentsToSave.Count} filaments.");
+            SaveFiles.Save(activeFilaments.Length.ToString(), $"{AllPaths.filamentCount}.vmbin");
+
+            _ = SaveFilamentsToCloud(filamentJsons);
+
+            
         }
 
+        private static async Task SaveFilamentsToCloud(List<string> filamentJsons)
+        {
+            foreach(var item in filamentJsons)
+            {
+                var cloudFilaments = new Dictionary<string, object> { { $"filament_{filamentJsons.IndexOf(item)+1}", item } };
+                await CloudSaveService.Instance.Data.Player.SaveAsync(cloudFilaments);
+            }
+        }
 
         public void LoadFilaments()
         {

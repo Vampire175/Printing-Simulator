@@ -61,7 +61,7 @@ namespace VampireStudios.Systems.SaveAndReadFiles
             }
             catch (IOException)
             {
-                print("Player caught cheating!");  // locked file, disk error, bad length prefix
+                print("Corrupt file");  // locked file, disk error, bad length prefix
                 return "";
             }
             catch (ArgumentException)

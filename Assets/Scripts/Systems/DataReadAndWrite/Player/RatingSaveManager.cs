@@ -1,5 +1,8 @@
+using System;
+using System.Collections.Generic;
 using System.IO;
-
+using System.Threading.Tasks;
+using Unity.Services.CloudSave;
 using UnityEngine;
 using UnityEngine.UI;
 using VampireStudios.Systems.Data;
@@ -33,10 +36,12 @@ namespace VampireStudios.Systems.SaveAndReadFiles
             LoadRating();
         }
 
-        public void SaveRating()
+        public async Task SaveRating()
         {
             
             SaveFiles.Save(ratingText.text, AllPaths.ratingPath + ".vmbin");
+            var cloudrating = new Dictionary<string, object> { { "rating", ratingText.text } };
+            await CloudSaveService.Instance.Data.Player.SaveAsync(cloudrating);
         }
 
         private void LoadRating()

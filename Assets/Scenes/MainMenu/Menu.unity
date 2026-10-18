@@ -9187,6 +9187,7 @@ GameObject:
   - component: {fileID: 1968632875}
   - component: {fileID: 1968632874}
   - component: {fileID: 1968632876}
+  - component: {fileID: 1968632877}
   m_Layer: 0
   m_Name: MenuManager
   m_TagString: Untagged
@@ -9298,6 +9299,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Systems.InternetChecker
   noInternetUI: {fileID: 4844443653469256973}
+--- !u!114 &1968632877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968632868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8db0cbedbfb22d645a31b4361efb6cbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1993969356
 GameObject:
   m_ObjectHideFlags: 0

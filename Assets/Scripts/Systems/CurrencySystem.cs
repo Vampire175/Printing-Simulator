@@ -1,4 +1,8 @@
+using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
+using Unity.Services.CloudSave;
 using UnityEngine;
 using UnityEngine.UI;
 using VampireStudios.Systems.Data;
@@ -30,7 +34,13 @@ namespace VampireStudios.Systems
             coins += value;
             SaveFiles.Save(coins.ToString(),AllPaths.playerDirectoryPath+"coins.vmbin");
             LeaderboardsMenu.AddScore();
-            
+            _ = SaveCoinsToCloud();
+        }
+
+        private static async Task SaveCoinsToCloud()
+        {
+            var cloudCoins = new Dictionary<string, object> { { "coins", coins.ToString() } };
+            await CloudSaveService.Instance.Data.Player.SaveAsync(cloudCoins);
         }
     }
 }

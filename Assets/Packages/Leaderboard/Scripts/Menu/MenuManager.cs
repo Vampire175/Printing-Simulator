@@ -116,6 +116,7 @@ public class MenuManager : MonoBehaviour
             await AuthenticationService.Instance.SignInWithUsernamePasswordAsync(username, password);
             SaveFiles.Save(username, AllPaths.playernamePath + ".vmbin");
             SaveFiles.Save(password, AllPaths.playerPassPath + ".vmbin");
+            LoadOnSignIn.LoadAll();
         }
         catch (AuthenticationException exception)
         {
