@@ -41,11 +41,14 @@ namespace VampireStudios.Systems
                 {
                     if (tableid == 0)
                     {
-                        string uiName = nameText.text.Trim();
-                        string uiColor = colorText.text.Trim();
-                        int uiLeft = int.Parse(leftText.text.Replace("%", "").Trim());
-                        string filName = filament.filamentName.Trim();
-                        string filColor = filament.color.Trim();
+                        string uiName = CleanString(nameText.text);
+                        string uiColor = CleanString(colorText.text);
+                        string leftui = CleanString(leftText.text.Split(".")[0]);
+
+                        int uiLeft = int.TryParse(leftui, out int result) ? result : 0;
+ 
+                        string filName = CleanString(filament.filamentName);
+                        string filColor = CleanString(filament.color);
                         int filLeft = int.Parse(filament.left.ToString().Trim());
 
                         if (uiName == filName && uiColor == filColor && uiLeft <= filLeft)
@@ -101,6 +104,18 @@ namespace VampireStudios.Systems
                 //donothing
                 filamentFound = false;
             }
+        }
+
+
+        string CleanString(string input)
+        {
+            return input
+                        .Replace("%", "")
+                        .Replace("\r", "")
+                        .Replace("\n", "")
+                        .Replace("\uFEFF", "")
+                        .Replace("\u200B", "")
+                        .Trim();
         }
     }
 }

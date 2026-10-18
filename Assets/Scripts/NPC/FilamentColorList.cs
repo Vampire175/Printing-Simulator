@@ -57,5 +57,12 @@ namespace VampireStudios.NPC
             filaments.RemoveAll(filament => filament.Trim() == ""); // Remove empty lines
             filamentsForDropDown = filaments.Skip(1).ToList();
         }
+
+        private void Update()
+        {
+            
+        }
     }
+
+    
 }

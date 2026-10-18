@@ -14,7 +14,7 @@ namespace VampireStudios.NPC
         [HideInInspector] public Text filamentName, filamentColor, infill;
         private bool hasOrdered = false;
         private string orderDetails;
-        private string rawFilamentName;
+        public string rawFilamentName;
         private bool standingAtPlayerDesk = false;
         [HideInInspector] public Slider timeslider;
         [HideInInspector] public Button acceptButton, rejectButton;
@@ -25,28 +25,27 @@ namespace VampireStudios.NPC
         public bool orderDelivered = false;
         public int waitingBoxPriority;
         public GameObject waitingBox;
-        private int infillIndex,colorIndex;
+        private int infillIndex, colorIndex;
 
 
         public void Order()
         {
             if (!hasOrdered)
             {
-               
+                
                 hasOrdered = true;
 
-                int filamentIndex = Random.Range(0, FilamentColorList.filaments.Count);
+                
+
                 colorIndex = Random.Range(0, FilamentColorList.filamentColors.Count);
                 infillIndex = Random.Range(1, 101);
-
-                rawFilamentName = FilamentColorList.filaments[filamentIndex];
 
                 if (waitingBox.GetComponent<WaitingBox>().priority == 0)
                 {
                     standingAtPlayerDesk = true;
                     SoundManager.PlaySound(SoundType.Order);
                     orderPanel.SetActive(true);
-                    if (!TutorialSystem.isTutorialFinished)
+                    if (CurrencySystem.coins==100)
                     {
                         filamentName.text = "Filament:-PLA";
                         filamentColor.text = "Color:-Red";
@@ -70,7 +69,7 @@ namespace VampireStudios.NPC
                     waitingBox.GetComponent<WaitingBox>().assignedWorker.TakeOrder(rawFilamentName, FilamentColorList.filamentColors[colorIndex], infillIndex, this);
                     orderDetails = $"Order Details:\nFilament: {rawFilamentName}\nColor: {FilamentColorList.filamentColors[colorIndex]}\nInfill: {infillIndex}%";
                 }
-                waitingBox.GetComponent<WaitingBox>().isOccupied=true;
+                waitingBox.GetComponent<WaitingBox>().isOccupied = true;
             }
         }
 
@@ -84,7 +83,7 @@ namespace VampireStudios.NPC
                 acceptButton.gameObject.SetActive(false);
                 rejectButton.gameObject.SetActive(false);
             }
-                StartWaiting();
+            StartWaiting();
         }
 
         private void StartWaiting()
@@ -100,7 +99,8 @@ namespace VampireStudios.NPC
             {
                 Invoke(nameof(AngryMode), 180f);
             }
-            else { 
+            else
+            {
                 //donothing
             }
         }
@@ -112,7 +112,7 @@ namespace VampireStudios.NPC
 
         private void AngryMode()
         {
-            
+
             if (standingAtPlayerDesk)
             {
                 angryModePanel.SetActive(true);
@@ -168,7 +168,7 @@ namespace VampireStudios.NPC
                 ModelLogic model = gameObject.GetComponentInChildren<ModelLogic>();
                 if (string.Equals(CleanString(model.orderDetailsonModel.ToLower()), CleanString(orderDetails.ToLower())))
                 {
-                    
+
                     gameObject.GetComponent<RatingSystem>().Rate(true, model.time, model.quality);
                     CurrencySystem.UpdateCoins(PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex);
                     if (standingAtPlayerDesk)

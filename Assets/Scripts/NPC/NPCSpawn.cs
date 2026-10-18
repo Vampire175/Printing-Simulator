@@ -91,54 +91,81 @@ namespace VampireStudios.NPC
         [ContextMenu("Spawn NPC")]
         public void Spawn()
         {
-            SearchForBoxes();
+            int filamentIndex = Random.Range(0, FilamentColorList.filaments.Count);
 
-            if (waitingBoxesNO.Count <= 0)
+            string rawFilamentName = CleanString(FilamentColorList.filaments[filamentIndex]);
+
+            if (PriceSetter.GetMarketPrice(rawFilamentName) < PriceManager.GetPrice(rawFilamentName))
             {
-                Debug.Log("No empty waiting boxes available.");
-                return;
+
+                return; // Skip spawning if the market price is lower than the set price
+                
             }
-
-            int randomIndexforNPC = Random.Range(0, npcPrefabs.Length);
-            randomIndexforModel = Random.Range(0, productImagesonSlicingApp.Length);
-
-            // Select and occupy a random empty box
-            GameObject targetBox = waitingBoxesNO[Random.Range(0, waitingBoxesNO.Count)];
-            targetBox.GetComponent<WaitingBox>().isOccupied = true;
-            
-            // Spawn the NPC
-            GameObject npc = Instantiate(npcPrefabs[randomIndexforNPC], transform.position, Quaternion.identity);
-
-            if (targetBox.GetComponent<WaitingBox>().priority > 0)
+            else
             {
-                npc.GetComponent<Interact>().isInteractable = false;
+                
+                SearchForBoxes();
+
+                if (waitingBoxesNO.Count <= 0)
+                {
+                    Debug.Log("No empty waiting boxes available.");
+                    return;
+                }
+
+                int randomIndexforNPC = Random.Range(0, npcPrefabs.Length);
+                randomIndexforModel = Random.Range(0, productImagesonSlicingApp.Length);
+
+                // Select and occupy a random empty box
+                GameObject targetBox = waitingBoxesNO[Random.Range(0, waitingBoxesNO.Count)];
+                targetBox.GetComponent<WaitingBox>().isOccupied = true;
+
+                // Spawn the NPC
+                GameObject npc = Instantiate(npcPrefabs[randomIndexforNPC], transform.position, Quaternion.identity);
+
+                if (targetBox.GetComponent<WaitingBox>().priority > 0)
+                {
+                    npc.GetComponent<Interact>().isInteractable = false;
+                }
+
+                // Set up the movement target
+                npc.GetComponent<NPCController>().target = targetBox.transform;
+
+                // Pass down UI data to the NPC's order script
+                NPCOrder npcOrder = npc.GetComponent<NPCOrder>();
+
+                npcOrder.rawFilamentName = rawFilamentName;
+                npcOrder.orderPanel = orderPanel;
+                npcOrder.filamentName = filamentName;
+                npcOrder.filamentColor = filamentColor;
+                npcOrder.infill = infill;
+                npcOrder.timeSliderObj = timeSliderObj;
+                npcOrder.timeslider = timeSliderObj.GetComponentInChildren<Slider>();
+                npcOrder.acceptButton = acceptButton;
+                npcOrder.rejectButton = rejectButton;
+                npcOrder.angryModePanel = angryModePanel;
+                npcOrder.happyModePanel = happyModePanel;
+                npcOrder.imageShowingTab = imageShowingTab;
+                npcOrder.productImageonSlicingApp = productImagesonSlicingApp[randomIndexforModel];
+                npcOrder.imageIndex = randomIndexforModel;
+                npcOrder.modelReadyText = modelReadyText;
+                npcOrder.waitingBox = targetBox;
+
+                npc.GetComponent<RatingSystem>().ratingText = rating;
+
+                // NOTE: The NavMesh checking logic should be handled inside the NPCController script 
+                // when it actually detects it has reached 'targetBox.transform'.
             }
+        }
 
-            // Set up the movement target
-            npc.GetComponent<NPCController>().target = targetBox.transform;
-
-            // Pass down UI data to the NPC's order script
-            NPCOrder npcOrder = npc.GetComponent<NPCOrder>();
-            npcOrder.orderPanel = orderPanel;
-            npcOrder.filamentName = filamentName;
-            npcOrder.filamentColor = filamentColor;
-            npcOrder.infill = infill;
-            npcOrder.timeSliderObj = timeSliderObj;
-            npcOrder.timeslider = timeSliderObj.GetComponentInChildren<Slider>();
-            npcOrder.acceptButton = acceptButton;
-            npcOrder.rejectButton = rejectButton;
-            npcOrder.angryModePanel = angryModePanel;
-            npcOrder.happyModePanel = happyModePanel;
-            npcOrder.imageShowingTab = imageShowingTab;
-            npcOrder.productImageonSlicingApp = productImagesonSlicingApp[randomIndexforModel];
-            npcOrder.imageIndex = randomIndexforModel;
-            npcOrder.modelReadyText = modelReadyText;
-            npcOrder.waitingBox = targetBox;
-
-            npc.GetComponent<RatingSystem>().ratingText = rating;
-
-            // NOTE: The NavMesh checking logic should be handled inside the NPCController script 
-            // when it actually detects it has reached 'targetBox.transform'.
+        string CleanString(string input)
+        {
+            return input
+                        .Replace("%", "")
+                        .Replace("\r", "")
+                        .Replace("\n", "")
+                        .Replace("\uFEFF", "")
+                        .Replace("\u200B", "")
+                        .Trim();
         }
 
         private float SpawnTime(int rank)

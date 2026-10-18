@@ -4,6 +4,7 @@ using Unity.Services.Core;
 using Unity.Services.RemoteConfig;
 using UnityEngine;
 using UnityEngine.UI;
+using VampireStudios.NPC;
 
 namespace VampireStudios.Systems
 {
@@ -53,9 +54,9 @@ namespace VampireStudios.Systems
         [SerializeField] private bool isabs;
         [SerializeField] private bool istpu;
         [SerializeField] private bool ispetg;
+
         async Task InitializeRemote()
         {
-
             RemoteConfigService.Instance.FetchCompleted += SetSettings;
             RemoteConfigService.Instance.SetEnvironmentID("production");
             await RemoteConfigService.Instance.FetchConfigsAsync(new userAttributes(), new appAttributes());
@@ -73,6 +74,11 @@ namespace VampireStudios.Systems
             }
         }
 
+        private void Start()
+        {
+            caller();
+        }
+
         private void OnDestroy()
         {
             RemoteConfigService.Instance.FetchCompleted -= SetSettings;
@@ -82,77 +88,103 @@ namespace VampireStudios.Systems
         {
             try
             {
-                plared.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPrice");
-                plablack.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPrice");
-                playellow.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPrice");
-                plagrey.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPrice");
-                plablue.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPrice");
-                plagreen.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPrice");
-                plawhite.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPrice");
-                plaplusred.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPlusPrice");
-                plaplusblack.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPlusPrice");
-                plaplusyellow.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPlusPrice");
-                plaplusgrey.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPlusPrice");
-                plaplusblue.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPlusPrice");
-                plaplusgreen.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPlusPrice");
-                plapluswhite.price = RemoteConfigService.Instance.appConfig.GetInt("PLAPlusPrice");
-                absred.price = RemoteConfigService.Instance.appConfig.GetInt("ABSPrice");
-                absblack.price = RemoteConfigService.Instance.appConfig.GetInt("ABSPrice");
-                absyellow.price = RemoteConfigService.Instance.appConfig.GetInt("ABSPrice");
-                absgrey.price = RemoteConfigService.Instance.appConfig.GetInt("ABSPrice");
-                absblue.price = RemoteConfigService.Instance.appConfig.GetInt("ABSPrice");
-                absgreen.price = RemoteConfigService.Instance.appConfig.GetInt("ABSPrice");
-                abswhite.price = RemoteConfigService.Instance.appConfig.GetInt("ABSPrice");
-                tpured.price = RemoteConfigService.Instance.appConfig.GetInt("TPUPrice");
-                tpublack.price = RemoteConfigService.Instance.appConfig.GetInt("TPUPrice");
-                tpuyellow.price = RemoteConfigService.Instance.appConfig.GetInt("TPUPrice");
-                tpugrey.price = RemoteConfigService.Instance.appConfig.GetInt("TPUPrice");
-                tpublue.price = RemoteConfigService.Instance.appConfig.GetInt("TPUPrice");
-                tpugreen.price = RemoteConfigService.Instance.appConfig.GetInt("TPUPrice");
-                tpuwhite.price = RemoteConfigService.Instance.appConfig.GetInt("TPUPrice");
-                petgred.price = RemoteConfigService.Instance.appConfig.GetInt("PETGPrice");
-                petgblack.price = RemoteConfigService.Instance.appConfig.GetInt("PETGPrice");
-                petgyellow.price = RemoteConfigService.Instance.appConfig.GetInt("PETGPrice");
-                petggrey.price = RemoteConfigService.Instance.appConfig.GetInt("PETGPrice");
-                petgblue.price = RemoteConfigService.Instance.appConfig.GetInt("PETGPrice");
-                petggreen.price = RemoteConfigService.Instance.appConfig.GetInt("PETGPrice");
-                petgwhite.price = RemoteConfigService.Instance.appConfig.GetInt("PETGPrice");
+                var cfg = RemoteConfigService.Instance.appConfig;
 
-                plared.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLADemand");
-                plablack.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLADemand");
-                playellow.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLADemand");
-                plagrey.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLADemand");
-                plablue.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLADemand");
-                plagreen.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLADemand");
-                plawhite.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLADemand");
-                plaplusred.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLAPlusDemand");
-                plaplusblack.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLAPlusDemand");
-                plaplusyellow.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLAPlusDemand");
-                plaplusgrey.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLAPlusDemand");
-                plaplusblue.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLAPlusDemand");
-                plaplusgreen.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLAPlusDemand");
-                plapluswhite.demand = RemoteConfigService.Instance.appConfig.GetFloat("PLAPlusDemand");
-                absred.demand = RemoteConfigService.Instance.appConfig.GetFloat("ABSDemand");
-                absblack.demand = RemoteConfigService.Instance.appConfig.GetFloat("ABSDemand");
-                absyellow.demand = RemoteConfigService.Instance.appConfig.GetFloat("ABSDemand");
-                absgrey.demand = RemoteConfigService.Instance.appConfig.GetFloat("ABSDemand");
-                absblue.demand = RemoteConfigService.Instance.appConfig.GetFloat("ABSDemand");
-                absgreen.demand = RemoteConfigService.Instance.appConfig.GetFloat("ABSDemand");
-                abswhite.demand = RemoteConfigService.Instance.appConfig.GetFloat("ABSDemand");
-                tpured.demand = RemoteConfigService.Instance.appConfig.GetFloat("TPUDemand");
-                tpublack.demand = RemoteConfigService.Instance.appConfig.GetFloat("TPUDemand");
-                tpuyellow.demand = RemoteConfigService.Instance.appConfig.GetFloat("TPUDemand");
-                tpugrey.demand = RemoteConfigService.Instance.appConfig.GetFloat("TPUDemand");
-                tpublue.demand = RemoteConfigService.Instance.appConfig.GetFloat("TPUDemand");
-                tpugreen.demand = RemoteConfigService.Instance.appConfig.GetFloat("TPUDemand");
-                tpuwhite.demand = RemoteConfigService.Instance.appConfig.GetFloat("TPUDemand");
-                petgred.demand = RemoteConfigService.Instance.appConfig.GetFloat("PETGDemand");
-                petgblack.demand = RemoteConfigService.Instance.appConfig.GetFloat("PETGDemand");
-                petgyellow.demand = RemoteConfigService.Instance.appConfig.GetFloat("PETGDemand");
-                petggrey.demand = RemoteConfigService.Instance.appConfig.GetFloat("PETGDemand");
-                petgblue.demand = RemoteConfigService.Instance.appConfig.GetFloat("PETGDemand");
-                petggreen.demand = RemoteConfigService.Instance.appConfig.GetFloat("PETGDemand");
-                petgwhite.demand = RemoteConfigService.Instance.appConfig.GetFloat("PETGDemand");
+                // Read each key once
+                int plaPrice = cfg.GetInt("PLAPrice");
+                int plaPlusPrice = cfg.GetInt("PLAPlusPrice");
+                int absPrice = cfg.GetInt("ABSPrice");
+                int tpuPrice = cfg.GetInt("TPUPrice");
+                int petgPrice = cfg.GetInt("PETGPrice");
+
+                int plaMarketPrice = cfg.GetInt("PLAMarketPrice");
+                int plaPlusMarketPrice = cfg.GetInt("PLAPlusMarketPrice");
+                int absMarketPrice = cfg.GetInt("ABSMarketPrice");
+                int tpuMarketPrice = cfg.GetInt("TPUMarketPrice");
+                int petgMarketPrice = cfg.GetInt("PETGMarketPrice");
+
+
+                // ---------- PLA ----------
+                plared.price = plaPrice;
+                plablack.price = plaPrice;
+                playellow.price = plaPrice;
+                plagrey.price = plaPrice;
+                plablue.price = plaPrice;
+                plagreen.price = plaPrice;
+                plawhite.price = plaPrice;
+
+                plared.marketPrice = plaMarketPrice;
+                plablack.marketPrice = plaMarketPrice;
+                playellow.marketPrice = plaMarketPrice;
+                plagrey.marketPrice = plaMarketPrice;
+                plablue.marketPrice = plaMarketPrice;
+                plagreen.marketPrice = plaMarketPrice;
+                plawhite.marketPrice = plaMarketPrice;
+
+                // ---------- PLA+ ----------
+                plaplusred.price = plaPlusPrice;
+                plaplusblack.price = plaPlusPrice;
+                plaplusyellow.price = plaPlusPrice;
+                plaplusgrey.price = plaPlusPrice;
+                plaplusblue.price = plaPlusPrice;
+                plaplusgreen.price = plaPlusPrice;
+                plapluswhite.price = plaPlusPrice;
+                
+                plaplusred.marketPrice = plaPlusMarketPrice;
+                plaplusblack.marketPrice = plaPlusMarketPrice;
+                plaplusyellow.marketPrice = plaPlusMarketPrice;
+                plaplusgrey.marketPrice = plaPlusMarketPrice;
+                plaplusblue.marketPrice = plaPlusMarketPrice;
+                plaplusgreen.marketPrice = plaPlusMarketPrice;
+                plapluswhite.marketPrice = plaPlusMarketPrice;
+
+                // ---------- ABS ----------
+                absred.price = absPrice;
+                absblack.price = absPrice;
+                absyellow.price = absPrice;
+                absgrey.price = absPrice;
+                absblue.price = absPrice;
+                absgreen.price = absPrice;
+                abswhite.price = absPrice;
+                absred.marketPrice = absMarketPrice;
+                absblack.marketPrice = absMarketPrice;
+                absyellow.marketPrice = absMarketPrice;
+                absgrey.marketPrice = absMarketPrice;
+                absblue.marketPrice = absMarketPrice;
+                absgreen.marketPrice = absMarketPrice;
+
+
+
+                // ---------- TPU ----------
+                tpured.price = tpuPrice;
+                tpublack.price = tpuPrice;
+                tpuyellow.price = tpuPrice;
+                tpugrey.price = tpuPrice;
+                tpublue.price = tpuPrice;
+                tpugreen.price = tpuPrice;
+                tpuwhite.price = tpuPrice;
+                tpured.marketPrice = tpuMarketPrice;
+                tpublack.marketPrice = tpuMarketPrice;
+                tpuyellow.marketPrice = tpuMarketPrice;
+                tpugrey.marketPrice = tpuMarketPrice;
+                tpublue.marketPrice = tpuMarketPrice;
+                tpugreen.marketPrice = tpuMarketPrice;
+                
+
+                // ---------- PETG ----------
+                petgred.price = petgPrice;
+                petgblack.price = petgPrice;
+                petgyellow.price = petgPrice;
+                petggrey.price = petgPrice;
+                petgblue.price = petgPrice;
+                petggreen.price = petgPrice;
+                petgwhite.price = petgPrice;
+                petgred.marketPrice = petgMarketPrice;
+                petgblack.marketPrice = petgMarketPrice;
+                petgyellow.marketPrice = petgMarketPrice;
+                petggrey.marketPrice = petgMarketPrice;
+                petgblue.marketPrice = petgMarketPrice;
+                petggreen.marketPrice = petgMarketPrice;
             }
             catch (System.Exception e)
             {
@@ -182,13 +214,31 @@ namespace VampireStudios.Systems
             {
                 gameObject.GetComponent<Text>().text = $"$ {petgred.price}";
             }
-
-            
         }
 
         public void caller()
         {
             RemoteConfigService.Instance.FetchConfigsAsync(new userAttributes(), new appAttributes());
+        }
+
+        public static int GetMarketPrice(string filamentType)
+        {
+            switch (filamentType.ToLower())
+            {
+                case "pla":
+                    return RemoteConfigService.Instance.appConfig.GetInt("PLAMarketPrice");
+                case "pla+":
+                    return RemoteConfigService.Instance.appConfig.GetInt("PLAPlusMarketPrice");
+                case "abs":
+                    return RemoteConfigService.Instance.appConfig.GetInt("ABSMarketPrice");
+                case "tpu":
+                    return RemoteConfigService.Instance.appConfig.GetInt("TPUMarketPrice");
+                case "petg":
+                    return RemoteConfigService.Instance.appConfig.GetInt("PETGMarketPrice");
+                default:
+                    Debug.LogWarning($"Unknown filament type: {filamentType}");
+                    return 0;
+            }
         }
     }
 }

@@ -6,6 +6,6 @@ public class FilamentScriptableObject : ScriptableObject
     public string filamentName;
     public string color;
     public GameObject filamentPrefab;
-    public float demand;
     public int price;
+    public int marketPrice;
 }
