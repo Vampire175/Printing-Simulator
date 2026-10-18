@@ -223,5 +223,34 @@ namespace VampireStudios.Systems.Shop
                 InitializePrices();
             }
         }
+
+        private void Update()
+        {
+            List<WaitingBox> waitingBoxes = new List<WaitingBox>(FindObjectsOfType<WaitingBox>());
+            bool anyOccupied = false;
+            foreach (var box in waitingBoxes)
+            {
+                if (box.isOccupied)
+                {
+                    anyOccupied = true;
+                    break;
+                }
+            }
+
+            if (anyOccupied)
+            {
+                pla.interactable = false;
+                plaplus.interactable = false;
+                abs.interactable = false;
+                petg.interactable = false;
+                tpu.interactable = false;//Do not allow changing prices while waiting boxes are occupied
+            }
+            else {                 pla.interactable = true;
+                plaplus.interactable = true;
+                abs.interactable = true;
+                petg.interactable = true;
+                tpu.interactable = true;
+            }
+        }
     }
 }
