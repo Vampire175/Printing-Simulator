@@ -11,7 +11,7 @@ namespace VampireStudios.Systems
         
         public void BuyFilament()
         {
-            if (!TutorialSystem.isTutorialFinished)
+            if (CurrencySystem.coins==100)
             {
                 TutorialSystem.currentTask++;
             }

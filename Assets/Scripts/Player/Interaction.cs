@@ -8,8 +8,9 @@ namespace VampireStudios.Player
     public class Interaction : MonoBehaviour
     {
         #region Variables
-        private bool hasModelinHand=false;
+        private bool hasModelinHand = false;
         private GameObject model;
+        private bool canInteractWithCustomer = false;
         #endregion
 
         #region Unity Methods
@@ -56,7 +57,7 @@ namespace VampireStudios.Player
             if (Physics.Raycast(ray, out RaycastHit hit, 8f) &&
                 hit.collider.GetComponent<Interact>().isInteractable)
             {
-                if(hit.collider.CompareTag("Computer"))
+                if (hit.collider.CompareTag("Computer"))
                 {
                     hit.collider.GetComponent<ComputerInteract>().ToggleComputer();
                     if (!TutorialSystem.isTutorialFinished && TutorialSystem.currentTask == Tasks.AccessComputer)
@@ -65,16 +66,16 @@ namespace VampireStudios.Player
                     }
                 }
 
-                if(hit.collider.CompareTag("Model"))
+                if (hit.collider.CompareTag("Model"))
                 {
                     hit.collider.GetComponent<ModelLogic>().PickupModel();
                     hasModelinHand = true;
                     model = hit.collider.gameObject;
                 }
 
-                if (hit.collider.CompareTag("Customer") && hasModelinHand)
+                if (hit.collider.CompareTag("Customer") && hasModelinHand && canInteractWithCustomer)
                 {
-                    if (!TutorialSystem.isTutorialFinished)
+                    if (CurrencySystem.coins == 100)
                     {
                         TutorialSystem.currentTask++;
                     }
@@ -87,5 +88,10 @@ namespace VampireStudios.Player
         }
 
         #endregion
+
+        public void SetCanInteractWithCustomer(bool value)
+        {
+            canInteractWithCustomer = value;
+        }
     }
 }

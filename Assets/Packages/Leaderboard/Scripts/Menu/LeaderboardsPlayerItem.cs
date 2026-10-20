@@ -4,6 +4,8 @@ using UnityEngine;
 using TMPro;
 using Unity.Services.Leaderboards.Models;
 using UnityEngine.UI;
+using VampireStudios.Systems.SaveAndReadFiles;
+using VampireStudios.Systems.Data;
 
 public class LeaderboardsPlayerItem : MonoBehaviour
 {
@@ -23,10 +25,20 @@ public class LeaderboardsPlayerItem : MonoBehaviour
     
     public void Initialize(LeaderboardEntry player)
     {
-        this.player = player;
-        rankText.text = (player.Rank + 1).ToString();
-        nameText.text = player.PlayerName.Split('#')[0];
-        scoreText.text = player.Score.ToString();
+        if(player.PlayerName.Split('#')[0] == ReadFiles.Load(AllPaths.playernamePath + ".vmbin"))
+        {
+            this.player = player;
+            rankText.text = (player.Rank + 1).ToString();
+            nameText.text = player.PlayerName.Split('#')[0];
+            scoreText.text = (int.Parse(ReadFiles.Load(AllPaths.ratingPath + ".vmbin")) + int.Parse(ReadFiles.Load(AllPaths.playerDirectoryPath + "/coins.vmbin"))).ToString();
+        }
+        else
+        {
+            this.player = player;
+            rankText.text = (player.Rank + 1).ToString();
+            nameText.text = player.PlayerName.Split('#')[0];
+            scoreText.text = player.Score.ToString();
+        }
     }
     
     private void Clicked()

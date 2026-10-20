@@ -117,6 +117,7 @@ public class MenuManager : MonoBehaviour
             SaveFiles.Save(username, AllPaths.playernamePath + ".vmbin");
             SaveFiles.Save(password, AllPaths.playerPassPath + ".vmbin");
             LoadOnSignIn.LoadAll();
+            
         }
         catch (AuthenticationException exception)
         {
@@ -131,12 +132,20 @@ public class MenuManager : MonoBehaviour
     public async void SignUpWithUsernameAndPasswordAsync(string username, string password)
     {
         print("Signing up");
+
+        if (username == "Player")
+        {
+            ShowError(ErrorMenu.Action.OpenAuthMenu, "Username contains inappropriate words. Please choose a different username.", "OK");
+            return;
+        }
+
         if (UsernameRegister.CheckForProfanity(username))
         {
             ShowError(ErrorMenu.Action.OpenAuthMenu, "Username contains inappropriate words. Please choose a different username.", "OK");
 
             return;
         }
+
         else
         {
             PanelManager.Open("loading");
@@ -144,11 +153,13 @@ public class MenuManager : MonoBehaviour
             {
                 await AuthenticationService.Instance.SignUpWithUsernamePasswordAsync(username, password);
 
-                await AuthenticationService.Instance.UpdatePlayerNameAsync(username);
-                
                 SaveFiles.Save(username, AllPaths.playernamePath + ".vmbin");
 
                 SaveFiles.Save(password, AllPaths.playerPassPath + ".vmbin");
+
+                await AuthenticationService.Instance.UpdatePlayerNameAsync(ReadFiles.Load(AllPaths.playernamePath + ".vmbin"));
+                
+                
 
                 LeaderboardsMenu.AddScore();
             }
@@ -172,6 +183,7 @@ public class MenuManager : MonoBehaviour
 
     public void SignOut()
     {
+       
         AuthenticationService.Instance.SignOut();
         PanelManager.CloseAll();
         PanelManager.Open("auth");

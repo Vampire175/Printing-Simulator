@@ -40,7 +40,7 @@ public class AuthenticationMenu : Panel
     {
         string user = usernameInput.text.Trim();
         string pass = passwordInput.text.Trim();
-    
+        
         if (string.IsNullOrEmpty(user) == false && string.IsNullOrEmpty(pass) == false)
         {
             MenuManager.Singleton.SignInWithUsernameAndPasswordAsync(user, pass);
