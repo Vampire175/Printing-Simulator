@@ -84,6 +84,7 @@ public class LeaderboardsMenu : Panel
                 AddScoreAsync(false);
             else AddScoreAsync(true);//100 is initial score
         
+
        
     }
 

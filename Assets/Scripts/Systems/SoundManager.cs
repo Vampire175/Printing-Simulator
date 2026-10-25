@@ -63,6 +63,13 @@ public class SoundManager : MonoBehaviour
         // Separate AudioSource for looping sounds
         loopAudioSource = gameObject.AddComponent<AudioSource>();
         loopAudioSource.loop = true;
+
+
+            QualitySettings.vSyncCount = 0;
+
+            Application.targetFrameRate = 120;
+        
+
     }
 
     /// <summary>

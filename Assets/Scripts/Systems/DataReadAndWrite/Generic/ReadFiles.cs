@@ -32,7 +32,9 @@ namespace VampireStudios.Systems.SaveAndReadFiles
                 if (!File.Exists(path))
                 {
                     print("File Not Found!");
+                    return null;
                     throw new FileNotFoundException();
+                    
                 }
 
                 string data;
