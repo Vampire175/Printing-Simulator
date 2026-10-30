@@ -101,6 +101,7 @@ public class LeaderboardsMenu : Panel
             {
                 var playerEntry = await LeaderboardsService.Instance.AddPlayerScoreAsync("PrintingSimulator", int.Parse(ReadFiles.Load(AllPaths.ratingPath + ".vmbin")) + int.Parse(ReadFiles.Load(AllPaths.playerDirectoryPath + "/coins.vmbin")));
                 
+                
             }
         }
         catch (Exception exception)

@@ -40,6 +40,7 @@ namespace VampireStudios.Systems.SaveAndReadFiles
         {
             
             SaveFiles.Save(ratingText.text, AllPaths.ratingPath + ".vmbin");
+            LeaderboardsMenu.AddScore();
             var cloudrating = new Dictionary<string, object> { { "rating", ratingText.text } };
             await CloudSaveService.Instance.Data.Player.SaveAsync(cloudrating);
         }
