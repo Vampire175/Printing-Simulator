@@ -138,8 +138,8 @@ namespace VampireStudios.Systems
         private void RemoveCompleteText()
         {
             tutorialComplete.gameObject.SetActive(true);
-            CurrencySystem.UpdateCoins(50);//Give a bonus of $50
-            
+            CurrencySystem.instance.UpdateCoins(50);//Give a bonus of $50
+
             Destroy(tutorialUI);
             Destroy(gameObject);
         }

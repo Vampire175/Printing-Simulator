@@ -106,6 +106,7 @@ namespace VampireStudios.Systems.Data
             if (Directory.Exists(dataPath))
             {
                 Directory.Delete(dataPath, true);
+                PlayerPrefs.DeleteAll();
                 Debug.Log("All paths deleted successfully.");
             }
             else

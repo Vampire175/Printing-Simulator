@@ -30,7 +30,7 @@ namespace VampireStudios.Systems
                         instantiatedFilament.GetComponent<FilamentData>().isAnythingChanged = true;
                         FilamentChecker.filamentObjects.Add(instantiatedFilament.GetComponent<FilamentData>());
                     
-                        CurrencySystem.UpdateCoins(-filamentConnector.filamentScriptableObject.price);
+                        CurrencySystem.instance.UpdateCoins(-filamentConnector.filamentScriptableObject.price);
                     }
                     else
                     {

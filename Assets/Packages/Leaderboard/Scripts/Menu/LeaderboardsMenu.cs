@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System;
 using System.IO;
 using System.Threading.Tasks;
@@ -99,9 +100,12 @@ public class LeaderboardsMenu : Panel
             }
             else
             {
-                var playerEntry = await LeaderboardsService.Instance.AddPlayerScoreAsync("PrintingSimulator", int.Parse(ReadFiles.Load(AllPaths.ratingPath + ".vmbin")) + int.Parse(ReadFiles.Load(AllPaths.playerDirectoryPath + "/coins.vmbin")));
                 
+                int score = int.Parse(ReadFiles.Load(AllPaths.ratingPath + ".vmbin")) + int.Parse(ReadFiles.Load(AllPaths.playerDirectoryPath + "/coins.vmbin"));
+               
+                await LeaderboardsService.Instance.AddPlayerScoreAsync("PrintingSimulator", score);
                 
+
             }
         }
         catch (Exception exception)
