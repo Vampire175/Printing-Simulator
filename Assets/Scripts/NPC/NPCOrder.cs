@@ -171,6 +171,7 @@ namespace VampireStudios.NPC
 
                     gameObject.GetComponent<RatingSystem>().Rate(true, model.time, model.quality);
                     CurrencySystem.instance.UpdateCoins(PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex);
+                    EarningsProfitLossManager.instance.UpdateEarnings(PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex);
                     if (standingAtPlayerDesk)
                     {
                         happyModePanel.SetActive(true);

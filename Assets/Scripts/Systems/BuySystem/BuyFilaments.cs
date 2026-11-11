@@ -31,6 +31,7 @@ namespace VampireStudios.Systems
                         FilamentChecker.filamentObjects.Add(instantiatedFilament.GetComponent<FilamentData>());
                     
                         CurrencySystem.instance.UpdateCoins(-filamentConnector.filamentScriptableObject.price);
+                        EarningsProfitLossManager.instance.UpdateCosts(filamentConnector.filamentScriptableObject.price);
                     }
                     else
                     {

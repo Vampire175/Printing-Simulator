@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using VampireStudios.Player;
 using VampireStudios.Systems;
 using VampireStudios.Systems.Shop;
+using VampireStudios.Systems.TimeManager;
 
 namespace VampireStudios.NPC
 {
@@ -34,6 +35,7 @@ namespace VampireStudios.NPC
         private float spawnTimer;
         private float currentSpawnDelay;
         private bool firstCustomerSpawned=false;
+        [SerializeField]private TimeManager timeManager;
         private void Start()
         {
             // Calculate our first spawn delay interval
@@ -55,7 +57,7 @@ namespace VampireStudios.NPC
 
          
             spawnTimer += Time.deltaTime;
-            if (spawnTimer >= currentSpawnDelay)
+            if (spawnTimer >= currentSpawnDelay&&timeManager.hour24!=5)
             {
                 Spawn();
                 spawnTimer = 0f; // Reset timer

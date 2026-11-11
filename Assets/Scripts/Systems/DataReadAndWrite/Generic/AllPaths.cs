@@ -89,6 +89,14 @@ namespace VampireStudios.Systems.Data
                 return path;
             }
         }
+        public static string lastdayearning
+        {
+            get
+            {
+                string path = playerDirectoryPath + "lastdayearning";
+                return path;
+            }
+        }
 
 
 

@@ -139,7 +139,7 @@ namespace VampireStudios.Systems
         {
             tutorialComplete.gameObject.SetActive(true);
             CurrencySystem.instance.UpdateCoins(50);//Give a bonus of $50
-
+            EarningsProfitLossManager.instance.UpdateEarnings(50);
             Destroy(tutorialUI);
             Destroy(gameObject);
         }

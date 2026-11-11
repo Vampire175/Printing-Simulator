@@ -4,6 +4,8 @@ namespace VampireStudios.Systems.TimeManager
     using UnityEngine;
     using TMPro;
     using UnityEngine.UI;
+    using VampireStudios.Systems.SaveAndReadFiles;
+    using VampireStudios.Systems.Data;
 
     public class TimeManager : MonoBehaviour
     {
@@ -20,6 +22,11 @@ namespace VampireStudios.Systems.TimeManager
         private int currentMinutes;   // minutes since midnight
         private float timer;
         private bool isRunning;
+        [SerializeField] private TextMeshProUGUI earningstext;
+        [SerializeField] private TextMeshProUGUI losstext;
+        [SerializeField] private TextMeshProUGUI profittext;
+        [SerializeField]private GameObject endDayUI;
+        public int hour24;
 
         private void Start()
         {
@@ -31,6 +38,7 @@ namespace VampireStudios.Systems.TimeManager
         // Call this to begin a fresh day at 9 AM
         public void StartDay()
         {
+            Time.timeScale = 1f;
             currentMinutes = startHour * 60;
             timer = 0f;
             isRunning = true;
@@ -54,16 +62,45 @@ namespace VampireStudios.Systems.TimeManager
                 if (currentMinutes >= endHour * 60)
                 {
                     isRunning = false;
-                    print("Ended");
+                    Time.timeScale = 0f;
+                    print("Day ended");
+                    endDayUI.SetActive(true);
+                    int earnings=EarningsProfitLossManager.instance.earnings;
+                    int cost=EarningsProfitLossManager.instance.cost;
+                    int profit=EarningsProfitLossManager.instance.profit;
+                    int loss=EarningsProfitLossManager.instance.loss;
+                    if (earnings > cost)
+                    {
+                        print($"Profit: {profit}");
+                        profittext.text=$"${profit}";
+                        losstext.text="$0";
+                        earningstext.text=$"${earnings}";
+                    }
+                    else if(earnings < cost)
+                    {
+                        print("Loss");
+                        losstext.text=$"${loss*-1}";
+                        profittext.text="$0";
+                        earningstext.text=$"${earnings}";
+                    }
+                    else
+                    {
+                        profittext.text="$0";
+                        losstext.text="$0";
+                        earningstext.text = $"${earnings}";
+                    }
+                    PlayerPrefs.DeleteAll();
                 }
 
                 SaveTime();
             }
+
+            
         }
 
         private void UpdateTimeText()
         {
-            int hour24 = currentMinutes / 60;
+            hour24 = currentMinutes / 60;
             int minute = currentMinutes % 60;
 
             string suffix = hour24 >= 12 ? "PM" : "AM";
@@ -117,5 +154,7 @@ namespace VampireStudios.Systems.TimeManager
         // Safety saves for when the app is closed or sent to background (mobile)
         private void OnApplicationPause(bool paused) { if (paused) SaveTime(); }
         private void OnApplicationQuit() { SaveTime(); }
+
+        
     }
 }
