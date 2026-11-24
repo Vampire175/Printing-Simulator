@@ -115,6 +115,8 @@ public class LeaderboardsMenu : Panel
 
     }
 
+   
+
     private async void LoadPlayers(int page)
     {
         nextButton.interactable = false;
@@ -140,6 +142,7 @@ public class LeaderboardsMenu : Panel
                     {
                         LeaderboardsPlayerItem item = Instantiate(useritem, playersContainer);
                         item.Initialize(scores.Results[i]);
+                       
                         isUserInLeaderboard = true;
                     }
                     else

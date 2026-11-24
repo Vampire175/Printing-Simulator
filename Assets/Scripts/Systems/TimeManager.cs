@@ -44,6 +44,7 @@ namespace VampireStudios.Systems.TimeManager
             isRunning = true;
             UpdateTimeText();
             SaveTime();
+            PlayerPrefs.SetInt("Day", PlayerPrefs.GetInt("Day", 0) + 1);
         }
 
         private void Update()
@@ -89,13 +90,23 @@ namespace VampireStudios.Systems.TimeManager
                         losstext.text="$0";
                         earningstext.text = $"${earnings}";
                     }
-                    PlayerPrefs.DeleteAll();
+                    
+
                 }
 
                 SaveTime();
             }
 
             
+        }
+        [ContextMenu("Delete Day Properties")]
+        public void DeleteDayProperties()
+        {
+            ClearSave();
+            PlayerPrefs.DeleteKey("Earnings");
+            PlayerPrefs.DeleteKey("Cost");
+            PlayerPrefs.DeleteKey("Profit");
+            PlayerPrefs.DeleteKey("Loss");
         }
 
         private void UpdateTimeText()

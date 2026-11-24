@@ -1,6 +1,8 @@
-using UnityEngine;
+using System.Linq;
 using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
+using VampireStudios.Systems.Data;
 
 public class AuthenticationMenu : Panel
 {
@@ -49,21 +51,30 @@ public class AuthenticationMenu : Panel
 
     private void SignUp()
     {
-
         string user = usernameInput.text.Trim();
         string pass = passwordInput.text.Trim();
-        if (string.IsNullOrEmpty(user) == false && string.IsNullOrEmpty(pass) == false)
+
+        if (string.IsNullOrEmpty(user) || string.IsNullOrEmpty(pass))
+            return;
+
+        string lowerUser = user.ToLower();
+        string[] bannedBrands = { "voodoo", "ketchapp", "miniclip", "supersonic", "saygames", "supercell" };
+
+        if (bannedBrands.Any(b => lowerUser.Contains(b)))
         {
-            if (IsPasswordValid(pass))
-            {
-                MenuManager.Singleton.SignUpWithUsernameAndPasswordAsync(user, pass);
-            }
-            else
-            {
-                ErrorMenu panel = (ErrorMenu)PanelManager.GetSingleton("error");
-                panel.Open(ErrorMenu.Action.None, "Password does not match requirements. Insert at least 1 uppercase, 1 lowercase, 1 digit and 1 symbol. With minimum 8 and a maximum of 30 characters.", "OK");
-            }
+            ErrorMenu panel = (ErrorMenu)PanelManager.GetSingleton("error");
+            panel.Open(ErrorMenu.Action.None, "Username cannot contain brand names", "OK");
+            return;
         }
+
+        if (!IsPasswordValid(pass))
+        {
+            ErrorMenu panel = (ErrorMenu)PanelManager.GetSingleton("error");
+            panel.Open(ErrorMenu.Action.None, "Password does not match requirements. Insert at least 1 uppercase, 1 lowercase, 1 digit and 1 symbol. With minimum 8 and a maximum of 30 characters.", "OK");
+            return;
+        }
+
+        MenuManager.Singleton.SignUpWithUsernameAndPasswordAsync(user, pass);
     }
     
     private bool IsPasswordValid(string password)

@@ -34,6 +34,7 @@ namespace VampireStudios.Systems
             }
 
             TableDataManager.printers[tableid].isPrinting = true;
+            TableDataManager.printers[tableid].CalculateCosts();
             Invoke(nameof(PrintingComplete), TableDataManager.printers[tableid].printingTime);
             filamentNameGiven = filamentName;
             colorGiven = color;

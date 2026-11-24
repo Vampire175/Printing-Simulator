@@ -26789,6 +26789,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1566850074}
   - component: {fileID: 1566850075}
+  - component: {fileID: 1566850077}
+  - component: {fileID: 1566850076}
   m_Layer: 0
   m_Name: End of day calculations
   m_TagString: Untagged
@@ -26827,6 +26829,31 @@ MonoBehaviour:
   cost: 0
   profit: 0
   loss: 0
+--- !u!114 &1566850076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1566850073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3586eb8a1735e6d40b4ca62a2c8dff32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Systems.UnityServiceInitializer
+  environmentName: production
+--- !u!114 &1566850077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1566850073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be416146abd9b5b439d0fc77f11bcf5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VampireStudios.Systems.ElectricityCalculations
 --- !u!1 &1568070601
 GameObject:
   m_ObjectHideFlags: 0
@@ -44546,7 +44573,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   npcDataObject: {fileID: 2580663437137872891}
-  printingTime: 20
+  printingTime: 100
   printingQuality: 3
   isPrinting: 0
   npcData: {fileID: 0}

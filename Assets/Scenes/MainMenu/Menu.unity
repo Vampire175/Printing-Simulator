@@ -170,7 +170,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: leaderboards
   container: {fileID: 1019618624}
-  playersPerPage: 20
+  playersPerPage: 10
   playerItemPrefab: {fileID: 1064627416952517656, guid: 73aff720891edbd4fb565fc6965ef0ae, type: 3}
   useritem: {fileID: 1064627416952517656, guid: dd3d655f55b20bc49915be5aff38b627, type: 3}
   playersContainer: {fileID: 199552964}
@@ -400,7 +400,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 56.5
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3497,7 +3497,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 631164076}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &631164076
 MonoBehaviour:
   m_ObjectHideFlags: 0

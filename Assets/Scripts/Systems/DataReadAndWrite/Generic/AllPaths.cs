@@ -6,6 +6,7 @@ namespace VampireStudios.Systems.Data
 {
     public class AllPaths : MonoBehaviour
     {
+        public static AllPaths instance;
         public static string dataPath
         {
             get
@@ -89,17 +90,12 @@ namespace VampireStudios.Systems.Data
                 return path;
             }
         }
-        public static string lastdayearning
+
+
+        private void Awake()
         {
-            get
-            {
-                string path = playerDirectoryPath + "lastdayearning";
-                return path;
-            }
+            instance = this;
         }
-
-
-
 
         private void Start()
         {

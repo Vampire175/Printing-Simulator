@@ -1,4 +1,6 @@
 using UnityEngine;
+using VampireStudios.Systems.Data;
+using VampireStudios.Systems.SaveAndReadFiles;
 
 namespace VampireStudios.Systems
 {
@@ -9,11 +11,33 @@ namespace VampireStudios.Systems
         public bool isPrinting = false;
         public CashCounterManager npcData;
 
+        private float costofday = 0;
         private void Start()
         {
             npcData = npcDataObject.GetComponent<CashCounterManager>();
+            costofday = PlayerPrefs.GetInt("costofday", 0);
         }
 
-        
+        public void CalculateCosts()
+        {
+            if (printingTime == 100)
+            {
+                int electricityConsumed = 130 * 100;//Lets suppose a printer with 130 watts is running for 100 seconds
+                costofday += electricityConsumed * 0.0003f;//0.0003 is the cost of electricity per watt in dollars
+                PlayerPrefs.SetInt("costofday", Mathf.RoundToInt(costofday));
+            }
+            else if (printingTime == 40)
+            {
+                int electricityConsumed = 350 * 40;//Lets suppose a printer with 350 watts is running for 100 seconds
+                costofday += electricityConsumed * 0.0003f;//0.0003 is the cost of electricity per watt in dollars
+                PlayerPrefs.SetInt("costofday", Mathf.RoundToInt(costofday));
+            }
+            else if (printingTime == 20)
+            {
+                int electricityConsumed = 500 * 20;//Lets suppose a printer with 500 watts is running for 100 seconds
+                costofday += electricityConsumed * 0.0003f;//0.0003 is the cost of electricity per watt in dollars
+                PlayerPrefs.SetInt("costofday", Mathf.RoundToInt(costofday));
+            }
+        }
     }
 }
