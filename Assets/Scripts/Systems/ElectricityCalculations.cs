@@ -6,6 +6,7 @@ namespace VampireStudios.Systems
 {
     public class ElectricityCalculations : MonoBehaviour
     {
+        [SerializeField] private GameObject billreddot;
         void Update()
         {
             GiveBill();
@@ -34,7 +35,7 @@ namespace VampireStudios.Systems
             if (IsNumeric((PlayerPrefs.GetInt("Day", 0) / 30).ToString()))
             {
                 int bill = PlayerPrefs.GetInt("costofday", 0);
-                print(bill);
+                billreddot.SetActive(true);
             }
         }
     }

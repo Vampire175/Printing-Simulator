@@ -75,7 +75,7 @@ namespace VampireStudios.Systems
                 }
                 if (colorGiven.Trim().ToLower() == "blue")
                 {
-                    printedObject.GetComponent<Renderer>().material.color = Color.darkBlue;
+                    printedObject.GetComponent<Renderer>().material.color = Color.blue;
                 }
                 if (colorGiven.Trim().ToLower() == "green")
                 {
