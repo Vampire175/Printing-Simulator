@@ -105,13 +105,10 @@ namespace Voodoo.Tiny.Sauce.Privacy
             privacyScreen.Localize(countryCode);
             DontDestroyOnLoad(privacyScreen.gameObject);
             privacyScreen.ConfirmWaitTask = new TaskCompletionSource<bool[]>();
-            
             if (PlayerPrefs.HasKey(FirstLaunchKey))
             {
-                privacyScreen.SetToggleStates(AnalyticsConsent, AdConsent);
-                privacyScreen.SetToSettings();
+                privacyScreen.SetToggleStates(AdConsent, AnalyticsConsent);
             }
-            
             await privacyScreen.ConfirmWaitTask.Task;
             var result = privacyScreen.ConfirmWaitTask.Task.Result;
             SaveConsents(result[0], result[1]);

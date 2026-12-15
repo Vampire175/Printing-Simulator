@@ -16,6 +16,7 @@ namespace Voodoo.Sauce.Internal.Editor
         private const string PROPERTY_JETIFIER = "android.enableJetifier";
         private const string ENABLE_PROPERTY = "=true";
         private const string PROPERTY_DEXING_ARTIFACT_TRANSFORM = "android.enableDexingArtifactTransform";
+        private const string DISABLE_PROPERTY = "=false";
 
         public int callbackOrder => 0;
 
@@ -27,7 +28,7 @@ namespace Voodoo.Sauce.Internal.Editor
             if (File.Exists(gradlePropertiesPath)) {
                 string[] lines = File.ReadAllLines(gradlePropertiesPath);
             
-                // Add all properties except AndroidX and Jetifier (re-added below) and DexingArtifactTransform (no longer supported by recent AGP versions)
+                // Add all properties except AndroidX, Jetifier, and DexingArtifactTransform (We will re-add them below)
                 gradlePropertiesUpdated.AddRange(lines.Where(line => !line.Contains(PROPERTY_ANDROID_X) &&
                                                                      !line.Contains(PROPERTY_JETIFIER)
                                                                      && !line.Contains(PROPERTY_DEXING_ARTIFACT_TRANSFORM)));
@@ -36,7 +37,12 @@ namespace Voodoo.Sauce.Internal.Editor
             // Enable AndroidX and Jetifier properties 
             gradlePropertiesUpdated.Add(PROPERTY_ANDROID_X + ENABLE_PROPERTY);
             gradlePropertiesUpdated.Add(PROPERTY_JETIFIER + ENABLE_PROPERTY);
-
+            
+            
+#if !UNITY_6000_0_OR_NEWER
+            // Disable dexing using artifact transform (it causes issues for ExoPlayer with Gradle plugin 3.5.0+)
+            gradlePropertiesUpdated.Add(PROPERTY_DEXING_ARTIFACT_TRANSFORM + DISABLE_PROPERTY);
+#endif
             try {
                 File.WriteAllLines(gradlePropertiesPath, gradlePropertiesUpdated);
             } catch (Exception exception) {

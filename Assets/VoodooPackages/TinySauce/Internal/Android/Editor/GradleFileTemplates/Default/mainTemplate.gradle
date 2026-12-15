@@ -1,53 +1,82 @@
-**APPLY_PLUGINS**
-apply from: '../shared/keepUnitySymbols.gradle'
+buildscript {
+    repositories {
+        google()
+        jcenter()
+        mavenCentral()
+    }
 
+    dependencies {
+        **BUILD_SCRIPT_DEPS**
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        flatDir {
+            dirs 'libs'
+        }
+    }
+}
+
+**APPLY_PLUGINS**
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation 'com.android.support:multidex:1.0.3'
-    implementation 'com.android.installreferrer:installreferrer:1.0'
-**DEPS**}
+  	implementation 'com.android.installreferrer:installreferrer:1.0'
+    **DEPS**
+}
 
 android {
-    namespace "com.unity3d.player"
-    ndkVersion "**NDKVERSION**"
     ndkPath "**NDKPATH**"
-
-    compileSdk **APIVERSION**
+    compileSdkVersion **TS_TARGET_SDK_VERSION**
     buildToolsVersion '**BUILDTOOLS**'
 
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
-    }
-
     defaultConfig {
-        minSdk **MINSDK**
-        targetSdk **TS_TARGET_SDK_VERSION**
-        ndk {
-            debugSymbolLevel **DEBUGSYMBOLLEVEL**
-            abiFilters **ABIFILTERS**
-        }
+        multiDexEnabled true
+        minSdkVersion **MINSDKVERSION**
+        targetSdkVersion **TS_TARGET_SDK_VERSION**
         versionCode **VERSIONCODE**
         versionName '**VERSIONNAME**'
-        consumerProguardFiles 'proguard-unity.txt'**USER_PROGUARD**
-        **DEFAULT_CONFIG_SETUP**
-        multiDexEnabled true
+        **APPLICATIONID**
     }
 
-    lint {
+    dexOptions {
+        preDexLibraries false
+        javaMaxHeapSize "4g"
+    }
+
+    lintOptions {
         abortOnError false
     }
 
-    packaging {
-        resources {
-            excludes += ['jsr305_annotations/Jsr305_annotations.gwt.xml']
-        }
+    packagingOptions {
+       exclude  'jsr305_annotations/Jsr305_annotations.gwt.xml'
+       jniLibs{
+        useLegacyPackaging true
+       }
     }
 
-    androidResources {
+    aaptOptions {
         noCompress = **BUILTIN_NOCOMPRESS** + unityStreamingAssets.tokenize(', ')
         ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~"
-    }**PACKAGING**
+    }
+    **SIGN**
+
+    buildTypes {
+        debug {
+            jniDebuggable true
+        }
+        release {
+            minifyEnabled false
+            **SIGNCONFIG**
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
 }**REPOSITORIES**
 **IL_CPP_BUILD_SETUP**
 **SOURCE_BUILD_SETUP**

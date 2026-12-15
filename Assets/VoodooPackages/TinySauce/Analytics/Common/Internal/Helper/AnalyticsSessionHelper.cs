@@ -37,24 +37,13 @@ namespace Voodoo.Tiny.Sauce.Internal.Analytics
             return _defaultHelper;
         }
 
-        internal static void Reset()
-        {
-            if (_defaultHelper == null)
-            {
-                return;
-            }
-
-            _defaultHelper.Stop();
-            _defaultHelper = null;
-        }
-
         internal void Init()
         {
             _sessionIdRenewalIntervalInSeconds = AnalyticsConfig.sessionIdRenewalIntervalInSeconds;
             if (_sessionLengthTimer == null)
             {
                 _sessionLengthTimer = new System.Timers.Timer(1000) { Enabled = true, AutoReset = true };
-                _sessionLengthTimer.Elapsed += OnSessionLengthTimerElapsed;
+                _sessionLengthTimer.Elapsed += (sender, args) => { SessionLength++; };
                 _sessionLengthTimer.Start();
             }
 
@@ -129,23 +118,5 @@ namespace Voodoo.Tiny.Sauce.Internal.Analytics
         }
 
         private void RefreshCreationDate() => _lastEventCreationDate = DateTime.Now;
-
-        private void OnSessionLengthTimerElapsed(object sender, ElapsedEventArgs args)
-        {
-            SessionLength++;
-        }
-
-        private void Stop()
-        {
-            if (_sessionLengthTimer == null)
-            {
-                return;
-            }
-
-            _sessionLengthTimer.Elapsed -= OnSessionLengthTimerElapsed;
-            _sessionLengthTimer.Stop();
-            _sessionLengthTimer.Dispose();
-            _sessionLengthTimer = null;
-        }
     }
 }

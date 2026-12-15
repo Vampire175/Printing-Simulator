@@ -77,6 +77,7 @@ namespace VampireStudios.NPC
         {
             if (standingAtPlayerDesk)
             {
+                TinySauce.TrackCustomEvent("OrderAccepted");
                 image = imageShowingTab.GetComponent<Image>();
                 image.color = Color.white;
                 image.sprite = productImageonSlicingApp;
@@ -135,6 +136,7 @@ namespace VampireStudios.NPC
             angryModePanel.SetActive(false);
             happyModePanel.SetActive(false);
             image.color = Color.black;
+            TinySauce.TrackCustomEvent("CustomerLeft");
             Destroy(gameObject);
         }
 
@@ -154,7 +156,7 @@ namespace VampireStudios.NPC
             if (orderDelivered)
             {
                 orderDelivered = false;
-
+                TinySauce.TrackCustomEvent("OrderCompleted");
                 if (standingAtPlayerDesk)
                 {
                     modelReadyText.SetActive(false);
@@ -170,6 +172,8 @@ namespace VampireStudios.NPC
                 {
 
                     gameObject.GetComponent<RatingSystem>().Rate(true, model.time, model.quality);
+                    TinySauce.OnUpgradeEvent("Coins", PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex);
+                    
                     CurrencySystem.instance.UpdateCoins(PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex);
                     EarningsProfitLossManager.instance.UpdateEarnings(PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex);
                     if (standingAtPlayerDesk)
@@ -203,6 +207,7 @@ namespace VampireStudios.NPC
         {
             if (standingAtPlayerDesk)
             {
+                TinySauce.TrackCustomEvent("OrderRejected");
                 filamentName.text = "";
                 filamentColor.text = "";
                 infill.text = "";

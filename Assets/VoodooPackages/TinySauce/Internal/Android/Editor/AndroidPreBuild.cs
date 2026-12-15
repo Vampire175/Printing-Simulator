@@ -21,14 +21,25 @@ namespace Voodoo.Sauce.Internal.Editor
         
         
         private static readonly AndroidTemplateProperties TemplateProperties = new();
-        private const string ANDROID_TARGET_API_LEVEL = "36";
-        private const AndroidSdkVersions ANDROID_TARGET_API_LEVEL_MINIMUM = AndroidSdkVersions.AndroidApiLevel36;
+        private const string ANDROID_TARGET_API_LEVEL = "35";
+        private const AndroidSdkVersions ANDROID_TARGET_API_LEVEL_MINIMUM = AndroidSdkVersions.AndroidApiLevel35;
         private string AndroidTargetApiLevel = ((int)ANDROID_TARGET_API_LEVEL_MINIMUM).ToString();
-
+        
+#if UNITY_6000_0_OR_NEWER
+        private const string ANDROID_GRADLE_PLUGIN_VERSION = "8.5.1";
+#elif UNITY_2022_2_OR_NEWER
+        private const string ANDROID_GRADLE_PLUGIN_VERSION = "8.5.1";
+#else
+        private const string ANDROID_GRADLE_PLUGIN_VERSION = "8.5.1";
+#endif
+ 
+        
+        
+        
+        
         public int callbackOrder { get; }
         public void OnPreprocessBuild(BuildReport report)
         {
-            Debug.Log($"[TinySauce] Android Gradle Plugin version: '{GradleTemplateFilePathHelper.AgpVersion}', using Gradle templates from '{GradleTemplateFilePathHelper.TemplateFolder}'");
             GetTemplatePropertiesToAdd();
             CreateAndroidFolder();
             UpdateAndroidManifest();
@@ -182,7 +193,11 @@ namespace Voodoo.Sauce.Internal.Editor
             string sourcePath = Path.Combine(Application.dataPath, GradleTemplateFilePathHelper.SourceMainTemplateGradlePath);
             string content = File.ReadAllText(sourcePath);
             content = content.Replace("**TS_TARGET_SDK_VERSION**", ANDROID_TARGET_API_LEVEL)
+                .Replace("**BUILD_SCRIPT_DEPS**", $"classpath 'com.android.tools.build:gradle:{ANDROID_GRADLE_PLUGIN_VERSION}'")
                 .Replace("**APPLY_PLUGINS**", "apply plugin: 'com.android.library'")
+#if !UNITY_2022_2_OR_NEWER
+                             .Replace("ndkPath \"**NDKPATH**\"","")
+#endif
                 .Replace("**APPLICATIONID**", string.Empty);
 
             string destPath = Path.Combine(Application.dataPath, GradleTemplateFilePathHelper.DestMainTemplateGradlePath);
@@ -194,7 +209,11 @@ namespace Voodoo.Sauce.Internal.Editor
         {
             string sourcePath = Path.Combine(Application.dataPath, GradleTemplateFilePathHelper.SourceLauncherTemplateGradlePath);
             string content = File.ReadAllText(sourcePath)
-                                 .Replace("**TS_TARGET_SDK_VERSION**", ANDROID_TARGET_API_LEVEL);
+#if !UNITY_2022_2_OR_NEWER
+                                 .Replace("ndkPath \"**NDKPATH**\"","")
+#endif
+                                 .Replace("**TS_TARGET_SDK_VERSION**", ANDROID_TARGET_API_LEVEL)
+                                 .Replace("**BUILD_SCRIPT_DEPS**", $"classpath 'com.android.tools.build:gradle:{ANDROID_GRADLE_PLUGIN_VERSION}'");
 
             foreach (string plugin in TemplateProperties.launcherTemplate.applyPlugin)
             {
@@ -238,7 +257,12 @@ namespace Voodoo.Sauce.Internal.Editor
 
             if (!string.IsNullOrEmpty(packagingOptionsContents))
             {
+#if UNITY_6000_0_OR_NEWER
                 content = content.Replace("**PACKAGING**", "\n\n\tpackaging {\n" + packagingOptionsContents + "\t}**PACKAGING**");
+#else
+                content = content.Replace("**PACKAGING_OPTIONS**",
+                    "\n\n\tpackagingOptions {\n" + packagingOptionsContents + "\t}**PACKAGING_OPTIONS**");
+#endif
             }
 
             string destPath = Path.Combine(Application.dataPath, GradleTemplateFilePathHelper.DestLauncherTemplateGradlePath);
@@ -250,6 +274,11 @@ namespace Voodoo.Sauce.Internal.Editor
         {
             string sourcePath = Path.Combine(Application.dataPath, GradleTemplateFilePathHelper.SourceGradleTemplatePropertiesPath);
             string content = File.ReadAllText(sourcePath);
+            content = content.Replace(".unity3d**STREAMING_ASSETS**", "**STREAMING_ASSETS**");
+
+#if UNITY_2022_2_OR_NEWER
+            content = content.Replace("android.enableR8=**MINIFY_WITH_R_EIGHT**", "");
+#endif
 
             foreach (string property in TemplateProperties.gradleTemplate.properties)
             {
@@ -269,6 +298,7 @@ namespace Voodoo.Sauce.Internal.Editor
         
         private static void UpdateSettingsTemplateGradle()
         {
+#if UNITY_2022_2_OR_NEWER
             string sourcePath = Path.Combine(Application.dataPath, GradleTemplateFilePathHelper.SourceSettingsGradleTemplatePath);
             if (File.Exists(sourcePath) == false)
             {
@@ -293,6 +323,7 @@ namespace Voodoo.Sauce.Internal.Editor
             string destPath = Path.Combine(Application.dataPath, GradleTemplateFilePathHelper.DestSettingsGradleTemplatePath);
             File.Delete(destPath);
             File.WriteAllText(destPath, content);
+#endif
         }
         
         private static void PreparePlayerSettings()
@@ -307,10 +338,11 @@ namespace Voodoo.Sauce.Internal.Editor
             {
                 PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             }
-
-            PlayerSettings.Android.targetSdkVersion = ANDROID_TARGET_API_LEVEL_MINIMUM;
-            PlayerSettings.Android.applicationEntry = AndroidApplicationEntry.Activity;
-
+            
+#if UNITY_6000_0_OR_NEWER && UNITY_ANDROID
+        PlayerSettings.Android.applicationEntry = AndroidApplicationEntry.Activity;
+#endif
+            
             DisableProGuard();
         }
         

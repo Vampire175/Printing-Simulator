@@ -48,6 +48,14 @@ namespace VampireStudios.Player
             // 6. Reset render queue
             mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
         }
+
+        private void Update()
+        {
+            if (hasModelinHand)
+            {
+                canInteractWithCustomer= true;
+            }
+        }
         #endregion
 
         #region Interaction Logic
@@ -72,6 +80,7 @@ namespace VampireStudios.Player
                     hit.collider.GetComponent<ModelLogic>().PickupModel();
                     hasModelinHand = true;
                     model = hit.collider.gameObject;
+                    
                 }
 
                 if (hit.collider.CompareTag("Customer") && hasModelinHand && canInteractWithCustomer)
@@ -79,6 +88,7 @@ namespace VampireStudios.Player
                     TutorialSystem.currentTask++;
                     hit.collider.GetComponent<NPCOrder>().orderDelivered = true;
                     model.transform.SetParent(hit.transform);
+                    hasModelinHand= false;
                     MakeTransparent(model, 0);
                     model.GetComponent<Collider>().isTrigger = true;
                 }
@@ -87,9 +97,6 @@ namespace VampireStudios.Player
 
         #endregion
 
-        public void SetCanInteractWithCustomer(bool value)
-        {
-            canInteractWithCustomer = value;
-        }
+
     }
 }

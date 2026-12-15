@@ -24,16 +24,12 @@ namespace Voodoo.Analytics
         private string _lastFilePath;
         private int _eventNumberInFile;
         private IConfig _config;
-        private System.Timers.Timer _flushEventsTimer;
-        private volatile bool _isSenderEnabled;
 
         private static Tracker _instance;
         public static Tracker Instance => _instance ?? (_instance = new Tracker());
 
         internal void Init(IConfig config, string proxyServer)
         {
-            Stop();
-
             _config = config;
 
             UpdateCurrentEventsFileName();
@@ -51,44 +47,22 @@ namespace Voodoo.Analytics
                     EnvironmentSettings.Api.Analytics));
             AnalyticsApi.ProxyServer = proxyServer;
 
-            _isSenderEnabled = true;
-            _flushEventsTimer = new System.Timers.Timer(config.GetSenderWaitIntervalSeconds() * 1000);
-            _flushEventsTimer.Elapsed += OnFlushTimerElapsed;
-            _flushEventsTimer.AutoReset = true;
-            _flushEventsTimer.Enabled = true;
-        }
-
-        internal void Stop()
-        {
-            _isSenderEnabled = false;
-
-            if (_flushEventsTimer == null) {
-                return;
-            }
-
-            _flushEventsTimer.Elapsed -= OnFlushTimerElapsed;
-            _flushEventsTimer.Stop();
-            _flushEventsTimer.Dispose();
-            _flushEventsTimer = null;
-        }
-
-        private void OnFlushTimerElapsed(object sender, System.Timers.ElapsedEventArgs args)
-        {
-            try {
-                OnTimedEvent();
-            } catch (Exception exception) {
-                // Unfortunately C# Timers catch every exception and make them silent.
-                // That's why I am catching and logging here any exceptions. We shouldn't miss them.
-                VoodooLog.LogE("ANALYTICS", exception.Message);
-            }
+            var flushEventsTimer = new System.Timers.Timer(config.GetSenderWaitIntervalSeconds() * 1000);
+            flushEventsTimer.Elapsed += (sender, args) => {
+                try {
+                    OnTimedEvent();
+                } catch (Exception exception) {
+                    // Unfortunately C# Timers catch every exception and make them silent.
+                    // That's why I am catching and logging here any exceptions. We shouldn't miss them.
+                    VoodooLog.LogE("ANALYTICS", exception.Message);
+                }
+            };
+            flushEventsTimer.AutoReset = true;
+            flushEventsTimer.Enabled = true;
         }
 
         private void OnTimedEvent()
         {
-            if (!_isSenderEnabled) {
-                return;
-            }
-
             RetrieveAndSendEvents();
         }
 
@@ -101,10 +75,6 @@ namespace Voodoo.Analytics
 
         private void RetrieveAndSendEvents()
         {
-            if (!_isSenderEnabled) {
-                return;
-            }
-
             AnalyticsLog.Log(TAG, "Retrieve events");
 
             var info = new DirectoryInfo(PersistenceFolder);

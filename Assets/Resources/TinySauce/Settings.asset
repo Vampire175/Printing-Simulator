@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: faa11ec82e9746928e211e7f096812ca, type: 3}
   m_Name: Settings
-  m_EditorClassIdentifier: TinySauce::Voodoo.Tiny.Sauce.Internal.TinySauceSettings
+  m_EditorClassIdentifier: Assembly-CSharp::Voodoo.Tiny.Sauce.Internal.TinySauceSettings
   gameAnalyticsIosGameKey: 
   gameAnalyticsIosSecretKey: 
   gameAnalyticsAndroidGameKey: 55da65e6a9652f47ee82cd390599c313
@@ -23,7 +23,6 @@ MonoBehaviour:
   EditorIdfa: 6cd5ad4a-4d3d-4f36-bb12-3f90a5d0bbf0
   UseRemoteConfig: 0
   UseVoodooAnalytics: 1
-  doesYourGameDisplayAds: 0
   companyName: Vampire Studios
   privacyPolicyURL: https://amethyst-ranice-8.tiiny.site/
   developerContactEmail: vampire17.buisness@gmail.com

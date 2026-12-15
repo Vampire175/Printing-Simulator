@@ -57,7 +57,7 @@ namespace Voodoo.Tiny.Sauce.Internal
         {
             sauceSettings = TinySauceSettings.Load();
             if (sauceSettings == null)
-                throw new Exception("Can't find TinySauce sauceSettings file. Please access the TinySauce Settings by using the top menu: TinySauce > TinySauce Settings > Edit Settings to automatically generate a new one.");
+                throw new Exception("Can't find TinySauce sauceSettings file.");
         }
 
         public async void InitTracking()

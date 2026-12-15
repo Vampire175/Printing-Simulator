@@ -4,6 +4,7 @@ using Unity.Services.Authentication;
 using Unity.Services.Core;
 using Unity.Services.Core.Environments;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace VampireStudios.Systems
 {
@@ -15,6 +16,8 @@ namespace VampireStudios.Systems
 
         async void Awake()
         {
+            TinySauce.OnGameStarted(SceneManager.GetActiveScene().buildIndex);
+            
             try
             {
                 // Configure initialization options (e.g., setting the environment)

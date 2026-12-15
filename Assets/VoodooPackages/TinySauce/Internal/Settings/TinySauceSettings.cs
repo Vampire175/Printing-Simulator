@@ -50,14 +50,14 @@ namespace Voodoo.Tiny.Sauce.Internal
         [Tooltip("Use Voodoo Analytics")]
         public bool UseVoodooAnalytics = true;
         
-        [Header("GDPR Compliance")]
-        [Tooltip("Enable this option if your game shows any type of advertising, including banners, interstitial ads, or rewarded videos.")]
-        public bool doesYourGameDisplayAds;
+        [Header("GDPR Compliance")] 
         [Tooltip("Your Company's Name")]
         public string companyName = "";
         [Tooltip("The Privacy Policy URL of your company")]
         public string privacyPolicyURL = "";
         [Tooltip("The contact email for Data Deletion if the user requests it")]
         public string developerContactEmail = "";
+
+        
     }
 }

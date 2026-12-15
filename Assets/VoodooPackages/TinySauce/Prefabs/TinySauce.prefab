@@ -59,9 +59,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1384633641988006}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e1ffdb555fce47399620a75e9098794, type: 3}
+  m_Script: {fileID: 11500000, guid: 40dd6e098def94adfa29ff3e9c0b30ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tsDebugUIPrefab: {fileID: 5549150780640145141, guid: ef7fb689f1ca94381904713abd1ee14a,
+    type: 3}
 --- !u!114 &2752742353923712083
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -20,6 +20,7 @@ namespace VampireStudios.Systems
         
         public void Print(FilamentData data, int tableid, string filamentName, string color, int infill,WorkerController workerdata=null)
         {
+            TinySauce.TrackCustomEvent("PrintModel");
             if (!TutorialSystem.isTutorialFinished)
             {
                 TutorialSystem.currentTask++;

@@ -7,7 +7,7 @@ using Voodoo.Tiny.Sauce.Privacy;
 public static class TinySauce
 {
     private const string TAG = "TinySauce";
-    public const string Version = "9.0.0";
+    public const string Version = "8.0.0";
     private const string ABCohortKey = "ABCohort";
     private const string DebugCohortKey = "DebugCohortKey";
 

@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using GameAnalyticsSDK;
+using UnityEditor;
+
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -54,6 +56,8 @@ namespace Voodoo.Tiny.Sauce.Internal.Analytics
 
         public static void SetCurrencies(List<string> currencies)
         {
+            GameAnalytics.SettingsGA.IntroScreen = false;
+            GameAnalytics.SettingsGA.CurrentInspectorState = GameAnalyticsSDK.Setup.Settings.InspectorStates.Basic;
             foreach (var currency in currencies)
             {
                 if(!GameAnalytics.SettingsGA.ResourceCurrencies.Contains(currency))
@@ -69,6 +73,8 @@ namespace Voodoo.Tiny.Sauce.Internal.Analytics
         }
         public static void SetItemTypes(List<string> itemTypes)
         {
+            GameAnalytics.SettingsGA.IntroScreen = false;
+            GameAnalytics.SettingsGA.CurrentInspectorState = GameAnalyticsSDK.Setup.Settings.InspectorStates.Basic;
             foreach (var itemType in itemTypes)
             {
                 if(!GameAnalytics.SettingsGA.ResourceItemTypes.Contains(itemType))

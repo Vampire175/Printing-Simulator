@@ -40,19 +40,15 @@ namespace Voodoo.Tiny.Sauce.Internal.Analytics
         
         private static void SetBuildVersion(string buildVersion)
         {
-            var settings = GameAnalytics.SettingsGA;
             int platformIndex = -1;
 #if UNITY_ANDROID
-            platformIndex = settings.Platforms.IndexOf(RuntimePlatform.Android);
+            platformIndex = GameAnalytics.SettingsGA.Platforms.IndexOf(RuntimePlatform.Android);
 #elif UNITY_IOS
-            platformIndex = settings.Platforms.IndexOf(RuntimePlatform.IPhonePlayer);
+            platformIndex = GameAnalytics.SettingsGA.Platforms.IndexOf(RuntimePlatform.IPhonePlayer);
 #endif
             if (platformIndex >= 0)
             {
-                // Automatic version detection would drop TinySauce's build suffixes.
-                settings.EnsureBuildNumberAutoDetectList();
-                settings.BuildNumberAutoDetect[platformIndex] = false;
-                settings.Build[platformIndex] = buildVersion;
+                GameAnalytics.SettingsGA.Build[platformIndex] = buildVersion;
             }
         }
         

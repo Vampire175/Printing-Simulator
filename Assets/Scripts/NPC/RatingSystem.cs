@@ -15,6 +15,7 @@ namespace VampireStudios.NPC
             #region Order Details
             if (orderDetailsCorrect)
             {
+                TinySauce.OnUpgradeEvent("RatingIncreased", rating);
                 rating += 20;
                 #region Time Basis
                 if (printingTime >= 60)
@@ -47,6 +48,7 @@ namespace VampireStudios.NPC
             }
             else
             {
+                TinySauce.OnUpgradeEvent("RatingDecreased", rating);
                 if (int.Parse(ratingText.text) >= 100)
                 {
                     rating -= 100;
@@ -62,6 +64,7 @@ namespace VampireStudios.NPC
             
 
             ratingText.text = $"{int.Parse(ratingText.text)+rating}";
+            
             RatingSaveManager.instance.SaveRating();
         }
     }

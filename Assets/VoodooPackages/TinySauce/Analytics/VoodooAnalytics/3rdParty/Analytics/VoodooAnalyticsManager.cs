@@ -1,19 +1,14 @@
-﻿using System.Collections.Generic;
-using JetBrains.Annotations;
-using UnityEngine;
-using Voodoo.Tiny.Sauce.Internal.Analytics;
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
+﻿﻿using System.Collections.Generic;
+ using JetBrains.Annotations;
+ using Voodoo.Tiny.Sauce.Internal.Analytics;
 
-namespace Voodoo.Analytics
+ namespace Voodoo.Analytics
 {
     public static class VoodooAnalyticsManager
     {
         private const string TAG = "VoodooAnalyticsManager";
 
         private static bool _isInitialized;
-        private static bool _isLifecycleRegistered;
 
         private static readonly List<QueuedEvent> QueuedEvents = new List<QueuedEvent>();
 
@@ -58,51 +53,11 @@ namespace Voodoo.Analytics
             }
 
             _isInitialized = true;
-            RegisterLifecycleCallbacks();
 
             Tracker.Instance.Init(config, proxyServer);
 
             SendQueuedEvents();
         }
-
-        /// <summary>
-        /// Stops background analytics timers and resets init state.
-        /// Needed so System.Timers.Timer does not keep sending after Play Mode exits.
-        /// </summary>
-        public static void Shutdown()
-        {
-            if (!_isInitialized) {
-                return;
-            }
-
-            Tracker.Instance.Stop();
-            AnalyticsSessionHelper.Reset();
-            QueuedEvents.Clear();
-            _isInitialized = false;
-            AnalyticsLog.Log(TAG, "Analytics shutdown");
-        }
-
-        private static void RegisterLifecycleCallbacks()
-        {
-            if (_isLifecycleRegistered) {
-                return;
-            }
-
-            _isLifecycleRegistered = true;
-            Application.quitting += Shutdown;
-#if UNITY_EDITOR
-            EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
-#endif
-        }
-
-#if UNITY_EDITOR
-        private static void OnPlayModeStateChanged(PlayModeStateChange state)
-        {
-            if (state == PlayModeStateChange.ExitingPlayMode) {
-                Shutdown();
-            }
-        }
-#endif
 
         private static void SendQueuedEvents()
         {

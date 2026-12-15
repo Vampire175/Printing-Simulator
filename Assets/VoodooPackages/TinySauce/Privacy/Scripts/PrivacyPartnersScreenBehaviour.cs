@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using VoodooPackages.TinySauce.Privacy.Localisation;
@@ -10,7 +9,7 @@ namespace Voodoo.Tiny.Sauce.Privacy {
         private const string TAG = "PrivacyPartnersScreenBehaviour";
         private const string adjustPrivacyLink = "https://www.adjust.com/terms/privacy-policy/";
         private const string facebookPrivacyLink = "https://www.facebook.com/privacy/policy/";
-        private const string gameAnalyticsPrivacyLink = "https://www.gameanalytics.com/trust/privacy-notice";
+        private const string gameAnalyticsPrivacyLink = "https://gameanalytics.com/privacy/";
         private const string voodooPrivacyLink = "https://www.voodoo.io/privacy";
 
         [SerializeField] private Button AdjustLearnMoreButton;
@@ -22,20 +21,12 @@ namespace Voodoo.Tiny.Sauce.Privacy {
         [SerializeField] private Text headerTitle;
         [SerializeField] private Text advertisingText;
         [SerializeField] private Text analyticsText;
-        [SerializeField] private TMP_Text adjustLearnMoreText;
-        [SerializeField] private TMP_Text facebookLearnMoreText;
-        [SerializeField] private TMP_Text gameAnalyticsLearnMoreText;
-        [SerializeField] private TMP_Text voodooLearnMoreText;
+        [SerializeField] private Text adjustLearnMoreText;
+        [SerializeField] private Text facebookLearnMoreText;
+        [SerializeField] private Text gameAnalyticsLearnMoreText;
+        [SerializeField] private Text voodooLearnMoreText;
 
         [SerializeField] private LocalisationDict localisationDict;
-        [SerializeField] private GameObject dialogPanel;
-
-        private void Awake()
-        {
-            // Partners dialog must respect safe area; full-screen blocker stays outside the container.
-            GameObject panel = dialogPanel != null ? dialogPanel : FindDialogPanel();
-            PrivacySafeAreaFitter.EnsureContainer((RectTransform)transform, panel);
-        }
 
         private void Start()
         {
@@ -44,12 +35,6 @@ namespace Voodoo.Tiny.Sauce.Privacy {
             GameAnalyticsLearnMoreButton.onClick.AddListener(OnPressGameAnalyticsLearnMore);
             VoodooLearnMoreButton.onClick.AddListener(OnPressVoodooLearnMore);
             CloseButton.onClick.AddListener(OnPressClose);
-        }
-
-        private GameObject FindDialogPanel()
-        {
-            Transform background = transform.Find("Background");
-            return background != null ? background.gameObject : null;
         }
 
         internal void Localize(string countryCode = "EN")

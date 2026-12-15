@@ -3,7 +3,6 @@
 // ReSharper disable once CheckNamespace
 
 using UnityEditor;
-using TMPro;
 using UnityEditor.Build;
 using UnityEditor.PackageManager;
 using UnityEditor.PackageManager.Requests;
@@ -26,12 +25,6 @@ namespace Voodoo.Tiny.Sauce.Common.Editor
                 Request = Client.Add("com.unity.nuget.newtonsoft-json");
                 EditorApplication.update += Progress;
             #endif
-            
-            if (!TMP_Settings.instance)
-            {
-                Debug.Log("Importing TextMeshPro Essentials...");
-                TMP_PackageResourceImporter.ImportResources(importEssentials: true, importExamples: false, interactive: false);
-            }
         }
 
         static void Progress()

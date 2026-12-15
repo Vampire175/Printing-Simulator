@@ -38,6 +38,8 @@ namespace VampireStudios.Systems.TimeManager
         // Call this to begin a fresh day at 9 AM
         public void StartDay()
         {
+            TinySauce.TrackCustomEvent("ShopOpened");
+            
             Time.timeScale = 1f;
             currentMinutes = startHour * 60;
             timer = 0f;
@@ -65,6 +67,7 @@ namespace VampireStudios.Systems.TimeManager
                     isRunning = false;
                     Time.timeScale = 0f;
                     print("Day ended");
+                    TinySauce.TrackCustomEvent("ShopClosed");
                     endDayUI.SetActive(true);
                     int earnings=EarningsProfitLossManager.instance.earnings;
                     int cost=EarningsProfitLossManager.instance.cost;
