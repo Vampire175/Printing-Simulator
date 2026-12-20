@@ -157,7 +157,7 @@ public class MenuManager : MonoBehaviour
 
                 SaveFiles.Save(password, AllPaths.playerPassPath + ".vmbin");
 
-                await AuthenticationService.Instance.UpdatePlayerNameAsync(ReadFiles.Load(AllPaths.playernamePath + ".vmbin"));
+                await AuthenticationService.Instance.UpdatePlayerNameAsync(username);
                 
                 
 

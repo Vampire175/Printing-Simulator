@@ -1,6 +1,4 @@
 using UnityEngine;
-using VampireStudios.Systems.Data;
-using VampireStudios.Systems.SaveAndReadFiles;
 
 namespace VampireStudios.Systems
 {
@@ -37,6 +35,22 @@ namespace VampireStudios.Systems
                 int electricityConsumed = 500 * 20;//Lets suppose a printer with 500 watts is running for 100 seconds
                 costofday += electricityConsumed * 0.0003f;//0.0003 is the cost of electricity per watt in dollars
                 PlayerPrefs.SetInt("costofday", Mathf.RoundToInt(costofday));
+            }
+        }
+
+        public void UpgradePrinter()
+        {
+            if (printingTime == 100)
+            {
+                printingTime = 40;
+            }
+            else if (printingTime == 40)
+            {
+                printingTime = 20;
+            }
+            else if (printingTime == 20)
+            {
+                printingQuality++;
             }
         }
     }
