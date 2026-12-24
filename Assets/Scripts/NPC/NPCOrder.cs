@@ -19,13 +19,14 @@ namespace VampireStudios.NPC
         [HideInInspector] public Slider timeslider;
         [HideInInspector] public Button acceptButton, rejectButton;
         [HideInInspector] public Sprite productImageonSlicingApp;
-        private Image image;
+        private RawImage image;
         public GameObject modelReadyText;
         public int imageIndex;
         public bool orderDelivered = false;
         public int waitingBoxPriority;
         public GameObject waitingBox;
         private int infillIndex, colorIndex;
+        private const int unhappyBelowAccuracy = 50; // below this the customer leaves unhappy
 
 
         public void Order()
@@ -78,9 +79,10 @@ namespace VampireStudios.NPC
             if (standingAtPlayerDesk)
             {
                 TinySauce.TrackCustomEvent("OrderAccepted");
-                image = imageShowingTab.GetComponent<Image>();
+                if (TraceChallenge.Instance != null) TraceChallenge.Instance.SetOrder(imageIndex); // player must draw this product's trace
+                image = imageShowingTab.GetComponent<RawImage>();
                 image.color = Color.white;
-                image.sprite = productImageonSlicingApp;
+                
                 acceptButton.gameObject.SetActive(false);
                 rejectButton.gameObject.SetActive(false);
             }
@@ -123,6 +125,7 @@ namespace VampireStudios.NPC
                 filamentColor.text = "";
                 infill.text = "";
                 transform.Find("Bad Experience").gameObject.SetActive(true);
+                if (TraceChallenge.Instance != null) TraceChallenge.Instance.ClearOrder();   // no trace without an order
                 Invoke(nameof(Leave), 10f);
             }
             else
@@ -171,12 +174,19 @@ namespace VampireStudios.NPC
                 if (string.Equals(CleanString(model.orderDetailsonModel.ToLower()), CleanString(orderDetails.ToLower())))
                 {
 
-                    gameObject.GetComponent<RatingSystem>().Rate(true, model.time, model.quality);
-                    TinySauce.OnUpgradeEvent("Coins", PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex);
+                    // The customer judges the model: rating and money are reduced by its accuracy
+                    int accuracy = Mathf.Clamp(model.accuracy, 0, 100);
+                    int pay = Mathf.RoundToInt(PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex * accuracy / 100f);
+                    gameObject.GetComponent<RatingSystem>().Rate(true, model.time, model.quality, accuracy);
+                    TinySauce.OnUpgradeEvent("Coins", pay);
                     
-                    CurrencySystem.instance.UpdateCoins(PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex);
-                    EarningsProfitLossManager.instance.UpdateEarnings(PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex);
-                    if (standingAtPlayerDesk)
+                    CurrencySystem.instance.UpdateCoins(pay);
+                    EarningsProfitLossManager.instance.UpdateEarnings(pay);
+                    if (accuracy < unhappyBelowAccuracy)
+                    {
+                        AngryMode();
+                    }
+                    else if (standingAtPlayerDesk)
                     {
                         happyModePanel.SetActive(true);
                         transform.Find("Good Experience").gameObject.SetActive(true);
@@ -213,6 +223,7 @@ namespace VampireStudios.NPC
                 infill.text = "";
                 acceptButton.gameObject.SetActive(false);
                 rejectButton.gameObject.SetActive(false);
+                if (TraceChallenge.Instance != null) TraceChallenge.Instance.ClearOrder();   // no trace without an order
             }
             waitingBox.GetComponent<WaitingBox>().isOccupied = false;
             Destroy(gameObject);

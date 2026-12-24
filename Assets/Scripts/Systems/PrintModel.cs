@@ -17,6 +17,8 @@ namespace VampireStudios.Systems
         [SerializeField] private GameObject[] printedObjects;
         [SerializeField] private Transform playerHand;
         private WorkerController workerdataGiven;
+        private int accuracyGiven = 100;
+        private Mesh drawnMeshGiven;   // the shape the player drew
         
         public void Print(FilamentData data, int tableid, string filamentName, string color, int infill,WorkerController workerdata=null)
         {
@@ -28,6 +30,16 @@ namespace VampireStudios.Systems
             tableidGiven = tableid;
             filamentDataGiven = data;
             workerdataGiven= workerdata;
+            accuracyGiven = 100;
+            if (workerdata == null && TraceChallenge.Instance != null)
+            {
+                if (TraceChallenge.Instance.HasSubmitted)
+                {
+                    accuracyGiven = TraceChallenge.Instance.Accuracy;
+                    drawnMeshGiven = TraceChallenge.Instance.TakeDrawnMesh();
+                }
+                TraceChallenge.Instance.FinishOrder();
+            }
             if (tableid == 0)
             {
                 data.gameObject.transform.localPosition = new Vector3(295.391998f, 3.13499999f, 147.110001f);
@@ -69,6 +81,14 @@ namespace VampireStudios.Systems
                 ModelLogic model = printedObject.GetComponent<ModelLogic>();
                 model.playerHand = playerHand;
 
+                // the printed object takes the shape the player drew
+                if (drawnMeshGiven != null)
+                {
+                    if (TraceChallenge.Instance != null) TraceChallenge.Instance.ApplyDrawnMesh(printedObject, drawnMeshGiven);
+                    else Destroy(drawnMeshGiven);
+                    drawnMeshGiven = null;
+                }
+
                 #region Assigning Color
                 if (colorGiven.Trim().ToLower() == "red")
                 {
@@ -103,7 +123,8 @@ namespace VampireStudios.Systems
                 model.orderDetailsonModel = orderDetails;
                 model.quality = TableDataManager.printers[tableidGiven].printingQuality;
                 model.time = TableDataManager.printers[tableidGiven].printingTime;
-
+                model.accuracy = accuracyGiven;
+                PlayerPrefs.SetInt($"TotalModelsPrinted{tableidGiven}", PlayerPrefs.GetInt($"TotalModelsPrinted{tableidGiven}", 0) + 1);
             }
             else
             {

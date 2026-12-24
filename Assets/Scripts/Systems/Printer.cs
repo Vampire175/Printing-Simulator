@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace VampireStudios.Systems
@@ -8,12 +9,15 @@ namespace VampireStudios.Systems
         public int printingTime = 100,printingQuality=1;
         public bool isPrinting = false;
         public CashCounterManager npcData;
-
+        private int index=0;
+        private int totalprints = 0;
         private float costofday = 0;
         private void Start()
         {
             npcData = npcDataObject.GetComponent<CashCounterManager>();
             costofday = PlayerPrefs.GetInt("costofday", 0);
+            index = TableDataManager.printers.IndexOf(this);
+            totalprints = PlayerPrefs.GetInt($"TotalModelsPrinted{index}", 0);
         }
 
         public void CalculateCosts()
@@ -53,5 +57,33 @@ namespace VampireStudios.Systems
                 printingQuality++;
             }
         }
+        private bool IsNumeric(string str)
+        {
+            if (str == "0")
+            {
+                return false;
+            }
+            try
+            {
+                str = str.Trim();
+                int foo = int.Parse(str);
+                return (true);
+            }
+            catch (FormatException)
+            {
+                // Not a numeric value
+                return (false);
+            }
+        }
+        private void Update()
+        {
+            totalprints = PlayerPrefs.GetInt($"TotalModelsPrinted{index}", 0);
+            print(totalprints);
+            if (IsNumeric((totalprints / 10).ToString()))
+            {
+                
+            }
+        }
+
     }
 }

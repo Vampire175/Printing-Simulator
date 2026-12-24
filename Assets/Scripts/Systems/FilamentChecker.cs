@@ -46,14 +46,14 @@ namespace VampireStudios.Systems
                         string leftui = CleanString(leftText.text.Split(".")[0]);
 
                         int uiLeft = int.TryParse(leftui, out int result) ? result : 0;
- 
+
                         string filName = CleanString(filament.filamentName);
                         string filColor = CleanString(filament.color);
                         int filLeft = int.Parse(filament.left.ToString().Trim());
 
                         if (uiName == filName && uiColor == filColor && uiLeft <= filLeft)
                         {
-                            
+
                             avaibalityText.text = "Available";
                             avaibalityText.color = Color.green;
                             foundFilament = true;
@@ -61,6 +61,12 @@ namespace VampireStudios.Systems
                             printButton.onClick.RemoveAllListeners(); // Clear previous listeners to avoid multiple calls
                             printButton.onClick.AddListener(() =>
                             {
+                                // Player orders: the trace must be drawn and submitted before printing
+                                if (TutorialSystem.isTutorialFinished && TraceChallenge.Instance != null && !TraceChallenge.Instance.HasSubmitted)
+                                {
+                                    TraceChallenge.Instance.AskToDrawFirst();
+                                    return;
+                                }
                                 printingUI.SetActive(true);
                                 // You can also pass filament data to the printing UI here if needed
                                 printModel.Print(filament, tableid, uiName, uiColor, uiLeft);
@@ -72,7 +78,7 @@ namespace VampireStudios.Systems
                         }
                         else
                         {
-                            
+
 
                             avaibalityText.text = "Not Available";
                             avaibalityText.color = Color.red;
@@ -94,7 +100,7 @@ namespace VampireStudios.Systems
 
                             return;
                         }
-                        
+
                     }
                     filamentFound = false;
                 }

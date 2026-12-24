@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 using VampireStudios.Systems.SaveAndReadFiles;
@@ -10,7 +9,7 @@ namespace VampireStudios.NPC
     {
         public int rating = 0;
         public Text ratingText;
-        public void Rate(bool orderDetailsCorrect,int printingTime,int printingQuality)
+        public void Rate(bool orderDetailsCorrect, int printingTime, int printingQuality, int accuracy = 100)
         {
             #region Order Details
             if (orderDetailsCorrect)
@@ -45,6 +44,8 @@ namespace VampireStudios.NPC
                     rating += 50;
                 }
                 #endregion
+                // The customer judges the model: lower accuracy, lower rating
+                rating = Mathf.RoundToInt(rating * Mathf.Clamp(accuracy, 0, 100) / 100f);
             }
             else
             {
@@ -60,11 +61,11 @@ namespace VampireStudios.NPC
             }
             #endregion
 
-           
-            
 
-            ratingText.text = $"{int.Parse(ratingText.text)+rating}";
-            
+
+
+            ratingText.text = $"{int.Parse(ratingText.text) + rating}";
+
             RatingSaveManager.instance.SaveRating();
         }
     }
