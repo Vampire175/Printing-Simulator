@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace VampireStudios.Systems
 {
@@ -12,6 +13,7 @@ namespace VampireStudios.Systems
         private int index=0;
         private int totalprints = 0;
         private float costofday = 0;
+        [SerializeField] private GameObject printButton,printerRepairUpgrader;
         private void Start()
         {
             npcData = npcDataObject.GetComponent<CashCounterManager>();
@@ -81,7 +83,8 @@ namespace VampireStudios.Systems
             print(totalprints);
             if (IsNumeric((totalprints / 10).ToString()))
             {
-                
+                printButton.GetComponent<Button>().interactable = false;
+                printerRepairUpgrader.SetActive(true);
             }
         }
 
