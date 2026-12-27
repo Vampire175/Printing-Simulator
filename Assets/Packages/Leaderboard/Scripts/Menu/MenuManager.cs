@@ -131,7 +131,7 @@ public class MenuManager : MonoBehaviour
     
     public async void SignUpWithUsernameAndPasswordAsync(string username, string password)
     {
-        print("Signing up");
+        
 
         if (username == "Player")
         {

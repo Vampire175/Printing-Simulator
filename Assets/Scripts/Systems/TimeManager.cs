@@ -66,7 +66,7 @@ namespace VampireStudios.Systems.TimeManager
                 {
                     isRunning = false;
                     Time.timeScale = 0f;
-                    print("Day ended");
+                  
                     TinySauce.TrackCustomEvent("ShopClosed");
                     endDayUI.SetActive(true);
                     int earnings=EarningsProfitLossManager.instance.earnings;
@@ -75,14 +75,14 @@ namespace VampireStudios.Systems.TimeManager
                     int loss=EarningsProfitLossManager.instance.loss;
                     if (earnings > cost)
                     {
-                        print($"Profit: {profit}");
+                      
                         profittext.text=$"${profit}";
                         losstext.text="$0";
                         earningstext.text=$"${earnings}";
                     }
                     else if(earnings < cost)
                     {
-                        print("Loss");
+                       
                         losstext.text=$"${loss*-1}";
                         profittext.text="$0";
                         earningstext.text=$"${earnings}";

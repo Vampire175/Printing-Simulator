@@ -17,7 +17,7 @@ namespace VampireStudios.NPC
                 TinySauce.OnUpgradeEvent("RatingIncreased", rating);
                 rating += 20;
                 #region Time Basis
-                if (printingTime >= 60)
+                if (printingTime == 60)
                 {
                     rating += 0;
                 }

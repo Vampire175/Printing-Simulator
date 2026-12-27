@@ -2,11 +2,13 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
+
 // Attach to the screwdriver UI Image.
 namespace VampireStudios.Systems
 {
     public class ScrewdriverTask : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
+        public bool closing;                 // tick to tighten instead of open
         public RectTransform[] nuts;
         public float degreesToOpen = 720f;   // 2 full turns
         public float snapDistance = 40f;     // canvas units
@@ -52,7 +54,7 @@ namespace VampireStudios.Systems
             {
                 nut.gameObject.SetActive(true);
                 nut.localRotation = Quaternion.identity;
-                nut.localScale = Vector3.one;
+                nut.localScale = Vector3.one * (closing ? 1.25f : 1f);   // loose nuts look bigger
             }
         }
 
@@ -83,15 +85,15 @@ namespace VampireStudios.Systems
             float delta = Mathf.DeltaAngle(lastAngle, angle);
             lastAngle = angle;
 
-            // Anticlockwise loosens, clockwise tightens
+            // Open: anticlockwise. Close: clockwise.
             int clicksBefore = (int)(progress[current] / degreesPerClick);
-            progress[current] = Mathf.Clamp(progress[current] + delta, 0f, degreesToOpen);
+            progress[current] = Mathf.Clamp(progress[current] + (closing ? -delta : delta), 0f, degreesToOpen);
 
             if ((int)(progress[current] / degreesPerClick) > clicksBefore) Play(turnSound);
 
             float t = progress[current] / degreesToOpen;
-            nuts[current].localEulerAngles = new Vector3(0, 0, progress[current]);
-            nuts[current].localScale = Vector3.one * (1f + 0.25f * t);
+            nuts[current].localEulerAngles = new Vector3(0, 0, closing ? -progress[current] : progress[current]);
+            nuts[current].localScale = Vector3.one * (1f + 0.25f * (closing ? 1f - t : t));
             transform.rotation = Quaternion.Euler(0, 0, angle - 90f);
 
             if (t >= 1f) OpenNut();
@@ -109,7 +111,7 @@ namespace VampireStudios.Systems
 
             for (int i = 0; i < nuts.Length; i++)
             {
-                if (!nuts[i].gameObject.activeSelf) continue;
+                if (progress[i] >= degreesToOpen) continue;   // already done
                 if (Vector2.Distance(tip, ScreenPos(nuts[i], e)) > snapDistance * canvas.scaleFactor) continue;
 
                 current = i;
@@ -120,6 +122,21 @@ namespace VampireStudios.Systems
             }
         }
 
+        void Finish()
+        {
+            RepairCaller[] repair = GameObject.FindObjectsOfType<RepairCaller>();
+            foreach (RepairCaller r in repair)
+            {
+                if (r.isRepairing)
+                {
+                    r.NextTask();
+                    break;
+                }
+            }
+        }
+
+        void OnDisable() => CancelInvoke();
+
         void Play(AudioClip clip)
         {
             if (clip != null) audioSource.PlayOneShot(clip, volume);
@@ -128,12 +145,13 @@ namespace VampireStudios.Systems
         void OpenNut()
         {
             Play(openSound);
-            nuts[current].gameObject.SetActive(false);
+            if (!closing) nuts[current].gameObject.SetActive(false);
             current = -1;
             grabOffset = Vector3.zero;
             transform.localRotation = Quaternion.identity;
 
-            if (++opened == nuts.Length) onTaskComplete.Invoke();
+            // short pause so the player sees the last nut
+            if (++opened == nuts.Length) Invoke(nameof(Finish), 0.5f);
         }
 
         Vector2 ScreenPos(RectTransform rt, PointerEventData e)

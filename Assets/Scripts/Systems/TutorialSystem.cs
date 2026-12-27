@@ -66,6 +66,7 @@ namespace VampireStudios.Systems
         {
             if (currentTask == Tasks.WaitForCustomer)
             {
+                TutorialSystem.isTutorialFinished = false;
                 tutorialUI.SetActive(true);
                 tutorialText.text = "Wait for a customer to arrive";
             }
@@ -99,7 +100,7 @@ namespace VampireStudios.Systems
 
             if (currentTask == Tasks.TutorialOver)
             {
-                print("Tutorial Over");
+               
                 FinishTutorial();
                 firstTime = false;
 

@@ -68,7 +68,7 @@ namespace VampireStudios.Systems
 
         public static bool CheckForProfanity(string username)
         {
-            print("Checking username for profanity: " + username);
+           
             username = username.ToLower().Trim();
 
             foreach (string word in bannedWords)

@@ -34,7 +34,7 @@ namespace VampireStudios.Systems.Worker
         {
             customer= npc;
             FilamentChecker.instance.FindFilament(false, 1, out bool filamentFound, out FilamentData filamentData, CleanString(filamentName), CleanString(color), infill);
-            print("Checking filament");
+            
             if (filamentFound == true) {
                 //Accept order and start printing
                 customer.AcceptOrder();
@@ -42,7 +42,7 @@ namespace VampireStudios.Systems.Worker
                 StartPrint(filamentData, CleanString(filamentName), CleanString(color), infill);
 
 
-                print("Printing started");
+        
             }
             else
             {

@@ -24,6 +24,7 @@ namespace VampireStudios.NPC
         [SerializeField] private GameObject modelReadyText;
         [SerializeField] private Text filamentName, filamentColor, infill, rating;
         [SerializeField] private Button acceptButton, rejectButton;
+        [SerializeField] private BargainPanel bargainPanel;
 
         [Header("Spawn Timing")]
         public float minSpawnTime = 4f;
@@ -33,8 +34,8 @@ namespace VampireStudios.NPC
         private WaitingBox[] waitingBoxesAll;
         private float spawnTimer;
         private float currentSpawnDelay;
-        private bool firstCustomerSpawned=false;
-        [SerializeField]private Text timeText;
+        private bool firstCustomerSpawned = false;
+        [SerializeField] private Text timeText;
         private void Start()
         {
             // Calculate our first spawn delay interval
@@ -48,15 +49,15 @@ namespace VampireStudios.NPC
             {
                 Invoke(nameof(Spawn), 10f);
                 firstCustomerSpawned = true;
-                
+
                 // Reset the main timer to 0 so it starts ticking ONLY after the first spawn
                 spawnTimer = 0f;
-                return; 
+                return;
             }
 
-         
+
             spawnTimer += Time.deltaTime;
-            if (spawnTimer >= currentSpawnDelay && timeText.text.Split(":")[0]!="05")
+            if (spawnTimer >= currentSpawnDelay && timeText.text.Split(":")[0] != "05")
             {
                 Spawn();
                 spawnTimer = 0f; // Reset timer
@@ -100,11 +101,11 @@ namespace VampireStudios.NPC
             {
 
                 return; // Skip spawning if the market price is lower than the set price
-                
+
             }
             else
             {
-                
+
                 SearchForBoxes();
 
                 if (waitingBoxesNO.Count <= 0)
@@ -143,6 +144,7 @@ namespace VampireStudios.NPC
                 npcOrder.timeslider = timeSliderObj.GetComponentInChildren<Slider>();
                 npcOrder.acceptButton = acceptButton;
                 npcOrder.rejectButton = rejectButton;
+                npcOrder.bargainPanel = bargainPanel;
                 npcOrder.angryModePanel = angryModePanel;
                 npcOrder.happyModePanel = happyModePanel;
                 npcOrder.imageShowingTab = imageShowingTab;

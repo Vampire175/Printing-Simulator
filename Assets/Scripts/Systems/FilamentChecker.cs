@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using VampireStudios.Player;
 using VampireStudios.Systems.Data;
+
 namespace VampireStudios.Systems
 {
     public class FilamentChecker : MonoBehaviour
@@ -11,6 +12,7 @@ namespace VampireStudios.Systems
         public static List<FilamentData> filamentObjects = new List<FilamentData>();
         [SerializeField] private List<FilamentData> filamentDataList = new List<FilamentData>();
         [SerializeField] private TextMeshProUGUI nameText, colorText, leftText;
+        [SerializeField]private TMP_Dropdown nameD,colorD,leftD;
         [SerializeField] private Text avaibalityText;
         [SerializeField] private Button printButton;
         [SerializeField] private GameObject printingUI;
@@ -22,6 +24,41 @@ namespace VampireStudios.Systems
             filamentObjects = filamentDataList;
             printModel = GetComponent<PrintModel>();
             instance = this;
+        }
+
+        public void CheckDefaultFilament()
+        {
+            bool found;
+            FilamentData data;
+            nameD.value = 0;
+            colorD.value = 0;
+            leftD.value = 0;
+            FindFilament(false, -1, out found, out data,"PLA","Red",1);
+            if(found)
+            {
+                avaibalityText.text = "Available";
+                avaibalityText.color = Color.green;
+                printButton.gameObject.SetActive(true);
+                printButton.onClick.RemoveAllListeners(); // Clear previous listeners to avoid multiple calls
+                printButton.onClick.AddListener(() =>
+                {
+                    // Player orders: the trace must be drawn and submitted before printing
+                    if (TutorialSystem.isTutorialFinished && TraceChallenge.Instance != null && !TraceChallenge.Instance.HasSubmitted)
+                    {
+                        TraceChallenge.Instance.AskToDrawFirst();
+                        return;
+                    }
+                    printingUI.SetActive(true);
+                    // You can also pass filament data to the printing UI here if needed
+                    printModel.Print(data, 0, "PLA", "Red", 1);
+                });
+            }
+            else
+            {
+                avaibalityText.text = "Not Available";
+                avaibalityText.color = Color.red;
+                printButton.gameObject.SetActive(false);
+            }
         }
 
         public void OnTableDropdownChanged(int tableid)

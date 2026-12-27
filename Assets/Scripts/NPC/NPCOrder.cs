@@ -21,22 +21,24 @@ namespace VampireStudios.NPC
         [HideInInspector] public Sprite productImageonSlicingApp;
         private RawImage image;
         public GameObject modelReadyText;
+        [HideInInspector] public BargainPanel bargainPanel;
         public int imageIndex;
         public bool orderDelivered = false;
         public int waitingBoxPriority;
         public GameObject waitingBox;
         private int infillIndex, colorIndex;
         private const int unhappyBelowAccuracy = 50; // below this the customer leaves unhappy
+        private int agreedPrice = -1; // -1 = no bargaining, use the normal price
 
 
         public void Order()
         {
             if (!hasOrdered)
             {
-                
+
                 hasOrdered = true;
 
-                
+
 
                 colorIndex = Random.Range(0, FilamentColorList.filamentColors.Count);
                 infillIndex = Random.Range(1, 101);
@@ -46,7 +48,7 @@ namespace VampireStudios.NPC
                     standingAtPlayerDesk = true;
                     SoundManager.PlaySound(SoundType.Order);
                     orderPanel.SetActive(true);
-                    if (CurrencySystem.coins==100)
+                    if (CurrencySystem.coins == 100)
                     {
                         filamentName.text = "Filament:-PLA";
                         filamentColor.text = "Color:-Red";
@@ -62,7 +64,7 @@ namespace VampireStudios.NPC
                     }
                     acceptButton.gameObject.SetActive(true);
                     rejectButton.gameObject.SetActive(true);
-                    acceptButton.onClick.AddListener(AcceptOrder);
+                    acceptButton.onClick.AddListener(OnAcceptClicked);
                     rejectButton.onClick.AddListener(RejectOrder);
                 }
                 else
@@ -74,15 +76,58 @@ namespace VampireStudios.NPC
             }
         }
 
+        // Player pressed Accept: haggle first, then accept at the agreed price.
+        private void OnAcceptClicked()
+        {
+            // Keep the tutorial simple: no bargaining until it is finished.
+           
+            if (!TutorialSystem.isTutorialFinished || bargainPanel == null)
+            {
+                AcceptOrder();
+                return;
+            }
+
+            int quote = Mathf.RoundToInt(ListPrice());
+            bargainPanel.Open(quote,
+                price =>
+                {
+                    if (this == null) return;   // customer is already gone
+                    agreedPrice = price;
+                    AcceptOrder();
+                },
+                () =>
+                {
+                    if (this != null) RejectOrder();
+                });
+        }
+
+        private float ListPrice()
+        {
+            return PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex;
+        }
+
+        // The buttons are reused, so each customer must unhook itself.
+        private void RemoveButtonListeners()
+        {
+            if (acceptButton != null) acceptButton.onClick.RemoveListener(OnAcceptClicked);
+            if (rejectButton != null) rejectButton.onClick.RemoveListener(RejectOrder);
+        }
+
+        private void OnDestroy()
+        {
+            RemoveButtonListeners();
+        }
+
         public void AcceptOrder()
         {
+            RemoveButtonListeners();
             if (standingAtPlayerDesk)
             {
                 TinySauce.TrackCustomEvent("OrderAccepted");
                 if (TraceChallenge.Instance != null) TraceChallenge.Instance.SetOrder(imageIndex); // player must draw this product's trace
                 image = imageShowingTab.GetComponent<RawImage>();
                 image.color = Color.white;
-                
+
                 acceptButton.gameObject.SetActive(false);
                 rejectButton.gameObject.SetActive(false);
             }
@@ -176,10 +221,11 @@ namespace VampireStudios.NPC
 
                     // The customer judges the model: rating and money are reduced by its accuracy
                     int accuracy = Mathf.Clamp(model.accuracy, 0, 100);
-                    int pay = Mathf.RoundToInt(PriceManager.GetPrice(CleanString(rawFilamentName.ToUpper())) * infillIndex * accuracy / 100f);
+                    float fullPrice = agreedPrice >= 0 ? agreedPrice : ListPrice();
+                    int pay = Mathf.RoundToInt(fullPrice * accuracy / 100f);
                     gameObject.GetComponent<RatingSystem>().Rate(true, model.time, model.quality, accuracy);
                     TinySauce.OnUpgradeEvent("Coins", pay);
-                    
+
                     CurrencySystem.instance.UpdateCoins(pay);
                     EarningsProfitLossManager.instance.UpdateEarnings(pay);
                     if (accuracy < unhappyBelowAccuracy)
@@ -215,6 +261,7 @@ namespace VampireStudios.NPC
 
         public void RejectOrder()
         {
+            RemoveButtonListeners();
             if (standingAtPlayerDesk)
             {
                 TinySauce.TrackCustomEvent("OrderRejected");

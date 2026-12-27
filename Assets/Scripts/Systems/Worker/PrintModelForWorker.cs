@@ -50,7 +50,7 @@ namespace VampireStudios.Systems.Worker
             printedModel.GetComponent<ModelLogic>().time = printer.printingTime;
             printedModel.GetComponent<ModelLogic>().accuracy = RollAccuracy();
             printer.isPrinting = false;
-            print("Printing done");
+            
             worker.printingDone = true;
             FilamentSaveSystem.SaveFilaments();
             return printedModel;

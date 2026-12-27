@@ -77,7 +77,7 @@ namespace VampireStudios.Systems
             if (data.TryGetValue("rating", out var item))
             {
                 int rating = item.Value.GetAs<int>();
-                print($"Loaded rating: {rating}");
+               
                 SaveFiles.Save(rating.ToString(), AllPaths.ratingPath + ".vmbin");
             }
             

@@ -10,10 +10,11 @@ namespace VampireStudios.Systems
         public int printingTime = 100,printingQuality=1;
         public bool isPrinting = false;
         public CashCounterManager npcData;
-        private int index=0;
+        public int index=0;
         private int totalprints = 0;
         private float costofday = 0;
-        [SerializeField] private GameObject printButton,printerRepairUpgrader;
+        [SerializeField] private GameObject printButton,printerRepairUpgrader,repairNeededText;
+        
         private void Start()
         {
             npcData = npcDataObject.GetComponent<CashCounterManager>();
@@ -24,9 +25,9 @@ namespace VampireStudios.Systems
 
         public void CalculateCosts()
         {
-            if (printingTime == 100)
+            if (printingTime == 60)
             {
-                int electricityConsumed = 130 * 100;//Lets suppose a printer with 130 watts is running for 100 seconds
+                int electricityConsumed = 130 * 60;//Lets suppose a printer with 130 watts is running for 60 seconds
                 costofday += electricityConsumed * 0.0003f;//0.0003 is the cost of electricity per watt in dollars
                 PlayerPrefs.SetInt("costofday", Mathf.RoundToInt(costofday));
             }
@@ -46,7 +47,7 @@ namespace VampireStudios.Systems
 
         public void UpgradePrinter()
         {
-            if (printingTime == 100)
+            if (printingTime == 60)
             {
                 printingTime = 40;
             }
@@ -80,11 +81,20 @@ namespace VampireStudios.Systems
         private void Update()
         {
             totalprints = PlayerPrefs.GetInt($"TotalModelsPrinted{index}", 0);
-            print(totalprints);
-            if (IsNumeric((totalprints / 10).ToString()))
+           
+            if (IsNumeric((totalprints / 5).ToString()))
             {
                 printButton.GetComponent<Button>().interactable = false;
                 printerRepairUpgrader.SetActive(true);
+                repairNeededText.SetActive(true);
+     
+            }
+            else
+            {
+                printButton.GetComponent<Button>().interactable = true;
+                printerRepairUpgrader.SetActive(false);
+                repairNeededText.SetActive(false);
+              
             }
         }
 

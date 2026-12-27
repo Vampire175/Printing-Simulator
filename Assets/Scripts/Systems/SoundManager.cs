@@ -7,7 +7,9 @@ public enum SoundType
     Angry,
     PrintComplete,
     Happy,
-    PurchaseSound
+    PurchaseSound,
+    TaskComplete,
+    NotConnected
 }
 
 [System.Serializable]

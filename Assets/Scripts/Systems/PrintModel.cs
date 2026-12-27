@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.UI;
 using VampireStudios.NPC;
 using VampireStudios.Player;
 using VampireStudios.Systems.Data;
@@ -19,7 +21,7 @@ namespace VampireStudios.Systems
         private WorkerController workerdataGiven;
         private int accuracyGiven = 100;
         private Mesh drawnMeshGiven;   // the shape the player drew
-        
+        [SerializeField] private Slider slider;
         public void Print(FilamentData data, int tableid, string filamentName, string color, int infill,WorkerController workerdata=null)
         {
             TinySauce.TrackCustomEvent("PrintModel");
@@ -44,14 +46,24 @@ namespace VampireStudios.Systems
             {
                 data.gameObject.transform.localPosition = new Vector3(295.391998f, 3.13499999f, 147.110001f);
                 data.gameObject.transform.localRotation = Quaternion.Euler(53.3060226f, 270, 90.0000153f);
+                slider.maxValue = TableDataManager.printers[tableid].printingTime;
+                slider.value = 0;
+                InvokeRepeating(nameof(UpdatePrintingUI), 0, 1);
             }
 
             TableDataManager.printers[tableid].isPrinting = true;
             TableDataManager.printers[tableid].CalculateCosts();
             Invoke(nameof(PrintingComplete), TableDataManager.printers[tableid].printingTime);
+            
+            
             filamentNameGiven = filamentName;
             colorGiven = color;
             infillGiven = infill;
+        }
+
+        private void UpdatePrintingUI()
+        {
+            slider.value += 1f;
         }
 
         private void PrintingComplete()
@@ -66,7 +78,7 @@ namespace VampireStudios.Systems
                 modelReadyText.SetActive(true);
             }
             int remainingFilament = int.Parse(filamentDataGiven.left.ToString().Replace("%", "").Trim());
-            print($"Filament used {infillGiven}");
+          
             remainingFilament -= infillGiven;
             filamentDataGiven.left = remainingFilament;
             filamentDataGiven.isAnythingChanged = true;
@@ -80,7 +92,9 @@ namespace VampireStudios.Systems
 
                 ModelLogic model = printedObject.GetComponent<ModelLogic>();
                 model.playerHand = playerHand;
-
+                CancelInvoke(nameof(UpdatePrintingUI));
+                
+                slider.value = 0;
                 // the printed object takes the shape the player drew
                 if (drawnMeshGiven != null)
                 {
