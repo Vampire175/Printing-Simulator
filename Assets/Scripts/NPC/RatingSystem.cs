@@ -21,7 +21,7 @@ namespace VampireStudios.NPC
                 {
                     rating += 0;
                 }
-                if (printingTime == 40)
+                else if (printingTime == 40)
                 {
                     rating += 10;
                 }
@@ -35,7 +35,7 @@ namespace VampireStudios.NPC
                 {
                     rating += 16;
                 }
-                if (printingQuality == 2)
+                else if (printingQuality == 2)
                 {
                     rating += 32;
                 }
