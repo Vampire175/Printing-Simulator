@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using TMPro;
+using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 namespace VampireStudios.Player
 {
     public class TraceChallenge : MonoBehaviour
@@ -64,7 +66,7 @@ namespace VampireStudios.Player
         List<Vector2> trace;
         GameObject previewModel;
         bool started, hasOrder, refreshOnEnable;
-
+        [SerializeField] private Button print;
         void Awake()
         {
             instance = this;
@@ -92,6 +94,15 @@ namespace VampireStudios.Player
         {
             if (previewModel != null && spinSpeed != 0f)
                 previewModel.transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f, Space.Self);
+            var strokes = pad.Strokes.FindAll(s => s.Count > 1);
+            if (strokes.Count == 0)
+            {
+                print.interactable = false;
+            }
+            else
+            {
+                print.interactable = true;
+            }
         }
 
         // ---------------------------------------------------------------- order state
@@ -184,6 +195,10 @@ namespace VampireStudios.Player
         // ---------------------------------------------------------------- buttons
 
         // Hook to the Done button
+
+
+     
+     
         public void Submit()
         {
             if (!hasOrder || HasSubmitted) return;

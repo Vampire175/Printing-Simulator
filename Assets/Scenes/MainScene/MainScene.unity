@@ -18329,6 +18329,7 @@ MonoBehaviour:
   printDrawnModel: 1
   autoOrient: 1
   printedModelEuler: {x: 0, y: 0, z: 0}
+  print: {fileID: 1429614868}
 --- !u!1 &896092383
 GameObject:
   m_ObjectHideFlags: 0
@@ -24172,7 +24173,7 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5000001
-  m_Height: 2
+  m_Height: 6
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!23 &1172781391
@@ -57786,7 +57787,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 26.041473}
+  m_AnchoredPosition: {x: 0, y: 26.041443}
   m_SizeDelta: {x: -0.6500244, y: 52.916}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!65 &1999856233852655509
@@ -60617,7 +60618,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -0.0009765625, y: -26.308563}
+  m_AnchoredPosition: {x: -0.0009765625, y: -26.308533}
   m_SizeDelta: {x: -0.6500244, y: 53.451996}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &4738978640128717228

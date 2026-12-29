@@ -54,7 +54,7 @@ namespace VampireStudios.Systems
                 {
                     item.isInteractable = true;
                 }
-
+                isTutorialFinished = true;
                 Destroy(tutorialUI);
                 Destroy(tutorialComplete.gameObject);
                 Destroy(tutorialText.gameObject);
@@ -64,9 +64,10 @@ namespace VampireStudios.Systems
 
         private void Update()
         {
+            
             if (currentTask == Tasks.WaitForCustomer)
             {
-                TutorialSystem.isTutorialFinished = false;
+                isTutorialFinished = false;
                 tutorialUI.SetActive(true);
                 tutorialText.text = "Wait for a customer to arrive";
             }
@@ -103,7 +104,7 @@ namespace VampireStudios.Systems
                
                 FinishTutorial();
                 firstTime = false;
-
+          
             }
 
             if (!firstTime)
