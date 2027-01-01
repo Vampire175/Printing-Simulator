@@ -12,6 +12,7 @@ namespace VampireStudios.Player
         private bool hasModelinHand = false;
         private GameObject model;
         private bool canInteractWithCustomer = false;
+        [SerializeField] private GameObject orderPanel;
         #endregion
 
         #region Unity Methods
@@ -88,6 +89,7 @@ namespace VampireStudios.Player
 
                 if (hit.collider.CompareTag("Customer") && hasModelinHand && canInteractWithCustomer
  && hit.collider.TryGetComponent(out NPC.NPCOrder order) && order.CanReceive) {
+                    orderPanel.SetActive(false);
                     if (!TutorialSystem.isTutorialFinished) TutorialSystem.currentTask++;
  order.orderDelivered = true;
                     model.transform.SetParent(hit.transform);
