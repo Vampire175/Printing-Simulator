@@ -4,6 +4,7 @@ using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using VampireStudios.NPC;
 namespace VampireStudios.Player
 {
     public class TraceChallenge : MonoBehaviour
@@ -46,6 +47,19 @@ namespace VampireStudios.Player
         public float fullMarksScore = 98f;     // a raw match score at or above this gives 100% accuracy
         public UnityEvent<float> onSubmitted;  // gets the accuracy 0-100
 
+        [Header("Difficulty (tolerance and maxError above are the lowest-rank values)")]
+        public RankSystem rankSystem;          // auto-found if empty
+        public float hardTolerance = 0.15f;    // tolerance at the highest rank
+        public float hardMaxError = 0.4f;      // max error at the highest rank
+        [Range(0f, 1f)] public float wavesFrom = 0.4f;   // 0.4 = about Gold I onwards
+        public float waveHeight = 0.18f;       // wave size at the highest rank; 0 = no waves
+        public float waveLength = 0.7f;        // smaller = more waves
+        [Range(-1f, 1f)] public float testDifficulty = -1f;   // 0 to 1 to test; -1 = use rank
+
+        [Header("Pencil Sound")]
+        public AudioClip pencilSound;          // a short loopable scratching clip
+        [Range(0f, 1f)] public float pencilVolume = 0.6f;
+
         [Header("3D Model")]
         public float depth = 0.8f;
         public float strokeWidth = 0.35f;      // thickness for open lines
@@ -66,11 +80,24 @@ namespace VampireStudios.Player
         List<Vector2> trace;
         GameObject previewModel;
         bool started, hasOrder, refreshOnEnable;
+        float difficulty;                      // 0 = lowest rank, 1 = highest; fixed per order
+        AudioSource pencil;
+        int lastPointCount;
+        float lastDrawTime = -1f;
         [SerializeField] private Button print;
         void Awake()
         {
             instance = this;
             if (pad == null) pad = GetComponent<DrawingPad>();
+            if (pencilSound != null)
+            {
+                pencil = gameObject.AddComponent<AudioSource>();
+                pencil.clip = pencilSound;
+                pencil.loop = true;
+                pencil.playOnAwake = false;
+                pencil.spatialBlend = 0f;      // 2D sound
+                pencil.volume = pencilVolume;
+            }
         }
 
         void Start()
@@ -84,6 +111,12 @@ namespace VampireStudios.Player
             if (started && refreshOnEnable) Refresh();
         }
 
+        void OnDisable()
+        {
+            if (pencil != null) pencil.Stop();
+            lastDrawTime = -1f;
+        }
+
         void OnDestroy()
         {
             if (instance == this) instance = null;
@@ -94,6 +127,7 @@ namespace VampireStudios.Player
         {
             if (previewModel != null && spinSpeed != 0f)
                 previewModel.transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f, Space.Self);
+            UpdatePencilSound();
             var strokes = pad.Strokes.FindAll(s => s.Count > 1);
             if (strokes.Count == 0)
             {
@@ -101,8 +135,27 @@ namespace VampireStudios.Player
             }
             else
             {
-                print.interactable = true;
+                var printers = VampireStudios.Systems.TableDataManager.printers;
+ print.interactable = printers.Count == 0 || (!printers[0].NeedsRepair && !printers[0].isPrinting);
             }
+        }
+
+        // Plays only while new points are being added, so holding still is silent
+        void UpdatePencilSound()
+        {
+            if (pencil == null) return;
+            int points = 0;
+            foreach (var stroke in pad.Strokes) points += stroke.Count;
+            if (pad.enabled && points > lastPointCount) lastDrawTime = Time.unscaledTime;
+            lastPointCount = points;
+
+            bool drawing = pad.enabled && lastDrawTime >= 0f && Time.unscaledTime - lastDrawTime < 0.12f;
+            if (drawing && !pencil.isPlaying)
+            {
+                pencil.UnPause();
+                if (!pencil.isPlaying) pencil.Play();
+            }
+            else if (!drawing && pencil.isPlaying) pencil.Pause();
         }
 
         // ---------------------------------------------------------------- order state
@@ -112,6 +165,7 @@ namespace VampireStudios.Player
         {
             hasOrder = true;
             shape = ShapeForProduct(productIndex);
+            difficulty = CurrentDifficulty();
             ResetDrawingState();
             RefreshNowOrLater();
         }
@@ -157,6 +211,14 @@ namespace VampireStudios.Player
         {
             refreshOnEnable = false;
             if (hasOrder) BuildGuide(); else ShowIdle();
+        }
+
+        float CurrentDifficulty()
+        {
+            if (testDifficulty >= 0f) return testDifficulty;
+            if (rankSystem == null) rankSystem = FindFirstObjectByType<RankSystem>(FindObjectsInactive.Include);
+            if (rankSystem == null || rankSystem.RankCount < 2) return 0f;
+            return rankSystem.RankNow() / (float)(rankSystem.RankCount - 1);
         }
 
         void BuildGuide()
@@ -205,8 +267,8 @@ namespace VampireStudios.Player
             var strokes = pad.Strokes.FindAll(s => s.Count > 1);
             if (strokes.Count == 0) { Say("Draw something first"); return; }
 
-            float tol = Mathf.Max(0.02f, tolerance);
-            float max = Mathf.Max(maxError, tol + 0.1f);     // guards against a max error smaller than the tolerance
+            float tol = Mathf.Max(0.02f, Mathf.Lerp(tolerance, hardTolerance, difficulty));
+            float max = Mathf.Max(Mathf.Lerp(maxError, hardMaxError, difficulty), tol + 0.1f);     // guards against a max error smaller than the tolerance
             float score = ShapeMatcher.Score(trace, strokes, tol, max, out _, out _);
             float full = Mathf.Max(fullMarksScore, minScore + 1f);
             Accuracy = Mathf.Clamp(Mathf.RoundToInt(Mathf.InverseLerp(minScore, full, score) * 100f), 0, 100);
@@ -218,6 +280,7 @@ namespace VampireStudios.Player
 
             Say($"Accuracy {Accuracy}%  (the customer pays {Accuracy}%). Now press Print.");
             onSubmitted?.Invoke(Accuracy);
+ if (Accuracy >= 90) VampireStudios.Systems.GameJuice.Cheer("PERFECT TRACE!");
             if (showPreviewModel) SpawnPreview();
         }
 
@@ -242,7 +305,7 @@ namespace VampireStudios.Player
             if (filter == null && printed != null) filter = printed.GetComponentInChildren<MeshFilter>();
             if (!printDrawnModel || filter == null || filter.sharedMesh == null)
             {
-                if (printDrawnModel) Debug.LogWarning("TraceChallenge: printed object has no MeshFilter, keeping the original model");
+                if (printDrawnModel)
                 Destroy(drawn);
                 return;
             }
@@ -375,7 +438,7 @@ namespace VampireStudios.Player
         void Say(string message)
         {
             if (scoreText != null) scoreText.text = message;
-            Debug.Log(message);
+            
         }
 
         // ---------------------------------------------------------------- trace shapes
@@ -425,7 +488,36 @@ namespace VampireStudios.Player
                     break;
             }
             if (shape != Shape.Custom && pts.Count > 0) pts.Add(pts[0]);   // close the outline
-            return pts;
+            return AddWaves(pts);
+        }
+
+        // Higher ranks get a wavy outline: points are pushed in and out from the centre
+        List<Vector2> AddWaves(List<Vector2> pts)
+        {
+            float amount = Mathf.InverseLerp(wavesFrom, 1f, difficulty) * waveHeight;
+            if (amount <= 0f || pts.Count < 2) return pts;
+
+            float length = 0f;
+            for (int i = 1; i < pts.Count; i++) length += Vector2.Distance(pts[i - 1], pts[i]);
+            int waves = Mathf.Max(1, Mathf.RoundToInt(length / Mathf.Max(0.2f, waveLength)));
+
+            var wavy = new List<Vector2>();
+            float travelled = 0f;
+            for (int i = 1; i < pts.Count; i++)
+            {
+                float segment = Vector2.Distance(pts[i - 1], pts[i]);
+                int steps = Mathf.Max(1, Mathf.CeilToInt(segment / 0.05f));
+                for (int j = 0; j < steps; j++)
+                {
+                    float f = j / (float)steps;
+                    Vector2 p = Vector2.Lerp(pts[i - 1], pts[i], f);
+                    float phase = (travelled + segment * f) / length * waves * Mathf.PI * 2f;
+                    wavy.Add(p + p.normalized * (Mathf.Sin(phase) * amount));
+                }
+                travelled += segment;
+            }
+            wavy.Add(wavy[0]);
+            return wavy;
         }
 
         static Vector2 Polar(float degrees, float r) =>

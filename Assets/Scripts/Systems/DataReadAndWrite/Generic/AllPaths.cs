@@ -111,7 +111,7 @@ namespace VampireStudios.Systems.Data
             {
                 Directory.Delete(dataPath, true);
                 PlayerPrefs.DeleteAll();
-                Debug.Log("All paths deleted successfully.");
+                Logger.Log("All paths deleted successfully.");
             }
             else
             {

@@ -166,7 +166,7 @@ namespace SHG.AnimatorCoder
 
         private void LogError(string message)
         {
-            Debug.LogError("AnimatorCoder Error: " + message);
+            
         }
     }
 

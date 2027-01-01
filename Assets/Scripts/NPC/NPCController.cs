@@ -41,6 +41,9 @@ namespace VampireStudios.NPC
 
             if (collision.gameObject.CompareTag("PlayerDesk") || collision.gameObject.CompareTag("WaitingBox"))
             {
+                // Ignore other counters the customer bumps into on the way.
+                if (collision.collider.transform != target) return;
+
                 if(TutorialSystem.currentTask == Tasks.WaitForCustomer&&!TutorialSystem.isTutorialFinished)
                 {
                     TutorialSystem.currentTask++;

@@ -50,7 +50,7 @@ namespace VampireStudios.Systems
             if (!upgradeTimeButton || !upgradeQualityButton || !yes ||
                 !time1 || !time2 || !quality1 || !quality2)
             {
-                Debug.LogError($"{nameof(UpgraderLogic)}: assign all buttons and images in the Inspector.", this);
+                
                 enabled = false;
                 return;
             }
@@ -144,7 +144,7 @@ namespace VampireStudios.Systems
 
             if (!printer)
             {
-                Debug.LogWarning($"{nameof(UpgraderLogic)}: printer was removed before upgrading.", this);
+               
                 return;
             }
 
@@ -163,6 +163,7 @@ namespace VampireStudios.Systems
             try
             {
                 upgraded = printer.UpgradePrinter((int)type);
+                SoundManager.PlaySound(SoundType.PurchaseSound);
             }
             catch (Exception e)
             {
@@ -172,6 +173,7 @@ namespace VampireStudios.Systems
             }
 
             if (!upgraded) return;
+ GameJuice.Cheer("PRINTER UPGRADED!");
 
             Refresh();
 

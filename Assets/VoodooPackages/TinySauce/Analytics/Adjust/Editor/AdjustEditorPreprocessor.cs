@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -59,12 +59,12 @@ public class AdjustEditorPreprocessor : IPreprocessBuild
             isAdjustManifestUsed = true;
             File.Copy(adjustManifestPath, appManifestPath);
 
-            Debug.Log("[Adjust]: User defined AndroidManifest.xml file not found in Plugins/Android folder.");
-            Debug.Log("[Adjust]: Creating default app's AndroidManifest.xml from AdjustAndroidManifest.xml file.");
+            Logger.Log("[Adjust]: User defined AndroidManifest.xml file not found in Plugins/Android folder.");
+            Logger.Log("[Adjust]: Creating default app's AndroidManifest.xml from AdjustAndroidManifest.xml file.");
         }
         else
         {
-            Debug.Log("[Adjust]: User defined AndroidManifest.xml file located in Plugins/Android folder.");
+            Logger.Log("[Adjust]: User defined AndroidManifest.xml file located in Plugins/Android folder.");
         }
 
         // Let's open the app's AndroidManifest.xml file.
@@ -96,14 +96,14 @@ public class AdjustEditorPreprocessor : IPreprocessBuild
             // Save the changes.
             manifestFile.Save(appManifestPath);
 
-            Debug.Log("[Adjust]: App's AndroidManifest.xml file check and potential modification completed.");
-            Debug.Log("[Adjust]: Please check if any error message was displayed during this process "
+            Logger.Log("[Adjust]: App's AndroidManifest.xml file check and potential modification completed.");
+            Logger.Log("[Adjust]: Please check if any error message was displayed during this process "
                                     + "and make sure to fix all issues in order to properly use the Adjust SDK in your app.");
         }
         else
         {
-            Debug.Log("[Adjust]: App's AndroidManifest.xml file check completed.");
-            Debug.Log("[Adjust]: No modifications performed due to app's AndroidManifest.xml file compatibility.");
+            Logger.Log("[Adjust]: App's AndroidManifest.xml file check completed.");
+            Logger.Log("[Adjust]: No modifications performed due to app's AndroidManifest.xml file compatibility.");
         }
     }
 
@@ -113,7 +113,7 @@ public class AdjustEditorPreprocessor : IPreprocessBuild
         {
             return false;
         }
-        Debug.Log("[Adjust]: Start addition of URI schemes");
+        Logger.Log("[Adjust]: Start addition of URI schemes");
 
         var intentRoot = manifest.DocumentElement.SelectSingleNode("/manifest/application/activity[@android:name='com.unity3d.player.UnityPlayerActivity']", GetNamespaceManager(manifest));
         var usedIntentFiltersChanged = false;
@@ -141,14 +141,14 @@ public class AdjustEditorPreprocessor : IPreprocessBuild
 
             if (!IsIntentFilterAlreadyExist(manifest, uri))
             {
-                Debug.Log("[Adjust]: Adding new URI with scheme: " + uri.Scheme + ", and host: " + uri.Host);
+                Logger.Log("[Adjust]: Adding new URI with scheme: " + uri.Scheme + ", and host: " + uri.Host);
                 var androidSchemeNode = manifest.CreateElement("data");
                 AddAndroidNamespaceAttribute(manifest, "scheme", uri.Scheme, androidSchemeNode);
                 AddAndroidNamespaceAttribute(manifest, "host", uri.Host, androidSchemeNode);
                 usedIntentFilters.AppendChild(androidSchemeNode);
                 usedIntentFiltersChanged = true;
 
-                Debug.Log(string.Format("[Adjust]: Android deeplink URI scheme \"{0}\" successfully added to your app's AndroidManifest.xml file.", uriScheme));
+                Logger.Log(string.Format("[Adjust]: Android deeplink URI scheme \"{0}\" successfully added to your app's AndroidManifest.xml file.", uriScheme));
             }
         }
 
@@ -200,7 +200,7 @@ public class AdjustEditorPreprocessor : IPreprocessBuild
         // <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
         // <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-        Debug.Log("[Adjust]: Checking if all permissions needed for the Adjust SDK are present in the app's AndroidManifest.xml file.");
+        Logger.Log("[Adjust]: Checking if all permissions needed for the Adjust SDK are present in the app's AndroidManifest.xml file.");
 
         var manifestHasChanged = false;
 
@@ -232,14 +232,14 @@ public class AdjustEditorPreprocessor : IPreprocessBuild
     {
         if (DoesPermissionExist(manifest, permissionValue))
         {
-            Debug.Log(string.Format("[Adjust]: Your app's AndroidManifest.xml file already contains {0} permission.", permissionValue));
+            Logger.Log(string.Format("[Adjust]: Your app's AndroidManifest.xml file already contains {0} permission.", permissionValue));
             return false;
         }
 
         var element = manifest.CreateElement("uses-permission");
         AddAndroidNamespaceAttribute(manifest, "name", permissionValue, element);
         manifest.DocumentElement.AppendChild(element);
-        Debug.Log(string.Format("[Adjust]: {0} permission successfully added to your app's AndroidManifest.xml file.", permissionValue));
+        Logger.Log(string.Format("[Adjust]: {0} permission successfully added to your app's AndroidManifest.xml file.", permissionValue));
 
         return true;
     }
@@ -282,7 +282,7 @@ public class AdjustEditorPreprocessor : IPreprocessBuild
         //
         // </manifest>
 
-        Debug.Log("[Adjust]: Checking if app's AndroidManifest.xml file contains receiver for INSTALL_REFERRER intent.");
+        Logger.Log("[Adjust]: Checking if app's AndroidManifest.xml file contains receiver for INSTALL_REFERRER intent.");
 
         // Find the application node
         var applicationNodeXpath = "/manifest/application";
@@ -306,12 +306,12 @@ public class AdjustEditorPreprocessor : IPreprocessBuild
         {
             if (DoesAdjustBroadcastReceiverExist(manifest))
             {
-                Debug.Log("[Adjust]: It seems like you are already using Adjust broadcast receiver. Yay.");
+                Logger.Log("[Adjust]: It seems like you are already using Adjust broadcast receiver. Yay.");
             }
             else
             {
-                Debug.Log("[Adjust]: It seems like you are using your own broadcast receiver.");
-                Debug.Log("[Adjust]: Please, add the calls to the Adjust broadcast receiver like described in here: https://github.com/adjust/android_sdk/blob/master/doc/english/referrer.md");
+                Logger.Log("[Adjust]: It seems like you are using your own broadcast receiver.");
+                Logger.Log("[Adjust]: Please, add the calls to the Adjust broadcast receiver like described in here: https://github.com/adjust/android_sdk/blob/master/doc/english/referrer.md");
             }
 
             return false;
@@ -331,7 +331,7 @@ public class AdjustEditorPreprocessor : IPreprocessBuild
         receiverElement.AppendChild(intentFilterElement);
         applicationNode.AppendChild(receiverElement);
 
-        Debug.Log("[Adjust]: Adjust broadcast receiver successfully added to your app's AndroidManifest.xml file.");
+        Logger.Log("[Adjust]: Adjust broadcast receiver successfully added to your app's AndroidManifest.xml file.");
 
         return true;
     }

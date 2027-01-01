@@ -15,6 +15,7 @@ public class MenuManager : MonoBehaviour
 
     private bool initialized = false;
     private bool eventsInitialized = false;
+    private bool isSigningUp = false;
 
     private static MenuManager singleton = null;
 
@@ -51,6 +52,7 @@ public class MenuManager : MonoBehaviour
         Application.runInBackground = true;
         StartClientService();
     }
+
     public async void StartClientService()
     {
         PanelManager.CloseAll();
@@ -87,6 +89,7 @@ public class MenuManager : MonoBehaviour
         }
         catch (Exception exception)
         {
+            Debug.LogException(exception);
             ShowError(ErrorMenu.Action.StartService, "Failed to connect to the network.", "Retry");
         }
     }
@@ -100,10 +103,12 @@ public class MenuManager : MonoBehaviour
         }
         catch (AuthenticationException exception)
         {
+            Debug.LogException(exception);
             ShowError(ErrorMenu.Action.OpenAuthMenu, "Failed to sign in.", "OK");
         }
         catch (RequestFailedException exception)
         {
+            Debug.LogException(exception);
             ShowError(ErrorMenu.Action.SignIn, "Failed to connect to the network.", "Retry");
         }
     }
@@ -117,73 +122,80 @@ public class MenuManager : MonoBehaviour
             SaveFiles.Save(username, AllPaths.playernamePath + ".vmbin");
             SaveFiles.Save(password, AllPaths.playerPassPath + ".vmbin");
             LoadOnSignIn.LoadAll();
-            
         }
         catch (AuthenticationException exception)
         {
+            Debug.LogException(exception);
             ShowError(ErrorMenu.Action.OpenAuthMenu, "Username or password is wrong.", "OK");
         }
         catch (RequestFailedException exception)
         {
+            Debug.LogException(exception);
             ShowError(ErrorMenu.Action.OpenAuthMenu, "Failed to connect to the network.", "OK");
         }
     }
-    
+
     public async void SignUpWithUsernameAndPasswordAsync(string username, string password)
     {
-        
-
-        if (username == "Player")
+        if (username == "Player" || UsernameRegister.CheckForProfanity(username))
         {
             ShowError(ErrorMenu.Action.OpenAuthMenu, "Username contains inappropriate words. Please choose a different username.", "OK");
             return;
         }
 
-        if (UsernameRegister.CheckForProfanity(username))
+        PanelManager.Open("loading");
+        isSigningUp = true; // stops SignInConfirmAsync from naming the account mid sign-up
+        try
         {
-            ShowError(ErrorMenu.Action.OpenAuthMenu, "Username contains inappropriate words. Please choose a different username.", "OK");
+            await AuthenticationService.Instance.SignUpWithUsernamePasswordAsync(username, password);
 
-            return;
+            SaveFiles.Save(username, AllPaths.playernamePath + ".vmbin");
+            SaveFiles.Save(password, AllPaths.playerPassPath + ".vmbin");
+
+            await AuthenticationService.Instance.UpdatePlayerNameAsync(username);
+            LeaderboardsMenu.AddScore(); // only after the name is set
+
+            PanelManager.CloseAll();
+            PanelManager.Open("main");
         }
+        catch (AuthenticationException exception)
+        {
+            Debug.LogException(exception);
+            if (exception.ErrorCode == AuthenticationErrorCodes.AccountAlreadyLinked)
+            {
+                ShowError(ErrorMenu.Action.OpenAuthMenu, "This username is already taken. Please choose a different username.", "OK");
+            }
+            else
+            {
+                ShowSignUpError("Failed to sign you up.");
+            }
+        }
+        catch (RequestFailedException exception)
+        {
+            Debug.LogException(exception);
+            ShowSignUpError("Failed to connect to the network.");
+        }
+        finally
+        {
+            isSigningUp = false;
+        }
+    }
 
+    // If the account was created but a later step failed, "Retry" finishes the sign-in.
+    private void ShowSignUpError(string message)
+    {
+        if (AuthenticationService.Instance.IsSignedIn)
+        {
+            ShowError(ErrorMenu.Action.StartService, message, "Retry");
+        }
         else
         {
-            PanelManager.Open("loading");
-            try
-            {
-                await AuthenticationService.Instance.SignUpWithUsernamePasswordAsync(username, password);
-
-                SaveFiles.Save(username, AllPaths.playernamePath + ".vmbin");
-
-                SaveFiles.Save(password, AllPaths.playerPassPath + ".vmbin");
-
-                await AuthenticationService.Instance.UpdatePlayerNameAsync(username);
-                
-                
-
-                LeaderboardsMenu.AddScore();
-            }
-
-            catch (AuthenticationException exception)
-            {
-                if(exception.ErrorCode==AuthenticationErrorCodes.AccountAlreadyLinked)
-                {
-                    ShowError(ErrorMenu.Action.OpenAuthMenu, "This username is already taken. Please choose a different username.", "OK");
-                }
-                else
-                    ShowError(ErrorMenu.Action.OpenAuthMenu, "Failed to sign you up.", "OK");
-
-            }
-            catch (RequestFailedException exception)
-            {
-                ShowError(ErrorMenu.Action.OpenAuthMenu, "Failed to connect to the network.", "OK");
-            }
+            ShowError(ErrorMenu.Action.OpenAuthMenu, message, "OK");
         }
     }
 
     public void SignOut()
     {
-       
         AuthenticationService.Instance.SignOut();
         PanelManager.CloseAll();
         PanelManager.Open("auth");
@@ -218,18 +230,36 @@ public class MenuManager : MonoBehaviour
 
     private async void SignInConfirmAsync()
     {
+        if (isSigningUp) return;
+
         try
         {
-            if (string.IsNullOrEmpty(AuthenticationService.Instance.PlayerName))
+            // false = don't auto-generate a name
+            string playerName = await AuthenticationService.Instance.GetPlayerNameAsync(false);
+            bool hasNoName = string.IsNullOrEmpty(playerName);
+
+            // Also repairs username accounts that were already named "Player"
+            if (hasNoName || playerName.StartsWith("Player#"))
             {
-                await AuthenticationService.Instance.UpdatePlayerNameAsync("Player");
+                var info = await AuthenticationService.Instance.GetPlayerInfoAsync();
+
+                if (!string.IsNullOrEmpty(info.Username))
+                {
+                    await AuthenticationService.Instance.UpdatePlayerNameAsync(ReadFiles.Load(AllPaths.playernamePath + ".vmbin"));
+                }
+                else if (hasNoName)
+                {
+                    await AuthenticationService.Instance.UpdatePlayerNameAsync("Player");
+                }
             }
+
             PanelManager.CloseAll();
             PanelManager.Open("main");
         }
-        catch
+        catch (Exception exception)
         {
-
+            Debug.LogException(exception);
+            ShowError(ErrorMenu.Action.StartService, "Failed to load your profile.", "Retry");
         }
     }
 

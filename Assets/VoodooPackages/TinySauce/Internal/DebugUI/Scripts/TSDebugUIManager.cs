@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -136,7 +136,7 @@ namespace Voodoo.Tiny.Sauce.Internal.Debugger
 
         private void ResetCountsTap()
         {
-            //Debug.Log("RESET : TL=" + countTapTL + " // TR=" + countTapTR + " // countDown=" + countDown);
+            //Logger.Log("RESET : TL=" + countTapTL + " // TR=" + countTapTR + " // countDown=" + countDown);
             countDown = 0;
             countTapTL = 0;
             countTapTR = 0;

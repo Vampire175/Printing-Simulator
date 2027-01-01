@@ -6,6 +6,7 @@ using TMPro;
 using Unity.Services.Authentication;
 
 using Unity.Services.Leaderboards;
+using Unity.Services.Leaderboards.Exceptions;
 using UnityEngine;
 using UnityEngine.UI;
 using VampireStudios.Systems.Data;
@@ -24,6 +25,9 @@ public class LeaderboardsMenu : Panel
     [SerializeField] private Button closeButton = null;
     [SerializeField] private Button addScoreButton = null;
 
+    [SerializeField] private Button findMeButton = null;
+
+    private bool isLoading = false;
     private int currentPage = 1;
     private int totalPages = 0;
 
@@ -38,6 +42,7 @@ public class LeaderboardsMenu : Panel
         nextButton.onClick.AddListener(NextPage);
         prevButton.onClick.AddListener(PrevPage);
         addScoreButton.onClick.AddListener(() => AddScore());
+        findMeButton.onClick.AddListener(FindMe);
         base.Initialize();
     }
 
@@ -59,21 +64,22 @@ public class LeaderboardsMenu : Panel
 
     private void InitializeAndLoad()
     {
-        
-            LoadPlayers(1);
-            addScoreButton.interactable = true;
-        
-        
+
+        _ = LoadPlayers(1);
+        addScoreButton.interactable = true;
+
+
     }
 
-    
+
 
 
 
     private void OnSignInFailed(Exception exception)
     {
-        Debug.LogError($"Sign in failed: {exception.Message}");
-        if (exception.Message == "username already exists") { 
+
+        if (exception.Message == "username already exists")
+        {
             MenuManager.ShowError(ErrorMenu.Action.SignIn, "Username already exists.", "OK");
         }
     }
@@ -81,12 +87,12 @@ public class LeaderboardsMenu : Panel
     public static void AddScore()
     {
 
-            if (File.Exists(AllPaths.ratingPath + ".vmbin") && File.Exists(AllPaths.playerDirectoryPath + "/coins.vmbin"))
-                AddScoreAsync(false);
-            else AddScoreAsync(true);//100 is initial score
-        
+        if (File.Exists(AllPaths.ratingPath + ".vmbin") && File.Exists(AllPaths.playerDirectoryPath + "/coins.vmbin"))
+            AddScoreAsync(false);
+        else AddScoreAsync(true);//100 is initial score
 
-       
+
+
     }
 
     public static async void AddScoreAsync(bool isfirsttime)
@@ -96,15 +102,15 @@ public class LeaderboardsMenu : Panel
             if (isfirsttime)
             {
                 var playerEntry = await LeaderboardsService.Instance.AddPlayerScoreAsync("PrintingSimulator", 100);
-                Debug.Log($"Score added: {playerEntry.Score}");
+
             }
             else
             {
-                
+
                 int score = int.Parse(ReadFiles.Load(AllPaths.ratingPath + ".vmbin")) + int.Parse(ReadFiles.Load(AllPaths.playerDirectoryPath + "/coins.vmbin"));
-               
+
                 await LeaderboardsService.Instance.AddPlayerScoreAsync("PrintingSimulator", score);
-                
+
 
             }
         }
@@ -115,12 +121,49 @@ public class LeaderboardsMenu : Panel
 
     }
 
-   
 
-    private async void LoadPlayers(int page)
+
+    private async void FindMe()
     {
+        if (isLoading) return;
+        findMeButton.interactable = false;
+
+        try
+        {
+            // Rank starts at 0, so ranks 0-9 are on page 1 when playersPerPage is 10
+            var myEntry = await LeaderboardsService.Instance.GetPlayerScoreAsync("PrintingSimulator");
+            int myPage = myEntry.Rank / playersPerPage + 1;
+
+            RectTransform myRow = await LoadPlayers(myPage);
+            if (myRow != null)
+            {
+                ScrollTo(myRow);
+            }
+        }
+        catch (LeaderboardsException exception) when (exception.Reason == LeaderboardsExceptionReason.EntryNotFound)
+        {
+            MenuManager.ShowError(ErrorMenu.Action.None, "You are not on the leaderboard yet.", "OK");
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError($"Failed to find player: {exception.Message}");
+            MenuManager.ShowError(ErrorMenu.Action.None, "Could not find your entry. Please try again.", "OK");
+        }
+        finally
+        {
+            if (findMeButton != null) findMeButton.interactable = true;
+        }
+    }
+
+    // Loads a page and returns the signed-in player's row, or null if it is not on that page
+    private async Task<RectTransform> LoadPlayers(int page)
+    {
+        if (isLoading) return null;
+        isLoading = true;
+
         nextButton.interactable = false;
         prevButton.interactable = false;
+        RectTransform myRow = null;
 
         try
         {
@@ -132,29 +175,17 @@ public class LeaderboardsMenu : Panel
 
             var scores = await LeaderboardsService.Instance.GetScoresAsync("PrintingSimulator", options);
             ClearPlayersList();
-            string playername= ReadFiles.Load(AllPaths.playerDirectoryPath + "/username.vmbin");
-            bool isUserInLeaderboard = false;
-            for (int i = 0; i < scores.Results.Count; i++)
+            string myId = AuthenticationService.Instance.PlayerId;
+
+            foreach (var entry in scores.Results)
             {
-                if (!isUserInLeaderboard)
+                bool isMe = entry.PlayerId == myId;
+                LeaderboardsPlayerItem item = Instantiate(isMe ? useritem : playerItemPrefab, playersContainer);
+                item.Initialize(entry);
+
+                if (isMe)
                 {
-                    if (scores.Results[i].PlayerName.Split("#")[0] == playername)
-                    {
-                        LeaderboardsPlayerItem item = Instantiate(useritem, playersContainer);
-                        item.Initialize(scores.Results[i]);
-                       
-                        isUserInLeaderboard = true;
-                    }
-                    else
-                    {
-                        LeaderboardsPlayerItem item = Instantiate(playerItemPrefab, playersContainer);
-                        item.Initialize(scores.Results[i]);
-                    }
-                }
-                else
-                {
-                                       LeaderboardsPlayerItem item = Instantiate(playerItemPrefab, playersContainer);
-                    item.Initialize(scores.Results[i]);
+                    myRow = (RectTransform)item.transform;
                 }
             }
 
@@ -165,34 +196,44 @@ public class LeaderboardsMenu : Panel
         {
             Debug.LogError($"Failed to load players: {exception.Message}");
         }
+        finally
+        {
+            isLoading = false;
+        }
 
         pageText.text = $"{currentPage}/{totalPages}";
         nextButton.interactable = currentPage < totalPages && totalPages > 1;
         prevButton.interactable = currentPage > 1 && totalPages > 1;
+        return myRow;
+    }
+
+    private void ScrollTo(RectTransform row)
+    {
+        ScrollRect scroll = playersContainer.GetComponentInParent<ScrollRect>();
+        if (scroll == null) return;
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(playersContainer);
+
+        RectTransform viewport = scroll.viewport != null ? scroll.viewport : (RectTransform)scroll.transform;
+        float hidden = playersContainer.rect.height - viewport.rect.height;
+
+        scroll.StopMovement();
+        if (hidden <= 0f) return; // everything is already visible
+
+        float rowY = playersContainer.InverseTransformPoint(row.TransformPoint(row.rect.center)).y;
+        float fromTop = playersContainer.rect.yMax - rowY;
+        float offset = fromTop - viewport.rect.height / 2f; // center the row
+        scroll.verticalNormalizedPosition = 1f - Mathf.Clamp01(offset / hidden);
     }
 
     private void NextPage()
     {
-        if (currentPage + 1 > totalPages)
-        {
-            LoadPlayers(1);
-        }
-        else
-        {
-            LoadPlayers(currentPage + 1);
-        }
+        _ = LoadPlayers(currentPage + 1 > totalPages ? 1 : currentPage + 1);
     }
 
     private void PrevPage()
     {
-        if (currentPage - 1 <= 0)
-        {
-            LoadPlayers(totalPages);
-        }
-        else
-        {
-            LoadPlayers(currentPage - 1);
-        }
+        _ = LoadPlayers(currentPage - 1 <= 0 ? totalPages : currentPage - 1);
     }
 
     private void ClosePanel()
@@ -207,6 +248,7 @@ public class LeaderboardsMenu : Panel
         {
             for (int i = 0; i < items.Length; i++)
             {
+                items[i].gameObject.SetActive(false); // Destroy is delayed, so hide it from the layout now
                 Destroy(items[i].gameObject);
             }
         }
@@ -227,5 +269,5 @@ public class LeaderboardsMenu : Panel
         //donothing
     }
 
-   
+
 }

@@ -86,22 +86,21 @@ namespace VampireStudios.Systems
 
         private void SetSettings(ConfigResponse response)
         {
-            try
-            {
-                var cfg = RemoteConfigService.Instance.appConfig;
+            if (!plared) return; // app-icon copies have no filament assets
+ try { var cfg = RemoteConfigService.Instance.appConfig;
 
                 // Read each key once
-                int plaPrice = cfg.GetInt("PLAPrice");
-                int plaPlusPrice = cfg.GetInt("PLAPlusPrice");
-                int absPrice = cfg.GetInt("ABSPrice");
-                int tpuPrice = cfg.GetInt("TPUPrice");
-                int petgPrice = cfg.GetInt("PETGPrice");
+                int plaPrice = cfg.GetInt("PLAPrice", plared.price);
+                int plaPlusPrice = cfg.GetInt("PLAPlusPrice", plaplusred.price);
+                int absPrice = cfg.GetInt("ABSPrice", absred.price);
+                int tpuPrice = cfg.GetInt("TPUPrice", tpured.price);
+                int petgPrice = cfg.GetInt("PETGPrice", petgred.price);
 
-                int plaMarketPrice = cfg.GetInt("PLAMarketPrice");
-                int plaPlusMarketPrice = cfg.GetInt("PLAPlusMarketPrice");
-                int absMarketPrice = cfg.GetInt("ABSMarketPrice");
-                int tpuMarketPrice = cfg.GetInt("TPUMarketPrice");
-                int petgMarketPrice = cfg.GetInt("PETGMarketPrice");
+                int plaMarketPrice = cfg.GetInt("PLAMarketPrice", plared.marketPrice);
+                int plaPlusMarketPrice = cfg.GetInt("PLAPlusMarketPrice", plaplusred.marketPrice);
+                int absMarketPrice = cfg.GetInt("ABSMarketPrice", absred.marketPrice);
+                int tpuMarketPrice = cfg.GetInt("TPUMarketPrice", tpured.marketPrice);
+                int petgMarketPrice = cfg.GetInt("PETGMarketPrice", petgred.marketPrice);
 
 
                 // ---------- PLA ----------

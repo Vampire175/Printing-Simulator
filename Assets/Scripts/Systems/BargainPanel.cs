@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Rules of the haggle. Plain C#, no UI, so it is easy to tune.
+namespace VampireStudios.Systems{
 public class BargainSession
 {
     public enum Result { Deal, Counter, WalkedAway }
@@ -109,7 +110,7 @@ public class BargainPanel : MonoBehaviour
 
     // In Play mode: right-click this component > Test Bargaining.
     [ContextMenu("Test Bargaining")]
-    void Test() => Open(30, p => Debug.Log($"Deal at ${p}"), () => Debug.Log("No deal"));
+    void Test() => Open(30, p => Logger.Log(""), () => Logger.Log(""));
 
     void Change(int delta)
     {
@@ -155,4 +156,5 @@ public class BargainPanel : MonoBehaviour
                       : session.Patience == 2 ? "Customer: getting annoyed"
                       : "Customer: about to leave";
     }
+}
 }

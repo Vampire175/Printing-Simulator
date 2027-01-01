@@ -14,7 +14,7 @@ namespace FirstPersonMobileTools.Utility
             set 
             { 
                 if (Text != null) Text.text = Mathf.RoundToInt(value).ToString(); 
-                else Debug.LogWarning("No TextmeshproUGUI", this);
+
             } 
         }
 

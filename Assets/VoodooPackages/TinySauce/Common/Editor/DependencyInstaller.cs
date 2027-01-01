@@ -32,9 +32,9 @@ namespace Voodoo.Tiny.Sauce.Common.Editor
             if (Request.IsCompleted)
             {
                 if (Request.Status == StatusCode.Success)
-                    Debug.Log("Installed: " + Request.Result.packageId);
+                    Logger.Log("Installed: " + Request.Result.packageId);
                 else if (Request.Status >= StatusCode.Failure)
-                    Debug.Log(Request.Error.message);
+                    Logger.Log(Request.Error.message);
                 var androidSymbols = PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.Android);
                 PlayerSettings.SetScriptingDefineSymbols(NamedBuildTarget.Android, "NEWTONSOFT;" + androidSymbols);
                 var iosSymbols = PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.iOS);

@@ -13,76 +13,76 @@ namespace GameAnalyticsSDK.Wrapper
         private static void configureAvailableCustomDimensions01 (string list)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("setAvailableCustomDimensions01(" + list + ")");
+                Logger.Log("setAvailableCustomDimensions01(" + list + ")");
             }
         }
 
         private static void configureAvailableCustomDimensions02 (string list)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("setAvailableCustomDimensions02(" + list + ")");
+                Logger.Log("setAvailableCustomDimensions02(" + list + ")");
             }
         }
 
         private static void configureAvailableCustomDimensions03 (string list)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("setAvailableCustomDimensions03(" + list + ")");
+                Logger.Log("setAvailableCustomDimensions03(" + list + ")");
             }
         }
 
         private static void configureAvailableResourceCurrencies (string list)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("setAvailableResourceCurrencies(" + list + ")");
+                Logger.Log("setAvailableResourceCurrencies(" + list + ")");
             }
         }
 
         private static void configureAvailableResourceItemTypes (string list)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("setAvailableResourceItemTypes(" + list + ")");
+                Logger.Log("setAvailableResourceItemTypes(" + list + ")");
             }
         }
 
         private static void configureSdkGameEngineVersion (string unitySdkVersion)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("GameAnalytics SDK version: " + unitySdkVersion);
+                Logger.Log("GameAnalytics SDK version: " + unitySdkVersion);
             }
         }
 
         private static void configureGameEngineVersion (string unityEngineVersion)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                //Debug.Log ("configureGameEngineVersion(" + unityEngineVersion + ")");
+                //Logger.Log("configureGameEngineVersion(" + unityEngineVersion + ")");
             }
         }
 
         private static void configureBuild (string build)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("setBuild(" + build + ")");
+                Logger.Log("setBuild(" + build + ")");
             }
         }
 
         private static void configureUserId (string userId)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("configureUserId(" + userId + ")");
+                Logger.Log("configureUserId(" + userId + ")");
             }
         }
 
         private static void configureAutoDetectAppVersion (bool flag)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("configureAutoDetectAppVersion(" + flag + ")");
+                Logger.Log("configureAutoDetectAppVersion(" + flag + ")");
             }
         }
 
         public static string getUserId() {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("getUserId");
+                Logger.Log("getUserId");
             }
 
             return "";
@@ -91,28 +91,28 @@ namespace GameAnalyticsSDK.Wrapper
         private static void initialize (string gamekey, string gamesecret)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("initialize(" + gamekey + "," + gamesecret + ")");
+                Logger.Log("initialize(" + gamekey + "," + gamesecret + ")");
             }
         }
 
         private static void setCustomDimension01 (string customDimension)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("setCustomDimension01(" + customDimension + ")");
+                Logger.Log("setCustomDimension01(" + customDimension + ")");
             }
         }
 
         private static void setCustomDimension02 (string customDimension)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("setCustomDimension02(" + customDimension + ")");
+                Logger.Log("setCustomDimension02(" + customDimension + ")");
             }
         }
 
         private static void setCustomDimension03 (string customDimension)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("setCustomDimension03(" + customDimension + ")");
+                Logger.Log("setCustomDimension03(" + customDimension + ")");
             }
         }
 
@@ -120,7 +120,7 @@ namespace GameAnalyticsSDK.Wrapper
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor)
             {
-                Debug.Log("setGlobalCustomEventFields(" + customFields + ")");
+                Logger.Log("setGlobalCustomEventFields(" + customFields + ")");
             }
         }
 
@@ -129,7 +129,7 @@ namespace GameAnalyticsSDK.Wrapper
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor)
             {
-                Debug.Log("addBusinessEvent("+currency+","+amount+","+itemType+","+itemId+","+cartType+","+receipt+")");
+                Logger.Log("addBusinessEvent("+currency+","+amount+","+itemType+","+itemId+","+cartType+","+receipt+")");
             }
         }
 
@@ -137,7 +137,7 @@ namespace GameAnalyticsSDK.Wrapper
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor)
             {
-                Debug.Log("addBusinessEventAndAutoFetchReceipt("+currency+","+amount+","+itemType+","+itemId+","+cartType+")");
+                Logger.Log("addBusinessEventAndAutoFetchReceipt("+currency+","+amount+","+itemType+","+itemId+","+cartType+")");
             }
         }
 
@@ -149,7 +149,7 @@ namespace GameAnalyticsSDK.Wrapper
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor)
             {
-                Debug.Log("addBusinessEventWithReceipt("+currency+","+amount+","+itemType+","+itemId+","+cartType+","+receipt+","+store+","+signature+")");
+                Logger.Log("addBusinessEventWithReceipt("+currency+","+amount+","+itemType+","+itemId+","+cartType+","+receipt+","+store+","+signature+")");
             }
         }
 #endif
@@ -158,7 +158,7 @@ namespace GameAnalyticsSDK.Wrapper
         private static void addBusinessEvent (string currency, int amount, string itemType, string itemId, string cartType, string fields, bool mergeFields)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("addBusinessEvent(" + currency + "," + amount + "," + itemType + "," + itemId + "," + cartType + ")");
+                Logger.Log("addBusinessEvent(" + currency + "," + amount + "," + itemType + "," + itemId + "," + cartType + ")");
             }
         }
         #endif
@@ -166,42 +166,42 @@ namespace GameAnalyticsSDK.Wrapper
         private static void addResourceEvent (int flowType, string currency, float amount, string itemType, string itemId, string fields, bool mergeFields)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("addResourceEvent(" + flowType + "," + currency + "," + amount + "," + itemType + "," + itemId + ")");
+                Logger.Log("addResourceEvent(" + flowType + "," + currency + "," + amount + "," + itemType + "," + itemId + ")");
             }
         }
 
         private static void addProgressionEvent (int progressionStatus, string progression01, string progression02, string progression03, string fields, bool mergeFields)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("addProgressionEvent(" + progressionStatus + "," + progression01 + "," + progression02 + "," + progression03 + ")");
+                Logger.Log("addProgressionEvent(" + progressionStatus + "," + progression01 + "," + progression02 + "," + progression03 + ")");
             }
         }
 
         private static void addProgressionEventWithScore (int progressionStatus, string progression01, string progression02, string progression03, int score, string fields, bool mergeFields)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("addProgressionEvent(" + progressionStatus + "," + progression01 + "," + progression02 + "," + progression03 + "," + score + ")");
+                Logger.Log("addProgressionEvent(" + progressionStatus + "," + progression01 + "," + progression02 + "," + progression03 + "," + score + ")");
             }
         }
 
         private static void addDesignEvent (string eventId, string fields, bool mergeFields)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("addDesignEvent(" + eventId + ")");
+                Logger.Log("addDesignEvent(" + eventId + ")");
             }
         }
 
         private static void addDesignEventWithValue (string eventId, float value, string fields, bool mergeFields)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("addDesignEventWithValue(" + eventId + "," + value + ")");
+                Logger.Log("addDesignEventWithValue(" + eventId + "," + value + ")");
             }
         }
 
         private static void addErrorEvent (int severity, string message, string fields, bool mergeFields)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("addErrorEvent(" + severity + "," + message + ")");
+                Logger.Log("addErrorEvent(" + severity + "," + message + ")");
             }
         }
 
@@ -209,7 +209,7 @@ namespace GameAnalyticsSDK.Wrapper
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor)
             {
-                Debug.Log("addAdEvent(" + adAction + "," + adType + "," + adSdkName + "," + adPlacement + "," + duration + ")");
+                Logger.Log("addAdEvent(" + adAction + "," + adType + "," + adSdkName + "," + adPlacement + "," + duration + ")");
             }
         }
 
@@ -217,7 +217,7 @@ namespace GameAnalyticsSDK.Wrapper
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor)
             {
-                Debug.Log("addAdEvent(" + adAction + "," + adType + "," + adSdkName + "," + adPlacement + "," + noAdReason + ")");
+                Logger.Log("addAdEvent(" + adAction + "," + adType + "," + adSdkName + "," + adPlacement + "," + noAdReason + ")");
             }
         }
 
@@ -225,56 +225,56 @@ namespace GameAnalyticsSDK.Wrapper
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor)
             {
-                Debug.Log("addAdEvent(" + adAction + "," + adType + "," + adSdkName + "," + adPlacement + ")");
+                Logger.Log("addAdEvent(" + adAction + "," + adType + "," + adSdkName + "," + adPlacement + ")");
             }
         }
 
         private static void setEnabledInfoLog (bool enabled)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("GameAnalytics setInfoLog(" + enabled + ")\nInfo logs can be deactivated in the Advanced section of the Settings object.");
+                Logger.Log("GameAnalytics setInfoLog(" + enabled + ")\nInfo logs can be deactivated in the Advanced section of the Settings object.");
             }
         }
 
         private static void setEnabledVerboseLog (bool enabled)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("GameAnalytics setVerboseLog(" + enabled + ")");
+                Logger.Log("GameAnalytics setVerboseLog(" + enabled + ")");
             }
         }
 
         private static void setManualSessionHandling (bool enabled)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("setManualSessionHandling(" + enabled + ")");
+                Logger.Log("setManualSessionHandling(" + enabled + ")");
             }
         }
 
         private static void setEventSubmission (bool enabled)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("setEventSubmission(" + enabled + ")");
+                Logger.Log("setEventSubmission(" + enabled + ")");
             }
         }
 
         private static void setUsePlayerSettingsBundleVersionForBuild (bool enabled)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("Using Player Settings bundle version for build(" + enabled + ")");
+                Logger.Log("Using Player Settings bundle version for build(" + enabled + ")");
             }
         }
 
         private static void gameAnalyticsStartSession ()
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("gameAnalyticsStartSession()");
+                Logger.Log("gameAnalyticsStartSession()");
             }
         }
 
         private static void gameAnalyticsEndSession ()
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("gameAnalyticsEndSession()");
+                Logger.Log("gameAnalyticsEndSession()");
             }
         }
 
@@ -282,7 +282,7 @@ namespace GameAnalyticsSDK.Wrapper
         private static string getRemoteConfigsValueAsString(string key, string defaultValue)
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("getRemoteConfigsValueAsString()");
+                Logger.Log("getRemoteConfigsValueAsString()");
             }
             return defaultValue;
         }
@@ -290,7 +290,7 @@ namespace GameAnalyticsSDK.Wrapper
         private static bool isRemoteConfigsReady ()
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("isRemoteConfigsReady()");
+                Logger.Log("isRemoteConfigsReady()");
             }
             return false;
         }
@@ -298,7 +298,7 @@ namespace GameAnalyticsSDK.Wrapper
         private static string getRemoteConfigsContentAsString()
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor) {
-                Debug.Log ("getRemoteConfigsContentAsString()");
+                Logger.Log("getRemoteConfigsContentAsString()");
             }
             return "";
         }
@@ -307,7 +307,7 @@ namespace GameAnalyticsSDK.Wrapper
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor)
             {
-                Debug.Log("getABTestingId()");
+                Logger.Log("getABTestingId()");
             }
             return "";
         }
@@ -316,29 +316,29 @@ namespace GameAnalyticsSDK.Wrapper
         {
             if (GameAnalytics.SettingsGA.InfoLogEditor)
             {
-                Debug.Log("getABTestingVariantId()");
+                Logger.Log("getABTestingVariantId()");
             }
             return "";
         }
 
         private static void startTimer(string key)
         {
-            Debug.Log("startTimer(" + key + ")");
+            Logger.Log("startTimer(" + key + ")");
         }
 
         public static void pauseTimer(string key)
         {
-            Debug.Log("pauseTimer(" + key + ")");
+            Logger.Log("pauseTimer(" + key + ")");
         }
 
         public static void resumeTimer(string key)
         {
-            Debug.Log("resumeTimer(" + key + ")");
+            Logger.Log("resumeTimer(" + key + ")");
         }
 
         public static long stopTimer(string key)
         {
-            Debug.Log("stopTimer(" + key + ")");
+            Logger.Log("stopTimer(" + key + ")");
             return 0;
         }
 
@@ -430,7 +430,7 @@ namespace GameAnalyticsSDK.Wrapper
             if (GameAnalyticsSDK.State.GAState.IsManualSessionHandlingEnabled()) {
                 gameAnalyticsStartSession ();
             } else {
-                Debug.Log ("Manual session handling is not enabled. \nPlease check the \"Use manual session handling\" option in the \"Advanced\" section of the Settings object.");
+                Logger.Log("Manual session handling is not enabled. \nPlease check the \"Use manual session handling\" option in the \"Advanced\" section of the Settings object.");
             }
         }
 
@@ -439,7 +439,7 @@ namespace GameAnalyticsSDK.Wrapper
             if (GameAnalyticsSDK.State.GAState.IsManualSessionHandlingEnabled()) {
                 gameAnalyticsEndSession ();
             } else {
-                Debug.Log ("Manual session handling is not enabled. \nPlease check the \"Use manual session handling\" option in the \"Advanced\" section of the Settings object.");
+                Logger.Log("Manual session handling is not enabled. \nPlease check the \"Use manual session handling\" option in the \"Advanced\" section of the Settings object.");
             }
         }
 

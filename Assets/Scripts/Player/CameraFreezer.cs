@@ -1,3 +1,4 @@
+using FirstPersonMobileTools;
 using UnityEngine;
 
 // Attach to an object that is ALWAYS active, not to one of the panels.
@@ -8,7 +9,7 @@ namespace VampireStudios.Player
         public GameObject[] freezeWhenOpen;    // RepairUI, Computer Canvas, etc.
         public Behaviour[] disableWhileOpen;   // camera look script
         public GameObject[] hideWhileOpen;     // joystick / jump button canvas
-
+        [SerializeField]private Joystick joystick;
         bool frozen;
         bool[] wasEnabled, wasShown;
         CursorLockMode previousLock;
@@ -31,7 +32,7 @@ namespace VampireStudios.Player
             previousCursorVisible = Cursor.visible;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-
+            joystick.OnPointerUp(null);
             // Remember each state so we only restore what was on before
             wasEnabled = new bool[disableWhileOpen.Length];
             for (int i = 0; i < disableWhileOpen.Length; i++)

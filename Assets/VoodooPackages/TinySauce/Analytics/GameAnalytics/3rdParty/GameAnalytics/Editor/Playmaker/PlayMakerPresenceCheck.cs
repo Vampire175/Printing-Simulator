@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEditor;
 using System;
 
@@ -31,7 +31,7 @@ public class PlayMakerPresenceCheck : AssetPostprocessor{
 
 		if (_debug)
 		{
-			Debug.Log("PlayMaker detected : "+_playmakerDetected+ " , Bridge enabled="+_bridgeEnabled);
+			Logger.Log("PlayMaker detected : "+_playmakerDetected+ " , Bridge enabled="+_bridgeEnabled);
 		}
 
 		if (_playmakerDetected)
@@ -44,7 +44,7 @@ public class PlayMakerPresenceCheck : AssetPostprocessor{
 				{
 					if (_debug)
 					{
-						Debug.Log("Ignore detection alert");
+						Logger.Log("Ignore detection alert");
 					}
 					return;
 				}
@@ -53,14 +53,14 @@ public class PlayMakerPresenceCheck : AssetPostprocessor{
 				{
 					if (_debug)
 					{
-						Debug.Log("PlayMaker found but bridge not enabled, tho we actually enabled it, so we bail");
+						Logger.Log("PlayMaker found but bridge not enabled, tho we actually enabled it, so we bail");
 					}
 					return;
 				}
 
 				if (_debug)
 				{
-					Debug.Log("PlayMaker found but bridge not enabled");
+					Logger.Log("PlayMaker found but bridge not enabled");
 				}
 
 				if (EditorUtility.DisplayDialog("GameAnalytics : PlayMaker Detected","Do you want to enable PlayMaker Actions for GameAnalytics?","Yes","No"))
@@ -72,7 +72,7 @@ public class PlayMakerPresenceCheck : AssetPostprocessor{
 
 				}else{
 					EditorPrefs.SetBool(IgnorePlayMakerBridgeKey+"-"+Application.dataPath,true);
-					Debug.Log("To enable PlayMaker support for GameAnalytics manualy, simply go to the menu: 'Window/GameAnalytics/PlayMaker/Toggle Scripts'");
+					Logger.Log("To enable PlayMaker support for GameAnalytics manualy, simply go to the menu: 'Window/GameAnalytics/PlayMaker/Toggle Scripts'");
 				}
 			}
 		}

@@ -31,7 +31,7 @@ namespace VampireStudios.Systems.SaveAndReadFiles
             {
                 if (!File.Exists(path))
                 {
-                    print("File Not Found!");
+                    Logger.Log("File Not Found!");
                     return null;
                     throw new FileNotFoundException();
                     
@@ -50,7 +50,7 @@ namespace VampireStudios.Systems.SaveAndReadFiles
                 // Recompute the signature and compare
                 if (ComputeHmac(data) != storedHmac)
                 {
-                    print("Player is caught cheating!");
+                    Logger.Log("Player is caught cheating!");
                     return "";
                 }
 
@@ -58,17 +58,17 @@ namespace VampireStudios.Systems.SaveAndReadFiles
             }
             catch (EndOfStreamException)
             {
-                print("Player caught cheating!");   // file too short
+                Logger.Log("Player caught cheating!");   // file too short
                 return "";
             }
             catch (IOException)
             {
-                print("Corrupt file");  // locked file, disk error, bad length prefix
+                Logger.Log("Corrupt file");  // locked file, disk error, bad length prefix
                 return "";
             }
             catch (ArgumentException)
             {
-                print("Player caught cheating!");   // garbage string data
+                Logger.Log("Player caught cheating!");   // garbage string data
                 return "";
             }
         }

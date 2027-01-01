@@ -214,7 +214,7 @@ namespace VampireStudios.Systems.Shop
                 string filePath = Path.Combine(AllPaths.storeData, $"{filamentName}.vmbin");
                 SaveFiles.Save(price.ToString(), filePath);
 
-                Debug.Log($"Price updated for {filamentName}: {price}");
+                Logger.Log($"Price updated for {filamentName}: {price}");
             }
             catch (Exception ex)
             {
@@ -224,8 +224,10 @@ namespace VampireStudios.Systems.Shop
             }
         }
 
-        private void Update()
-        {
+        private float nextCheck;
+ private void Update() {
+ if (Time.unscaledTime < nextCheck) return;
+ nextCheck = Time.unscaledTime + 0.25f;
             List<WaitingBox> waitingBoxes = new List<WaitingBox>(FindObjectsOfType<WaitingBox>());
             bool anyOccupied = false;
             foreach (var box in waitingBoxes)

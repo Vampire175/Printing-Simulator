@@ -42,11 +42,11 @@ namespace FirstPersonMobileTools.DynamicFirstPerson
 			
 			if (Camera.main != null)
 				m_CameraTransform = Camera.main.transform;
-			else Debug.LogError($"Can't find any main camera in scene!\n(Set your camera tag as MainCamera)", this);
+		
 			
 			if (EventSystem.current != null)
 				m_EventStytem = EventSystem.current;
-			else Debug.LogError($"Scene has no Event System!");
+			
 
 			OnChangeSettings();
 			

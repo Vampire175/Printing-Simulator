@@ -32,7 +32,10 @@ namespace VampireStudios.Systems.TimeManager
         {
             timeText = GetComponent<Text>();
             LoadTime();
-            UpdateTimeText();
+ // Quit on the day summary: finish the day again so the summary comes back
+ if (!isRunning && currentMinutes >= endHour * 60) { isRunning = true; currentMinutes = endHour * 60 - 1; }
+ Time.timeScale = 1f;
+ UpdateTimeText();
         }
 
         // Call this to begin a fresh day at 9 AM
@@ -83,7 +86,7 @@ namespace VampireStudios.Systems.TimeManager
                     else if(earnings < cost)
                     {
                        
-                        losstext.text=$"${loss*-1}";
+                        losstext.text=$"${Mathf.Abs(loss)}";
                         profittext.text="$0";
                         earningstext.text=$"${earnings}";
                     }

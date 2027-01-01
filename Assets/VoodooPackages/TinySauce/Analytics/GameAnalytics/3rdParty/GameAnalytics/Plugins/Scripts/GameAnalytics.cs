@@ -170,7 +170,7 @@ namespace GameAnalyticsSDK
             }
             catch(System.Exception e)
             {
-                Debug.Log("Error getting Settings in InitAPI: " + e.Message);
+                Logger.Log("Error getting Settings in InitAPI: " + e.Message);
             }
         }
 
@@ -878,7 +878,7 @@ namespace GameAnalyticsSDK
         /// <param name="userId">User identifier.</param>
         public static void SetCustomId(string userId)
         {
-            Debug.Log ("Initializing with custom id: " + userId);
+            Logger.Log("Initializing with custom id: " + userId);
             GA_Wrapper.SetCustomUserId (userId);
         }
 

@@ -24,33 +24,33 @@ namespace VampireStudios.Systems
                 var options = new InitializationOptions()
                     .SetEnvironmentName(environmentName);
 
-                Debug.Log("Initializing Unity Services...");
+            
 
                 // Core initialization method
                 await UnityServices.InitializeAsync(options);
 
-                Debug.Log("Unity Services successfully initialized!");
+        
 
                 // Proceed to authenticate your player or use other services here
                 AuthenticationService.Instance.SignedIn += () =>
                 {
-                    Debug.Log("Signed in as: " + AuthenticationService.Instance.PlayerId);
+                    
     
                 };
                 AuthenticationService.Instance.SignInFailed += s =>
                 {
                     // Take some action here...
-                    Debug.Log(s);
+                    
                 };
                 AuthenticationService.Instance.SignedOut += () =>
                 {
-                    Debug.LogWarning("Signed out from Unity Authentication");
+                    
                 };
                 gameObject.SetActive(true);
             }
             catch (Exception exception)
             {
-                Debug.LogError($"An error occurred during Unity Services initialization: {exception.Message}");
+                
             }
         }
 

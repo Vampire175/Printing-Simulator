@@ -24,7 +24,8 @@ namespace VampireStudios.Systems
         [SerializeField] private Slider slider;
         public void Print(FilamentData data, int tableid, string filamentName, string color, int infill,WorkerController workerdata=null)
         {
-            TinySauce.TrackCustomEvent("PrintModel");
+            if (TableDataManager.printers[tableid].isPrinting) return; // no double print
+ TinySauce.TrackCustomEvent("PrintModel");
             if (!TutorialSystem.isTutorialFinished)
             {
                 TutorialSystem.currentTask++;
@@ -76,6 +77,7 @@ namespace VampireStudios.Systems
                 filamentDataGiven.gameObject.transform.localPosition = Vector3.zero;
                 filamentDataGiven.gameObject.transform.localRotation = Quaternion.identity;
                 modelReadyText.SetActive(true);
+ GameJuice.Cheer("PRINT READY!");
             }
             int remainingFilament = int.Parse(filamentDataGiven.left.ToString().Replace("%", "").Trim());
           

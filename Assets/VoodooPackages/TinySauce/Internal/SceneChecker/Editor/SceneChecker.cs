@@ -24,7 +24,7 @@ namespace Voodoo.Tiny.Sauce.Internal.Editor
             }
             else
             {
-                Debug.Log("Scene setup is good");
+                Logger.Log("Scene setup is good");
             }
         }
         

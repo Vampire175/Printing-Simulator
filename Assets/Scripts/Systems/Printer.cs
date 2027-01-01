@@ -17,7 +17,7 @@ namespace VampireStudios.Systems
         public CashCounterManager npcData;
         public int index = 0;
         private int totalprints = 0;
-        [SerializeField] private GameObject printButton, printerRepairUpgrader, repairNeededText;
+        [SerializeField] private GameObject printButton, printerRepairUpgrader, repairNeededText,upgrader;
 
         // Keys taken by printers that are alive, so two can never share a save.
         private static readonly HashSet<string> usedKeys = new HashSet<string>();
@@ -110,11 +110,13 @@ namespace VampireStudios.Systems
             }
             else
             {
-                if (QualityLevel >= MaxLevel) return false;
+               
                 printingQuality++;
             }
+           
 
-            SaveProperties();
+
+                SaveProperties();
             return true;
         }
         private bool IsNumeric(string str)
@@ -135,23 +137,20 @@ namespace VampireStudios.Systems
                 return (false);
             }
         }
-        private void Update()
-        {
+        public bool NeedsRepair => PlayerPrefs.GetInt($"TotalModelsPrinted{index}", 0) >= 5;
+ private void Update() {
             totalprints = PlayerPrefs.GetInt($"TotalModelsPrinted{index}", 0);
 
-            if (IsNumeric((totalprints / 5).ToString()))
-            {
-                printButton.GetComponent<Button>().interactable = false;
-                printerRepairUpgrader.SetActive(true);
-                repairNeededText.SetActive(true);
+            // Worker printers have no buttons or repair zone, so every reference is optional.
+            bool needsRepair = IsNumeric((totalprints / 5).ToString());
 
-            }
-            else
-            {
-                printButton.GetComponent<Button>().interactable = true;
-                printerRepairUpgrader.SetActive(false);
-                repairNeededText.SetActive(false);
+            if (printButton && needsRepair) printButton.GetComponent<Button>().interactable = false;
+            if (printerRepairUpgrader) printerRepairUpgrader.SetActive(needsRepair);
+            if (repairNeededText) repairNeededText.SetActive(needsRepair);
 
+            if (upgrader && printingQuality == 3 && printingTime == 20)
+            {
+                upgrader.SetActive(false);
             }
         }
 

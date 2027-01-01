@@ -74,7 +74,7 @@ namespace GameAnalyticsSDK.Editor
                 try {
                     enabled = ReplaceInFile (GameAnalytics.WhereIs(_file, "Script"), searchText, replaceText);
                 } catch {
-                    Debug.Log("Failed to toggle "+_file);
+                    Logger.Log("Failed to toggle "+_file);
                     fail = true;
                 }
             }
@@ -84,14 +84,14 @@ namespace GameAnalyticsSDK.Editor
             if (fail)
             {
                 PlayMakerPresenceCheck.ResetPrefs();
-                Debug.Log("Failed to toggle PlayMaker Scripts.");
+                Logger.Log("Failed to toggle PlayMaker Scripts.");
             }else if (enabled)
             {
-                Debug.Log("Enabled PlayMaker Scripts.");
+                Logger.Log("Enabled PlayMaker Scripts.");
             }else
             {
                 PlayMakerPresenceCheck.ResetPrefs();
-                Debug.Log("Disabled PlayMaker Scripts.");
+                Logger.Log("Disabled PlayMaker Scripts.");
             }
         }
 

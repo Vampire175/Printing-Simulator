@@ -43,7 +43,7 @@ namespace FirstPersonMobileTools
 
             m_Canvas = GetComponentInParent<Canvas>();
             if (m_Canvas == null)
-                Debug.LogError($"Joystick is not in the canvas!", this); 
+                
 
             m_JoystickTouchAreaImage = m_JoystickTouchArea.GetComponent<Image>();
             m_OriginalPosition = m_HandleBaseRectTransform.anchoredPosition;

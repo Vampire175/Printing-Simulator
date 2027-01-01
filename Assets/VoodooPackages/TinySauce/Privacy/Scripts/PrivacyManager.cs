@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -90,7 +90,7 @@ namespace Voodoo.Tiny.Sauce.Privacy
             if (request.isNetworkError || request.isHttpError)
 #endif
             {
-                Debug.Log(request.error);
+                Logger.Log(request.error);
                 return false;
             }
             

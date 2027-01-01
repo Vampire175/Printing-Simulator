@@ -19,6 +19,8 @@ public class SoundClip
     public AudioClip clip;
 }
 
+namespace VampireStudios.Systems{
+
 [RequireComponent(typeof(AudioSource))]
 public class SoundManager : MonoBehaviour
 {
@@ -218,4 +220,5 @@ public class SoundManager : MonoBehaviour
             }
         }
     }
+}
 }

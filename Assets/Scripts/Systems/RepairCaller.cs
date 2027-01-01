@@ -27,7 +27,8 @@ namespace VampireStudios.Systems
         {
             if (other.GetComponent<CharacterController>() != null)
                 repairUI.SetActive(true);
-                yesButton.onClick.AddListener(StartRepair);
+                yesButton.onClick.RemoveAllListeners();
+ yesButton.onClick.AddListener(StartRepair);
         }
 
 
@@ -42,8 +43,11 @@ namespace VampireStudios.Systems
             currentTask++;
         }
 
-        private void Update()
-        {
+        private void OnTriggerExit(Collider other) {
+ if (!isRepairing && other.GetComponent<CharacterController>() != null) repairUI.SetActive(false);
+ }
+ private void Update() {
+ if (!isRepairing) return; // run only for the printer being repaired
             if(currentTask == RepairTasks.CleanMotherboard)
             {
                 cleanboardUI.SetActive(true);
@@ -70,7 +74,8 @@ namespace VampireStudios.Systems
                 confirmationUI.SetActive(true);
                 repairUI.SetActive(false);
                 isRepairing = false;
-                PlayerPrefs.SetInt($"TotalModelsPrinted{printer.index}", 0);
+ GameJuice.Cheer("PRINTER FIXED!");
+ PlayerPrefs.SetInt($"TotalModelsPrinted{printer.index}", 0);
             }
         }
 

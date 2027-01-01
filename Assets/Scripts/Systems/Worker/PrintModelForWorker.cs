@@ -1,59 +1,41 @@
+using System;
 using System.Collections;
-using System.Threading;
-using System.Threading.Tasks;
 using UnityEngine;
 using VampireStudios.Player;
+using VampireStudios.Systems.Business;
 using VampireStudios.Systems.Data;
 
 namespace VampireStudios.Systems.Worker
 {
     public class PrintModelForWorker : MonoBehaviour
     {
-        private Printer printer;
+      
 
-        [Header("Worker accuracy chances (relative weights)")]
-        [SerializeField] private int chanceOf20 = 30;
-        [SerializeField] private int chanceOf50 = 40;
-        [SerializeField] private int chanceOf100 = 30;
+        [SerializeField] private Printer printer;
 
-        private void Start()
+        // A coroutine stops with the object and pauses with Time.timeScale (end of day).
+        public IEnumerator Print(FilamentData data, string filamentName, string color, int infill, Action<GameObject> onDone)
         {
-            printer = GetComponentInChildren<Printer>();
-        }
-
-
-
-        // A worker's model is 20%, 50% or 100% accurate
-        private int RollAccuracy()
-        {
-            int total = Mathf.Max(1, chanceOf20 + chanceOf50 + chanceOf100);
-            int roll = Random.Range(0, total);
-            if (roll < chanceOf20) return 20;
-            if (roll < chanceOf20 + chanceOf50) return 50;
-            return 100;
-        }
-
-        public async Task<GameObject> StartPrintingAsync(FilamentData data, string filamentName, string color, int infill, WorkerController worker)
-        {
-            int printingTime = printer.printingTime;
-            printer.isPrinting = true;
-
-            await Task.Delay(printingTime * 1000);
-
+            // Take the filament now, so nothing else can spend it while this prints.
             data.left -= infill;
             data.isAnythingChanged = true;
-
-            GameObject printedModel = new GameObject();
-            printedModel.AddComponent<ModelLogic>().orderDetailsonModel =
-                $"Order Details:\nFilament: {filamentName}\nColor: {color}\nInfill: {infill}%";
-            printedModel.GetComponent<ModelLogic>().quality = printer.printingQuality;
-            printedModel.GetComponent<ModelLogic>().time = printer.printingTime;
-            printedModel.GetComponent<ModelLogic>().accuracy = RollAccuracy();
-            printer.isPrinting = false;
-            
-            worker.printingDone = true;
             FilamentSaveSystem.SaveFilaments();
-            return printedModel;
+
+            printer.isPrinting = true;
+            printer.CalculateCosts();   // workers use electricity too
+
+            yield return new WaitForSeconds(printer.printingTime);
+
+            GameObject printedModel = new GameObject("Worker Print");
+            ModelLogic model = printedModel.AddComponent<ModelLogic>();
+            model.orderDetailsonModel =
+                $"Order Details:\nFilament: {filamentName}\nColor: {color}\nInfill: {infill}%";
+            model.quality = printer.printingQuality;
+            model.time = printer.printingTime;
+            model.accuracy = BusinessManager.RollWorkerAccuracy();   // depends on worker level
+            printer.isPrinting = false;
+
+            onDone(printedModel);
         }
     }
 }

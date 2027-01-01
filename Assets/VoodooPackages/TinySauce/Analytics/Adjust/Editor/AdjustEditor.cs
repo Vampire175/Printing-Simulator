@@ -101,7 +101,7 @@ public class AdjustEditor : AssetPostprocessor
         if (target == BuildTarget.iOS)
         {
 #if UNITY_IOS
-            Debug.Log("[Adjust]: Starting to perform post build tasks for iOS platform.");
+            Logger.Log("[Adjust]: Starting to perform post build tasks for iOS platform.");
 
             string xcodeProjectPath = projectPath + "/Unity-iPhone.xcodeproj/project.pbxproj";
 
@@ -129,43 +129,43 @@ public class AdjustEditor : AssetPostprocessor
 
             if (AdjustSettings.iOSFrameworkAdSupport)
             {
-                Debug.Log("[Adjust]: Adding AdSupport.framework to Xcode project.");
+                Logger.Log("[Adjust]: Adding AdSupport.framework to Xcode project.");
                 xcodeProject.AddFrameworkToProject(xcodeTarget, "AdSupport.framework", true);
-                Debug.Log("[Adjust]: AdSupport.framework added successfully.");
+                Logger.Log("[Adjust]: AdSupport.framework added successfully.");
             }
             else
             {
-                Debug.Log("[Adjust]: Skipping AdSupport.framework linking.");
+                Logger.Log("[Adjust]: Skipping AdSupport.framework linking.");
             }
             if (AdjustSettings.iOSFrameworkAdServices)
             {
-                Debug.Log("[Adjust]: Adding AdServices.framework to Xcode project.");
+                Logger.Log("[Adjust]: Adding AdServices.framework to Xcode project.");
                 xcodeProject.AddFrameworkToProject(xcodeTarget, "AdServices.framework", true);
-                Debug.Log("[Adjust]: AdServices.framework added successfully.");
+                Logger.Log("[Adjust]: AdServices.framework added successfully.");
             }
             else
             {
-                Debug.Log("[Adjust]: Skipping AdServices.framework linking.");
+                Logger.Log("[Adjust]: Skipping AdServices.framework linking.");
             }
             if (AdjustSettings.iOSFrameworkStoreKit)
             {
-                Debug.Log("[Adjust]: Adding StoreKit.framework to Xcode project.");
+                Logger.Log("[Adjust]: Adding StoreKit.framework to Xcode project.");
                 xcodeProject.AddFrameworkToProject(xcodeTarget, "StoreKit.framework", true);
-                Debug.Log("[Adjust]: StoreKit.framework added successfully.");
+                Logger.Log("[Adjust]: StoreKit.framework added successfully.");
             }
             else
             {
-                Debug.Log("[Adjust]: Skipping StoreKit.framework linking.");
+                Logger.Log("[Adjust]: Skipping StoreKit.framework linking.");
             }
             if (AdjustSettings.iOSFrameworkAppTrackingTransparency)
             {
-                Debug.Log("[Adjust]: Adding AppTrackingTransparency.framework to Xcode project.");
+                Logger.Log("[Adjust]: Adding AppTrackingTransparency.framework to Xcode project.");
                 xcodeProject.AddFrameworkToProject(xcodeTarget, "AppTrackingTransparency.framework", true);
-                Debug.Log("[Adjust]: AppTrackingTransparency.framework added successfully.");
+                Logger.Log("[Adjust]: AppTrackingTransparency.framework added successfully.");
             }
             else
             {
-                Debug.Log("[Adjust]: Skipping AppTrackingTransparency.framework linking.");
+                Logger.Log("[Adjust]: Skipping AppTrackingTransparency.framework linking.");
             }
 
             // The Adjust SDK needs to have -ObjC flag set in other linker flags section because of it's categories.
@@ -175,27 +175,27 @@ public class AdjustEditor : AssetPostprocessor
             // Adding -ObjC to UnityFramework target however does make things work nicely again.
             // This happens because Unity is linking SDK's static library into UnityFramework target.
             // Check for presence of UnityFramework target and if there, include -ObjC flag inside of it.
-            Debug.Log("[Adjust]: Adding -ObjC flag to other linker flags (OTHER_LDFLAGS) of Unity-iPhone target.");
+            Logger.Log("[Adjust]: Adding -ObjC flag to other linker flags (OTHER_LDFLAGS) of Unity-iPhone target.");
             xcodeProject.AddBuildProperty(xcodeTarget, "OTHER_LDFLAGS", "-ObjC");
-            Debug.Log("[Adjust]: -ObjC successfully added to other linker flags.");
+            Logger.Log("[Adjust]: -ObjC successfully added to other linker flags.");
             string xcodeTargetUnityFramework = xcodeProject.TargetGuidByName("UnityFramework");
             if (!string.IsNullOrEmpty(xcodeTargetUnityFramework))
             {
-                Debug.Log("[Adjust]: Adding -ObjC flag to other linker flags (OTHER_LDFLAGS) of UnityFramework target.");
+                Logger.Log("[Adjust]: Adding -ObjC flag to other linker flags (OTHER_LDFLAGS) of UnityFramework target.");
                 xcodeProject.AddBuildProperty(xcodeTargetUnityFramework, "OTHER_LDFLAGS", "-ObjC");
-                Debug.Log("[Adjust]: -ObjC successfully added to other linker flags.");
+                Logger.Log("[Adjust]: -ObjC successfully added to other linker flags.");
             }
 
             // The Adjust SDK needs to have Obj-C exceptions enabled.
             // GCC_ENABLE_OBJC_EXCEPTIONS=YES
-            Debug.Log("[Adjust]: Enabling Obj-C exceptions by setting GCC_ENABLE_OBJC_EXCEPTIONS value to YES.");
+            Logger.Log("[Adjust]: Enabling Obj-C exceptions by setting GCC_ENABLE_OBJC_EXCEPTIONS value to YES.");
             xcodeProject.AddBuildProperty(xcodeTarget, "GCC_ENABLE_OBJC_EXCEPTIONS", "YES");
-            Debug.Log("[Adjust]: Obj-C exceptions enabled successfully.");
+            Logger.Log("[Adjust]: Obj-C exceptions enabled successfully.");
             if (!string.IsNullOrEmpty(xcodeTargetUnityFramework))
             {
-                Debug.Log("[Adjust]: Enabling Obj-C exceptions by setting GCC_ENABLE_OBJC_EXCEPTIONS value to YES.");
+                Logger.Log("[Adjust]: Enabling Obj-C exceptions by setting GCC_ENABLE_OBJC_EXCEPTIONS value to YES.");
                 xcodeProject.AddBuildProperty(xcodeTargetUnityFramework, "GCC_ENABLE_OBJC_EXCEPTIONS", "YES");
-                Debug.Log("[Adjust]: Obj-C exceptions enabled successfully.");
+                Logger.Log("[Adjust]: Obj-C exceptions enabled successfully.");
             }
 
             if (xcodeProject.ContainsFileByProjectPath("Libraries/Adjust/iOS/AdjustSigSdk.a"))
@@ -242,7 +242,7 @@ public class AdjustEditor : AssetPostprocessor
         {
             if (plistRoot[UserTrackingUsageDescriptionKey] != null)
             {
-                Debug.Log("[Adjust]: Overwritting User Tracking Usage Description.");
+                Logger.Log("[Adjust]: Overwritting User Tracking Usage Description.");
             }
             plistRoot.SetString(UserTrackingUsageDescriptionKey,
                 AdjustSettings.iOSUserTrackingUsageDescription);
@@ -268,14 +268,14 @@ public class AdjustEditor : AssetPostprocessor
         var urlSchemesArray = CreatePlistElementArray(urlSchemesItems, "CFBundleURLSchemes");
 
         // Delete old deferred deeplinks URIs
-        Debug.Log("[Adjust]: Removing deeplinks that already exist in the array to avoid duplicates.");
+        Logger.Log("[Adjust]: Removing deeplinks that already exist in the array to avoid duplicates.");
         foreach (var link in urlSchemes)
         {
             urlSchemesArray.values.RemoveAll(
                 element => element != null && element.AsString().Equals(link));
         }
 
-        Debug.Log("[Adjust]: Adding new deep links.");
+        Logger.Log("[Adjust]: Adding new deep links.");
         foreach (var link in urlSchemes.Distinct())
         {
             urlSchemesArray.AddString(link);
@@ -286,7 +286,7 @@ public class AdjustEditor : AssetPostprocessor
     {
         if (!root.values.ContainsKey(key))
         {
-            Debug.Log(string.Format("[Adjust]: {0} not found in Info.plist. Creating a new one.", key));
+            Logger.Log(string.Format("[Adjust]: {0} not found in Info.plist. Creating a new one.", key));
             return root.CreateArray(key);
         }
         var result = root.values[key].AsArray();
@@ -297,15 +297,15 @@ public class AdjustEditor : AssetPostprocessor
     {
         if (rootArray.values.Count == 0)
         {
-            Debug.Log("[Adjust]: Deeplinks array doesn't contain dictionary for deeplinks. Creating a new one.");
+            Logger.Log("[Adjust]: Deeplinks array doesn't contain dictionary for deeplinks. Creating a new one.");
             return rootArray.AddDict();
         }
 
         var urlSchemesItems = rootArray.values[0].AsDict();
-        Debug.Log("[Adjust]: Reading deeplinks array");
+        Logger.Log("[Adjust]: Reading deeplinks array");
         if (urlSchemesItems == null)
         {
-            Debug.Log("[Adjust]: Deeplinks array doesn't contain dictionary for deeplinks. Creating a new one.");
+            Logger.Log("[Adjust]: Deeplinks array doesn't contain dictionary for deeplinks. Creating a new one.");
             urlSchemesItems = rootArray.AddDict();
         }
 
@@ -316,7 +316,7 @@ public class AdjustEditor : AssetPostprocessor
     {
         string entitlementsFileName = "Unity-iPhone.entitlements";
 
-        Debug.Log("[Adjust]: Adding associated domains to entitlements file.");
+        Logger.Log("[Adjust]: Adding associated domains to entitlements file.");
 #if UNITY_2019_3_OR_NEWER
         var projectCapabilityManager = new ProjectCapabilityManager(xCodeProjectPath, entitlementsFileName, null, project.GetUnityMainTargetGuid());
 #else
@@ -335,7 +335,7 @@ public class AdjustEditor : AssetPostprocessor
         projectCapabilityManager.AddAssociatedDomains(uniqueDomains);
         projectCapabilityManager.WriteToFile();
 
-        Debug.Log("[Adjust]: Enabling Associated Domains capability with created entitlements file.");
+        Logger.Log("[Adjust]: Enabling Associated Domains capability with created entitlements file.");
         project.AddCapability(xCodeTarget, PBXCapabilityType.AssociatedDomains, entitlementsFileName);
     }
 #endif

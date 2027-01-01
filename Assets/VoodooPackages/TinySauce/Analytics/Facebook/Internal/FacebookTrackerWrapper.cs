@@ -32,7 +32,7 @@ namespace Voodoo.Tiny.Sauce.Internal.Analytics
                 // ...
             }
             else
-                Debug.Log("Failed to Initialize the Facebook SDK");
+                Logger.Log("Failed to Initialize the Facebook SDK");
         }
 
         private void OnHideUnity(bool isGameShown)

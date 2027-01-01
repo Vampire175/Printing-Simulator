@@ -23,14 +23,13 @@ namespace VampireStudios.Systems
         [SerializeField]private Interact[] interactables;
         public static Tasks currentTask;
         public static bool isTutorialFinished;
-        [SerializeField] private GameObject tutorialUI, buttonsForFilament, buttonForColors, printButton, shopEditButton;
+        [SerializeField] private GameObject tutorialUI, buttonsForFilament, buttonForColors, printButton, shopEditButton,upgrades,bills,stocks;
         [SerializeField] private TextMeshProUGUI tutorialText, tutorialComplete;
         [SerializeField] private Interact computerInteract;
         void Start()
         {
 
-            if (CurrencySystem.coins != 100)
-            {
+            if (System.IO.File.Exists(AllPaths.firsttime + ".vmbin") || CurrencySystem.coins != 100) {
                 firstTime = false;
             }
             else
@@ -85,6 +84,10 @@ namespace VampireStudios.Systems
                 printButton.SetActive(false);
                 buttonForColors.SetActive(false);
                 buttonsForFilament.SetActive(false);//Force player to buy filament from the website
+                upgrades.SetActive(false);
+                bills.SetActive(false);
+                stocks.SetActive(false);
+
             }
 
             if (currentTask == Tasks.PrintObject)
@@ -103,7 +106,7 @@ namespace VampireStudios.Systems
             {
                
                 FinishTutorial();
-                firstTime = false;
+ return;
           
             }
 
@@ -132,16 +135,20 @@ namespace VampireStudios.Systems
             shopEditButton.SetActive(true);
             printButton.SetActive(true);
             tutorialComplete.gameObject.SetActive(true);
-           
-            Invoke(nameof(RemoveCompleteText), 4f);
+            upgrades.SetActive(true);
+            stocks.SetActive(true);
+            bills.SetActive(true);
+
+            CurrencySystem.instance.UpdateCoins(50);
+ EarningsProfitLossManager.instance.UpdateEarnings(50);
+ enabled = false;
+ Invoke(nameof(RemoveCompleteText), 4f);
 
         }
 
         private void RemoveCompleteText()
         {
-            tutorialComplete.gameObject.SetActive(true);
-            CurrencySystem.instance.UpdateCoins(50);//Give a bonus of $50
-            EarningsProfitLossManager.instance.UpdateEarnings(50);
+            tutorialComplete.gameObject.SetActive(false);
             Destroy(tutorialUI);
             Destroy(gameObject);
         }

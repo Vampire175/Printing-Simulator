@@ -12,59 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 469c24fdb3bd6431b92cc1465bd9166b, type: 3}
   m_Name: RemoteConfigDataStoreAsset
   m_EditorClassIdentifier: Unity.RemoteConfig.Editor::Unity.RemoteConfig.Editor.RemoteConfigDataStore
-  _rsKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"329c2d89-b0d9-475e-b900-9536e7314377\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"PLAPrice\",\r\n      \"type\": \"int\",\r\n     
-    \"value\": 14\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"60e92cd8-d783-4bdd-9c10-90a47e6e2ff8\"\r\n    },\r\n    \"rs\": {\r\n     
-    \"key\": \"PLAPlusPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 25\r\n   
-    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"3eeda85e-a36b-4e4b-b887-1b94fbc7b73b\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"ABSPrice\",\r\n      \"type\": \"int\",\r\n     
-    \"value\": 14\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"fdd63ed3-bf93-48bc-abfb-85e0596e9adc\"\r\n    },\r\n    \"rs\": {\r\n     
-    \"key\": \"TPUPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 50\r\n   
-    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"0b292b17-26d0-4d16-93bd-45d4998248c7\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"PETGPrice\",\r\n      \"type\": \"int\",\r\n     
-    \"value\": 35\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"4711f347-be1e-4ae9-ab99-b740f6c0007b\"\r\n    },\r\n    \"rs\": {\r\n     
-    \"key\": \"PLAMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\":
-    10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"8c947573-12a4-4fea-8827-14f73ea0a1d1\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"PLAPlusMarketPrice\",\r\n      \"type\":
-    \"int\",\r\n      \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\":
-    {\r\n      \"entityId\": \"6b20e8dd-2f0a-4017-95f4-c0aa05181dd2\"\r\n    },\r\n   
-    \"rs\": {\r\n      \"key\": \"ABSMarketPrice\",\r\n      \"type\": \"int\",\r\n     
-    \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"9e4fd5cb-b702-4171-8337-dc6451abb058\"\r\n    },\r\n    \"rs\": {\r\n     
-    \"key\": \"TPUMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\":
-    10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"87c13d60-1edc-4f6c-b044-1a10c799862c\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"PETGMarketPrice\",\r\n      \"type\":
-    \"int\",\r\n      \"value\": 10\r\n    }\r\n  }\r\n]"
-  _rsLastCachedKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"329c2d89-b0d9-475e-b900-9536e7314377\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"PLAPrice\",\r\n      \"type\": \"int\",\r\n     
-    \"value\": 14\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"60e92cd8-d783-4bdd-9c10-90a47e6e2ff8\"\r\n    },\r\n    \"rs\": {\r\n     
-    \"key\": \"PLAPlusPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 25\r\n   
-    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"3eeda85e-a36b-4e4b-b887-1b94fbc7b73b\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"ABSPrice\",\r\n      \"type\": \"int\",\r\n     
-    \"value\": 14\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"fdd63ed3-bf93-48bc-abfb-85e0596e9adc\"\r\n    },\r\n    \"rs\": {\r\n     
-    \"key\": \"TPUPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 50\r\n   
-    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"0b292b17-26d0-4d16-93bd-45d4998248c7\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"PETGPrice\",\r\n      \"type\": \"int\",\r\n     
-    \"value\": 35\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"4711f347-be1e-4ae9-ab99-b740f6c0007b\"\r\n    },\r\n    \"rs\": {\r\n     
-    \"key\": \"PLAMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\":
-    10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"8c947573-12a4-4fea-8827-14f73ea0a1d1\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"PLAPlusMarketPrice\",\r\n      \"type\":
-    \"int\",\r\n      \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\":
-    {\r\n      \"entityId\": \"6b20e8dd-2f0a-4017-95f4-c0aa05181dd2\"\r\n    },\r\n   
-    \"rs\": {\r\n      \"key\": \"ABSMarketPrice\",\r\n      \"type\": \"int\",\r\n     
-    \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"9e4fd5cb-b702-4171-8337-dc6451abb058\"\r\n    },\r\n    \"rs\": {\r\n     
-    \"key\": \"TPUMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\":
-    10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"87c13d60-1edc-4f6c-b044-1a10c799862c\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"PETGMarketPrice\",\r\n      \"type\":
-    \"int\",\r\n      \"value\": 10\r\n    }\r\n  }\r\n]"
-  _environments: "[\r\n  {\r\n    \"projectId\": \"bc9caec2-9c58-4402-ae0b-7ea4af902ab7\",\r\n   
-    \"name\": \"production\",\r\n    \"id\": \"0fcfc08b-f39f-488f-8903-1e44c9bde7a3\",\r\n   
-    \"isDefault\": true,\r\n    \"createdAt\": \"2026-05-11T17:21:42Z\",\r\n    \"updatedAt\":
-    \"2026-05-11T17:21:42Z\"\r\n  }\r\n]"
+  _rsKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"7b5958dd-d583-4001-ba3a-796cae60065f\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"PLAPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 14\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"488c379f-3005-4398-9328-fec32a6b8270\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"PLAPlusPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 25\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"d46f14ce-54f6-4d8f-8e80-1dbdde4d842e\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"ABSPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 14\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"9920e0c9-3513-4d2c-b36b-691c601ff161\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"TPUPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 50\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"383efe41-56d6-48de-a016-dfd5afa62551\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"PETGPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 35\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"0a84394e-d247-4ba9-aec2-92249a3c1b75\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"PLAMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"33aa5ae8-d051-43c9-8903-856ab30694f7\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"PLAPlusMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"3a9a12bb-9807-4f6d-893e-3475b92a2396\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"ABSMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"bff101da-9314-44d4-9200-6ecf793d2b48\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"TPUMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"926a5989-7711-4682-92f8-fce87a5e661e\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"PETGMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"80f127d9-0301-4beb-b67e-5dc48c44d5bc\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"printer_time_price_level_2\",\r\n      \"type\": \"int\",\r\n      \"value\": 340\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"77fc6811-e0f2-4085-bdbb-4fa222846a03\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"printer_time_price_level_3\",\r\n      \"type\": \"int\",\r\n      \"value\": 960\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"69c3791e-c49a-4d50-99b3-c27507a2d131\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"printer_quality_price_level_2\",\r\n      \"type\": \"int\",\r\n      \"value\": 340\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"8dfac1a2-a74e-46c3-a00c-d49102395cd5\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"printer_quality_price_level_3\",\r\n      \"type\": \"int\",\r\n      \"value\": 960\r\n    }\r\n  }\r\n]"
+  _rsLastCachedKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"7b5958dd-d583-4001-ba3a-796cae60065f\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"PLAPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 14\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"488c379f-3005-4398-9328-fec32a6b8270\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"PLAPlusPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 25\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"d46f14ce-54f6-4d8f-8e80-1dbdde4d842e\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"ABSPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 14\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"9920e0c9-3513-4d2c-b36b-691c601ff161\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"TPUPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 50\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"383efe41-56d6-48de-a016-dfd5afa62551\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"PETGPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 35\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"0a84394e-d247-4ba9-aec2-92249a3c1b75\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"PLAMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"33aa5ae8-d051-43c9-8903-856ab30694f7\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"PLAPlusMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"3a9a12bb-9807-4f6d-893e-3475b92a2396\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"ABSMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"bff101da-9314-44d4-9200-6ecf793d2b48\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"TPUMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"926a5989-7711-4682-92f8-fce87a5e661e\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"PETGMarketPrice\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"80f127d9-0301-4beb-b67e-5dc48c44d5bc\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"printer_time_price_level_2\",\r\n      \"type\": \"int\",\r\n      \"value\": 340\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"77fc6811-e0f2-4085-bdbb-4fa222846a03\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"printer_time_price_level_3\",\r\n      \"type\": \"int\",\r\n      \"value\": 960\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"69c3791e-c49a-4d50-99b3-c27507a2d131\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"printer_quality_price_level_2\",\r\n      \"type\": \"int\",\r\n      \"value\": 340\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"8dfac1a2-a74e-46c3-a00c-d49102395cd5\"\r\n    },\r\n    \"rs\": {\r\n      \"key\": \"printer_quality_price_level_3\",\r\n      \"type\": \"int\",\r\n      \"value\": 960\r\n    }\r\n  }\r\n]"
+  _environments: "[\r\n  {\r\n    \"projectId\": \"bc9caec2-9c58-4402-ae0b-7ea4af902ab7\",\r\n    \"name\": \"production\",\r\n    \"id\": \"0fcfc08b-f39f-488f-8903-1e44c9bde7a3\",\r\n    \"isDefault\": true,\r\n    \"createdAt\": \"2026-05-11T17:21:42Z\",\r\n    \"updatedAt\": \"2026-05-11T17:21:42Z\"\r\n  }\r\n]"

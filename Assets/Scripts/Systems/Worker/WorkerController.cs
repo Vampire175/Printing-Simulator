@@ -7,16 +7,16 @@ namespace VampireStudios.Systems.Worker
 {
     public class WorkerController : MonoBehaviour
     {
-        private ThirdPersonCharacter character;
         private NPCOrder customer;
         public bool printingDone;
         public string printedFilamentName, printedColor;
         public int printedInfill;
-        private GameObject printedModel;
+
         void Start()
         {
-            character = GetComponent<ThirdPersonCharacter>();
-            character.Move(Vector3.zero, false, false);//Set worker as idle
+            // Optional: a worker without this component just plays its Animator's idle.
+            if (TryGetComponent(out ThirdPersonCharacter character))
+                character.Move(Vector3.zero, false, false);
         }
 
         string CleanString(string input)
@@ -30,42 +30,39 @@ namespace VampireStudios.Systems.Worker
                         .Trim();
         }
 
-        public void TakeOrder(string filamentName,string color, int infill,NPCOrder npc)
+        public void TakeOrder(string filamentName, string color, int infill, NPCOrder npc)
         {
-            customer= npc;
-            FilamentChecker.instance.FindFilament(false, 1, out bool filamentFound, out FilamentData filamentData, CleanString(filamentName), CleanString(color), infill);
-            
-            if (filamentFound == true) {
-                //Accept order and start printing
-                customer.AcceptOrder();
+            customer = npc;
+            filamentName = CleanString(filamentName);
+            color = CleanString(color);
 
-                StartPrint(filamentData, CleanString(filamentName), CleanString(color), infill);
+            var printing = GetComponent<PrintModelForWorker>();
+            bool filamentFound = false;
+            FilamentData filamentData = null;
 
+            if (printing != null && FilamentChecker.instance != null)
+                FilamentChecker.instance.FindFilament(false, 1, out filamentFound, out filamentData, filamentName, color, infill);
 
-        
-            }
-            else
+            if (!filamentFound)
             {
-                //Reject order if filament not found
                 customer.RejectOrder();
+                return;
             }
+
+            customer.AcceptOrder();
+            StartCoroutine(printing.Print(filamentData, filamentName, color, infill, Deliver));
         }
 
-        private void Update()
+        private void Deliver(GameObject model)
         {
-            if (printingDone)
+            if (customer == null)   // the customer left while we were printing
             {
-                printedModel.transform.SetParent(customer.transform);
-                customer.orderDelivered = true;
-                printingDone = false;
+                Destroy(model);
+                return;
             }
 
-        }
-
-        private async void StartPrint(FilamentData filamentData, string filamentName, string color, int infill)
-        {
-            printedModel = await GetComponent<PrintModelForWorker>().StartPrintingAsync(filamentData, CleanString(filamentName), CleanString(color), infill,this);
-            
+            model.transform.SetParent(customer.transform);
+            customer.orderDelivered = true;
         }
     }
 }

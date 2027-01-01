@@ -28,8 +28,7 @@ namespace FirstPersonMobileTools.DynamicFirstPerson
             
             if (Camera.main != null)
                 _camera = Camera.main;
-            else Debug.LogError($"Can't find any main camera in scene!\n(Set your camera tag as MainCamera)", this);
-
+            
             movementController = GetComponent<MovementController>();
             cameraLook = GetComponent<CameraLook>();
             

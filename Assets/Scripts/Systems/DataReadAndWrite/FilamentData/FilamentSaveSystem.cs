@@ -64,7 +64,7 @@ namespace VampireStudios.Systems.Data
         {
             foreach(var item in filamentJsons)
             {
-                var cloudFilaments = new Dictionary<string, object> { { $"filament_{filamentJsons.IndexOf(item)+1}", item } };
+                var cloudFilaments = new Dictionary<string, object> { { $"filament_{filamentJsons.IndexOf(item) + 1}", item } };
                 await CloudSaveService.Instance.Data.Player.SaveAsync(cloudFilaments);
             }
         }
@@ -75,7 +75,7 @@ namespace VampireStudios.Systems.Data
 
             if (!Directory.Exists(dir))
             {
-                Debug.Log("FilamentSaveSystem: No filament directory found, nothing to load.");
+                
                 return;
             }
 
@@ -100,7 +100,7 @@ namespace VampireStudios.Systems.Data
 
                     if (string.IsNullOrEmpty(json))
                     {
-                        Debug.LogWarning($"FilamentSaveSystem: Empty or invalid file skipped: {filePath}");
+                        
                         continue;
                     }
 
@@ -108,7 +108,6 @@ namespace VampireStudios.Systems.Data
 
                     if (!prefabByColor.TryGetValue(targetColor, out GameObject filamentPrefab))
                     {
-                        Debug.LogWarning($"FilamentSaveSystem: Could not find a prefab with color '{targetColor}' in the database.");
                         continue;
                     }
 

@@ -25,6 +25,20 @@ namespace VampireStudios.NPC
 
         public int CurrentRank { get; private set; } = -1; // 0 = first entry (Bronze I)
 
+        public int RankCount => ranks.Length;
+
+        // Reads the points directly, so it works even before LateUpdate has run.
+        public int RankNow() =>
+            int.TryParse(currentPointsText.text, out int points) ? RankFor(points) : Mathf.Max(CurrentRank, 0);
+
+        private int RankFor(int points)
+        {
+            int rank = 0;
+            for (int i = 1; i < ranks.Length; i++)
+                if (points >= ranks[i].pointsNeeded) rank = i;
+            return rank;
+        }
+
         private string shownPoints;
         private Vector3 badgeScale;
 
@@ -36,9 +50,7 @@ namespace VampireStudios.NPC
             shownPoints = currentPointsText.text;
             if (!int.TryParse(shownPoints, out int points) || ranks.Length == 0) return;
 
-            int rank = 0;
-            for (int i = 1; i < ranks.Length; i++)
-                if (points >= ranks[i].pointsNeeded) rank = i;
+            int rank = RankFor(points);
 
             rankNameText.text = ranks[rank].name;
             rankNameText.color = ranks[rank].color;
@@ -54,7 +66,8 @@ namespace VampireStudios.NPC
 
             if (CurrentRank >= 0 && rank > CurrentRank)
             {
-                StopAllCoroutines();
+                VampireStudios.Systems.GameJuice.Cheer("RANK UP!");
+ StopAllCoroutines();
                 StartCoroutine(PopBadge());
             }
             CurrentRank = rank;

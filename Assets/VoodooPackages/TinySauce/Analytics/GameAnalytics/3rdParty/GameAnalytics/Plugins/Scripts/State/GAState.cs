@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using GameAnalyticsSDK.Events;
@@ -19,7 +19,7 @@ namespace GameAnalyticsSDK.State
 			try {
 				_settings = (GameAnalyticsSDK.Setup.Settings)Resources.Load ("GameAnalytics/Settings", typeof(GameAnalyticsSDK.Setup.Settings));
 			} catch (Exception ex) {
-				Debug.Log ("Could not get Settings during event validation \n" + ex.ToString ());
+				Logger.Log("Could not get Settings during event validation \n" + ex.ToString ());
 			}
 
 		}

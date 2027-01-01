@@ -42,12 +42,13 @@ namespace VampireStudios.Systems.SaveAndReadFiles
             SaveFiles.Save(ratingText.text, AllPaths.ratingPath + ".vmbin");
             LeaderboardsMenu.AddScore();
             var cloudrating = new Dictionary<string, object> { { "rating", ratingText.text } };
-            await CloudSaveService.Instance.Data.Player.SaveAsync(cloudrating);
+            try { await CloudSaveService.Instance.Data.Player.SaveAsync(cloudrating); }
+ catch (System.Exception e) { Debug.LogWarning("Cloud save skipped: " + e.Message); }
         }
 
         private void LoadRating()
         {
-            ratingText.text = ReadFiles.Load(AllPaths.ratingPath + ".vmbin");
+            ratingText.text = int.TryParse(ReadFiles.Load(AllPaths.ratingPath + ".vmbin"), out int r) ? r.ToString() : "0";
         }
     }
 }

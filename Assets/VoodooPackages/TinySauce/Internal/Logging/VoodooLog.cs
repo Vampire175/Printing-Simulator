@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 
 namespace Voodoo.Tiny.Sauce.Internal
@@ -18,7 +18,7 @@ namespace Voodoo.Tiny.Sauce.Internal
         public static void Log(string tag, string message)
         {
             if (!Application.isEditor || _logLevel >= VoodooLogLevel.DEBUG)
-                Debug.Log(Format(tag, message));
+                Logger.Log(Format(tag, message));
         }
 
         public static void LogE(string tag, string message)

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 
 public class GAHyperBidIntegration : MonoBehaviour
@@ -12,7 +12,7 @@ public class GAHyperBidIntegration : MonoBehaviour
 #if gameanalytics_hyperbid_enabled && !(UNITY_EDITOR)
         if (_subscribed)
         {
-            Debug.Log("Ignoring duplicate gameanalytics subscription");
+            Logger.Log("Ignoring duplicate gameanalytics subscription");
             return;
         }
 

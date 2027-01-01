@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Runtime.InteropServices;
@@ -331,7 +331,7 @@ namespace GameAnalyticsSDK
         public static void SubscribeMoPubImpressions()
         {
 #if UNITY_EDITOR
-            Debug.Log("subscribeMoPubImpressions()");
+            Logger.Log("subscribeMoPubImpressions()");
 #elif UNITY_IOS || UNITY_ANDROID
             subscribeMoPubImpressions();
 #endif
@@ -341,7 +341,7 @@ namespace GameAnalyticsSDK
         public static void SubscribeFyberImpressions()
         {
 #if UNITY_EDITOR
-            Debug.Log("subscribeFyberImpressions()");
+            Logger.Log("subscribeFyberImpressions()");
 #elif UNITY_IOS || UNITY_ANDROID
             subscribeFyberImpressions();
 #endif
@@ -351,7 +351,7 @@ namespace GameAnalyticsSDK
         public static void SubscribeIronSourceImpressions()
         {
 #if UNITY_EDITOR
-            Debug.Log("subscribeIronSourceImpressions()");
+            Logger.Log("subscribeIronSourceImpressions()");
 #elif UNITY_IOS || UNITY_ANDROID
             subscribeIronSourceImpressions();
 #endif
@@ -361,7 +361,7 @@ namespace GameAnalyticsSDK
         public static void SubscribeTopOnImpressions()
         {
 #if UNITY_EDITOR
-            Debug.Log("subscribeTopOnImpressions()");
+            Logger.Log("subscribeTopOnImpressions()");
 #elif UNITY_IOS || UNITY_ANDROID
             subscribeTopOnImpressions();
 #endif
@@ -371,7 +371,7 @@ namespace GameAnalyticsSDK
         public static void SubscribeMaxImpressions()
         {
 #if UNITY_EDITOR
-            Debug.Log("subscribeMaxImpressions()");
+            Logger.Log("subscribeMaxImpressions()");
 #elif UNITY_IOS || UNITY_ANDROID
             subscribeMaxImpressions();
 #endif
@@ -381,7 +381,7 @@ namespace GameAnalyticsSDK
         public static void SubscribeAequusImpressions()
         {
 #if UNITY_EDITOR
-            Debug.Log("subscribeAequusImpressions()"); 
+            Logger.Log("subscribeAequusImpressions()"); 
 #elif UNITY_IOS || UNITY_ANDROID
             subscribeAequusImpressions();
 #endif
@@ -391,7 +391,7 @@ namespace GameAnalyticsSDK
         public static void SubscribeHyperBidImpressions()
         {
 #if UNITY_EDITOR
-            Debug.Log("subscribeHyperBidImpressions()");
+            Logger.Log("subscribeHyperBidImpressions()");
 #elif UNITY_IOS || UNITY_ANDROID
             subscribeHyperBidImpressions();
 #endif
@@ -402,7 +402,7 @@ namespace GameAnalyticsSDK
         public static void SubscribeAdMobImpressions(string adUnitId, GoogleMobileAds.Api.BannerView bannerView)
         {
 #if UNITY_EDITOR
-            Debug.Log("subscribeAdMobImpressions(adUnitId, bannerView)");
+            Logger.Log("subscribeAdMobImpressions(adUnitId, bannerView)");
 #elif UNITY_IOS || UNITY_ANDROID
             subscribeAdMobImpressions(adUnitId, bannerView);
 #endif
@@ -411,7 +411,7 @@ namespace GameAnalyticsSDK
         public static void SubscribeAdMobImpressions(string adUnitId, GoogleMobileAds.Api.InterstitialAd interstitialAd)
         {
 #if UNITY_EDITOR
-            Debug.Log("subscribeAdMobImpressions(adUnitId, interstitialAd)");
+            Logger.Log("subscribeAdMobImpressions(adUnitId, interstitialAd)");
 #elif UNITY_IOS || UNITY_ANDROID
             subscribeAdMobImpressions(adUnitId, interstitialAd);
 #endif
@@ -420,7 +420,7 @@ namespace GameAnalyticsSDK
         public static void SubscribeAdMobImpressions(string adUnitId, GoogleMobileAds.Api.RewardedAd rewardedAd)
         {
 #if UNITY_EDITOR
-            Debug.Log("subscribeAdMobImpressions(adUnitId, rewardedAd)");
+            Logger.Log("subscribeAdMobImpressions(adUnitId, rewardedAd)");
 #elif UNITY_IOS || UNITY_ANDROID
             subscribeAdMobImpressions(adUnitId, rewardedAd);
 #endif
@@ -429,7 +429,7 @@ namespace GameAnalyticsSDK
         public static void SubscribeAdMobImpressions(string adUnitId, GoogleMobileAds.Api.RewardedInterstitialAd rewardedInterstitialAd)
         {
 #if UNITY_EDITOR
-            Debug.Log("subscribeAdMobImpressions(adUnitId, rewardedInterstitialAd)");
+            Logger.Log("subscribeAdMobImpressions(adUnitId, rewardedInterstitialAd)");
 #elif UNITY_IOS || UNITY_ANDROID
             subscribeAdMobImpressions(adUnitId, rewardedInterstitialAd);
 #endif
@@ -438,7 +438,7 @@ namespace GameAnalyticsSDK
         public static void SubscribeAdMobImpressions(string adUnitId, GoogleMobileAds.Api.AppOpenAd appOpenAd)
         {
             #if UNITY_EDITOR
-                        Debug.Log("subscribeAdMobImpressions(adUnitId, appOpenAd)");
+                        Logger.Log("subscribeAdMobImpressions(adUnitId, appOpenAd)");
             #elif UNITY_IOS || UNITY_ANDROID
                         subscribeAdMobImpressions(adUnitId, appOpenAd);
             #endif

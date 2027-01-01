@@ -11,10 +11,7 @@ namespace VampireStudios.Systems
         
         public void BuyFilament()
         {
-            if (CurrencySystem.coins==100)
-            {
-                TutorialSystem.currentTask++;
-            }
+            
             foreach (var item in websiteScreens)
             {
                 if (item.activeInHierarchy)
@@ -23,6 +20,8 @@ namespace VampireStudios.Systems
                     if (CurrencySystem.coins >= filamentConnector.filamentScriptableObject.price)
                     {
                         SoundManager.PlaySound(SoundType.PurchaseSound);
+ if (!TutorialSystem.isTutorialFinished) TutorialSystem.currentTask++;
+ GameJuice.Cheer("FILAMENT STOCKED!");
                         GameObject filament=filamentConnector.filamentScriptableObject.filamentPrefab;
                         GameObject instantiatedFilament = Instantiate(filament, new Vector3(0, 0, 0), Quaternion.identity);
                         instantiatedFilament.GetComponent<FilamentData>().filamentName = filamentConnector.filamentScriptableObject.filamentName;

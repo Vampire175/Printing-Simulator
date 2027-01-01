@@ -24,7 +24,7 @@ namespace VampireStudios.Systems
                 SaveFiles.Save("100", AllPaths.playerDirectoryPath + "coins.vmbin");
             }
 
-            coins = int.Parse(ReadFiles.Load(AllPaths.playerDirectoryPath + "coins.vmbin"));
+            if (!int.TryParse(ReadFiles.Load(AllPaths.playerDirectoryPath + "coins.vmbin"), out coins)) coins = 0;
         }
 
         private void Update()
@@ -43,7 +43,8 @@ namespace VampireStudios.Systems
         private static async Task SaveCoinsToCloud()
         {
             var cloudCoins = new Dictionary<string, object> { { "coins", coins.ToString() } };
-            await CloudSaveService.Instance.Data.Player.SaveAsync(cloudCoins);
+            try { await CloudSaveService.Instance.Data.Player.SaveAsync(cloudCoins); }
+ catch (System.Exception e) { Debug.LogWarning("Cloud save skipped: " + e.Message); }
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 
 public class GAFyberIntegration
@@ -88,7 +88,7 @@ public class GAFyberIntegration
 #if gameanalytics_fyber_enabled && !(UNITY_EDITOR)
         if (_subscribed)
         {
-            Debug.Log("Ignoring duplicate gameanalytics subscription");
+            Logger.Log("Ignoring duplicate gameanalytics subscription");
             return;
         }
 

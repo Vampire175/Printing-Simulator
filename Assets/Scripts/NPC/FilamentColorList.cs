@@ -32,7 +32,7 @@ namespace VampireStudios.NPC
             }
             else
             {
-                Debug.LogError("Failed to load colors.csv from Addressables: " + colorHandle.OperationException);
+                
                 filamentColors = new List<string>();
             }
             Addressables.Release(colorHandle);
@@ -48,7 +48,7 @@ namespace VampireStudios.NPC
             }
             else
             {
-                Debug.LogError("Failed to load filaments.csv from Addressables: " + filamentHandle.OperationException);
+                
                 filaments = new List<string>();
             }
             Addressables.Release(filamentHandle);

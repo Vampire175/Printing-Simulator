@@ -1,4 +1,4 @@
-﻿#if UNITY_IOS || UNITY_TVOS
+#if UNITY_IOS || UNITY_TVOS
 using System.IO;
 using UnityEditor;
 using UnityEditor.Callbacks;
@@ -26,7 +26,7 @@ namespace Voodoo.Sauce.Internal.IdfaAuthorization
             do
             {
                 text = reader.ReadLine();
-                //Debug.Log(text);
+                //Logger.Log(text);
                 if (text != null)
                     skanIds.Add(text.Split('=')[0]);
             } while (text != null);

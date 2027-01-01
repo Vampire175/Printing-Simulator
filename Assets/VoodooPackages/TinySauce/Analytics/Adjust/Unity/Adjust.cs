@@ -162,7 +162,7 @@ namespace com.adjust.sdk
                     AdjustWindows.OnResume();
                 }
 #else
-                Debug.Log(errorMsgPlatform);
+                Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -175,7 +175,7 @@ namespace com.adjust.sdk
 
             if (adjustConfig == null)
             {
-                Debug.Log("[Adjust]: Missing config to start.");
+                Logger.Log("[Adjust]: Missing config to start.");
                 return;
             }
 
@@ -194,7 +194,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.Start(adjustConfig);
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -207,7 +207,7 @@ namespace com.adjust.sdk
 
             if (adjustEvent == null)
             {
-                Debug.Log("[Adjust]: Missing event to track.");
+                Logger.Log("[Adjust]: Missing event to track.");
                 return;
             }
 #if UNITY_IOS
@@ -217,7 +217,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.TrackEvent(adjustEvent);
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -235,7 +235,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.SetEnabled(enabled);
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -253,7 +253,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             return AdjustWindows.IsEnabled();
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
             return false;
 #endif
         }
@@ -272,7 +272,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.SetOfflineMode(enabled);
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -290,7 +290,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.SetDeviceToken(deviceToken);
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -308,7 +308,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.GdprForgetMe();
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -324,9 +324,9 @@ namespace com.adjust.sdk
 #elif UNITY_ANDROID
             AdjustAndroid.DisableThirdPartySharing();
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Disable third party sharing is only supported for Android and iOS platforms.");
+            Logger.Log("[Adjust]: Disable third party sharing is only supported for Android and iOS platforms.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -344,7 +344,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.AppWillOpenUrl(url);
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -362,7 +362,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.SendFirstPackages();
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -380,7 +380,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.AddSessionPartnerParameter(key, value);
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -398,7 +398,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.AddSessionCallbackParameter(key, value);
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -416,7 +416,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.RemoveSessionPartnerParameter(key);
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -434,7 +434,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.RemoveSessionCallbackParameter(key);
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -452,7 +452,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.ResetSessionPartnerParameters();
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -470,7 +470,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.ResetSessionCallbackParameters();
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -486,9 +486,9 @@ namespace com.adjust.sdk
 #elif UNITY_ANDROID
             AdjustAndroid.TrackAdRevenue(source, payload);
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Ad revenue tracking is only supported for Android and iOS platforms.");
+            Logger.Log("[Adjust]: Ad revenue tracking is only supported for Android and iOS platforms.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -504,9 +504,9 @@ namespace com.adjust.sdk
 #elif UNITY_ANDROID
             AdjustAndroid.TrackAdRevenue(adRevenue);
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Ad revenue tracking is only supported for Android and iOS platforms.");
+            Logger.Log("[Adjust]: Ad revenue tracking is only supported for Android and iOS platforms.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -520,11 +520,11 @@ namespace com.adjust.sdk
 #if UNITY_IOS
             AdjustiOS.TrackAppStoreSubscription(subscription);
 #elif UNITY_ANDROID
-            Debug.Log("[Adjust]: App Store subscription tracking is only supported for iOS platform.");
+            Logger.Log("[Adjust]: App Store subscription tracking is only supported for iOS platform.");
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: App Store subscription tracking is only supported for iOS platform.");
+            Logger.Log("[Adjust]: App Store subscription tracking is only supported for iOS platform.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -536,13 +536,13 @@ namespace com.adjust.sdk
             }
 
 #if UNITY_IOS
-            Debug.Log("[Adjust]: Play Store subscription tracking is only supported for Android platform.");
+            Logger.Log("[Adjust]: Play Store subscription tracking is only supported for Android platform.");
 #elif UNITY_ANDROID
             AdjustAndroid.TrackPlayStoreSubscription(subscription);
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Play Store subscription tracking is only supported for Android platform.");
+            Logger.Log("[Adjust]: Play Store subscription tracking is only supported for Android platform.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -558,9 +558,9 @@ namespace com.adjust.sdk
 #elif UNITY_ANDROID
             AdjustAndroid.TrackThirdPartySharing(thirdPartySharing);
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Third party sharing tracking is only supported for iOS and Android platforms.");
+            Logger.Log("[Adjust]: Third party sharing tracking is only supported for iOS and Android platforms.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -576,9 +576,9 @@ namespace com.adjust.sdk
 #elif UNITY_ANDROID
             AdjustAndroid.TrackMeasurementConsent(measurementConsent);
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Measurement consent tracking is only supported for iOS and Android platforms.");
+            Logger.Log("[Adjust]: Measurement consent tracking is only supported for iOS and Android platforms.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -597,11 +597,11 @@ namespace com.adjust.sdk
             Adjust.authorizationStatusDelegates.Add(statusCallback);
             AdjustiOS.RequestTrackingAuthorizationWithCompletionHandler(sceneName);
 #elif UNITY_ANDROID
-            Debug.Log("[Adjust]: Requesting tracking authorization is only supported for iOS platform.");
+            Logger.Log("[Adjust]: Requesting tracking authorization is only supported for iOS platform.");
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Requesting tracking authorization is only supported for iOS platform.");
+            Logger.Log("[Adjust]: Requesting tracking authorization is only supported for iOS platform.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -615,11 +615,11 @@ namespace com.adjust.sdk
 #if UNITY_IOS
             AdjustiOS.UpdateConversionValue(conversionValue);
 #elif UNITY_ANDROID
-            Debug.Log("[Adjust]: Updating SKAdNetwork conversion value is only supported for iOS platform.");
+            Logger.Log("[Adjust]: Updating SKAdNetwork conversion value is only supported for iOS platform.");
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Updating SKAdNetwork conversion value is only supported for iOS platform.");
+            Logger.Log("[Adjust]: Updating SKAdNetwork conversion value is only supported for iOS platform.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -634,11 +634,11 @@ namespace com.adjust.sdk
             Adjust.skadUpdateConversionValueDelegate = completionCallback;
             AdjustiOS.UpdateConversionValue(conversionValue, sceneName);
 #elif UNITY_ANDROID
-            Debug.Log("[Adjust]: Updating SKAdNetwork conversion value is only supported for iOS platform.");
+            Logger.Log("[Adjust]: Updating SKAdNetwork conversion value is only supported for iOS platform.");
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Updating SKAdNetwork conversion value is only supported for iOS platform.");
+            Logger.Log("[Adjust]: Updating SKAdNetwork conversion value is only supported for iOS platform.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -653,11 +653,11 @@ namespace com.adjust.sdk
             Adjust.skad4UpdateConversionValueDelegate = completionCallback;
             AdjustiOS.UpdateConversionValue(conversionValue, coarseValue, lockWindow, sceneName);
 #elif UNITY_ANDROID
-            Debug.Log("[Adjust]: Updating SKAdNetwork conversion value is only supported for iOS platform.");
+            Logger.Log("[Adjust]: Updating SKAdNetwork conversion value is only supported for iOS platform.");
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Updating SKAdNetwork conversion value is only supported for iOS platform.");
+            Logger.Log("[Adjust]: Updating SKAdNetwork conversion value is only supported for iOS platform.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -671,11 +671,11 @@ namespace com.adjust.sdk
 #if UNITY_IOS
             AdjustiOS.CheckForNewAttStatus();
 #elif UNITY_ANDROID
-            Debug.Log("[Adjust]: Checking for new ATT status is only supported for iOS platform.");
+            Logger.Log("[Adjust]: Checking for new ATT status is only supported for iOS platform.");
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Checking for new ATT status is only supported for iOS platform.");
+            Logger.Log("[Adjust]: Checking for new ATT status is only supported for iOS platform.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -689,13 +689,13 @@ namespace com.adjust.sdk
 #if UNITY_IOS
             return AdjustiOS.GetAppTrackingAuthorizationStatus();
 #elif UNITY_ANDROID
-            Debug.Log("[Adjust]: Error! App tracking authorization status is only supported for iOS platform.");
+            Logger.Log("[Adjust]: Error! App tracking authorization status is only supported for iOS platform.");
             return -1;
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Error! App tracking authorization status is only supported for iOS platform.");
+            Logger.Log("[Adjust]: Error! App tracking authorization status is only supported for iOS platform.");
             return -1;
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
             return -1;
 #endif
         }
@@ -714,7 +714,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             return AdjustWindows.GetAdid();
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
             return string.Empty;
 #endif
         }
@@ -733,7 +733,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             return AdjustWindows.GetAttribution();
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
             return null;
 #endif
         }
@@ -746,15 +746,15 @@ namespace com.adjust.sdk
             }
 
 #if UNITY_IOS
-            Debug.Log("[Adjust]: Error! Windows Advertising ID is not available on iOS platform.");
+            Logger.Log("[Adjust]: Error! Windows Advertising ID is not available on iOS platform.");
             return string.Empty;
 #elif UNITY_ANDROID
-            Debug.Log("[Adjust]: Error! Windows Advertising ID is not available on Android platform.");
+            Logger.Log("[Adjust]: Error! Windows Advertising ID is not available on Android platform.");
             return string.Empty;
 #elif (UNITY_WSA || UNITY_WP8)
             return AdjustWindows.GetWinAdId();
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
             return string.Empty;
 #endif
         }
@@ -769,13 +769,13 @@ namespace com.adjust.sdk
 #if UNITY_IOS
             return AdjustiOS.GetIdfa();
 #elif UNITY_ANDROID
-            Debug.Log("[Adjust]: Error! IDFA is not available on Android platform.");
+            Logger.Log("[Adjust]: Error! IDFA is not available on Android platform.");
             return string.Empty;
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Error! IDFA is not available on Windows platform.");
+            Logger.Log("[Adjust]: Error! IDFA is not available on Windows platform.");
             return string.Empty;
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
             return string.Empty;
 #endif
         }
@@ -790,13 +790,13 @@ namespace com.adjust.sdk
 #if UNITY_IOS
             return AdjustiOS.GetIdfv();
 #elif UNITY_ANDROID
-            Debug.Log("[Adjust]: Error! IDFV is not available on Android platform.");
+            Logger.Log("[Adjust]: Error! IDFV is not available on Android platform.");
             return string.Empty;
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Error! IDFV is not available on Windows platform.");
+            Logger.Log("[Adjust]: Error! IDFV is not available on Windows platform.");
             return string.Empty;
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
             return string.Empty;
 #endif
         }
@@ -815,7 +815,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             return AdjustWindows.GetSdkVersion();
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
             return string.Empty;
 #endif
         }
@@ -829,13 +829,13 @@ namespace com.adjust.sdk
             }
 
 #if UNITY_IOS
-            Debug.Log("[Adjust]: Install referrer is not available on iOS platform.");
+            Logger.Log("[Adjust]: Install referrer is not available on iOS platform.");
 #elif UNITY_ANDROID
             AdjustAndroid.SetReferrer(referrer);
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Error! Install referrer is not available on Windows platform.");
+            Logger.Log("[Adjust]: Error! Install referrer is not available on Windows platform.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -847,15 +847,15 @@ namespace com.adjust.sdk
             }
 
 #if UNITY_IOS
-            Debug.Log("[Adjust]: Google Play Advertising ID is not available on iOS platform.");
+            Logger.Log("[Adjust]: Google Play Advertising ID is not available on iOS platform.");
             onDeviceIdsRead(string.Empty);
 #elif UNITY_ANDROID
             AdjustAndroid.GetGoogleAdId(onDeviceIdsRead);
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Google Play Advertising ID is not available on Windows platform.");
+            Logger.Log("[Adjust]: Google Play Advertising ID is not available on Windows platform.");
             onDeviceIdsRead(string.Empty);
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -867,15 +867,15 @@ namespace com.adjust.sdk
             }
 
 #if UNITY_IOS
-            Debug.Log("[Adjust]: Amazon Advertising ID is not available on iOS platform.");
+            Logger.Log("[Adjust]: Amazon Advertising ID is not available on iOS platform.");
             return string.Empty;
 #elif UNITY_ANDROID
             return AdjustAndroid.GetAmazonAdId();
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Amazon Advertising ID not available on Windows platform.");
+            Logger.Log("[Adjust]: Amazon Advertising ID not available on Windows platform.");
             return string.Empty;
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
             return string.Empty;
 #endif
         }
@@ -890,13 +890,13 @@ namespace com.adjust.sdk
 #if UNITY_IOS
             return AdjustiOS.GetLastDeeplink();
 #elif UNITY_ANDROID
-            Debug.Log("[Adjust]: Error! Last deeplink getter is not available on Android platform.");
+            Logger.Log("[Adjust]: Error! Last deeplink getter is not available on Android platform.");
             return string.Empty;
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Error! Last deeplink getter is not available on Windows platform.");
+            Logger.Log("[Adjust]: Error! Last deeplink getter is not available on Windows platform.");
             return string.Empty;
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
             return string.Empty;
 #endif
         }
@@ -917,18 +917,18 @@ namespace com.adjust.sdk
                 purchase.productId == null ||
                 purchase.receipt == null)
             {
-                Debug.Log("[Adjust]: Invalid App Store purchase parameters.");
+                Logger.Log("[Adjust]: Invalid App Store purchase parameters.");
                 return;
             }
 
             Adjust.verificationInfoDelegate = verificationInfoDelegate;
             AdjustiOS.VerifyAppStorePurchase(purchase, sceneName);
 #elif UNITY_ANDROID
-            Debug.Log("[Adjust]: App Store purchase verification is only supported for iOS platform.");
+            Logger.Log("[Adjust]: App Store purchase verification is only supported for iOS platform.");
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: App Store purchase verification is only supported for iOS platform.");
+            Logger.Log("[Adjust]: App Store purchase verification is only supported for iOS platform.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -942,21 +942,21 @@ namespace com.adjust.sdk
             }
 
 #if UNITY_IOS
-            Debug.Log("[Adjust]: Play Store purchase verification is only supported for Android platform.");
+            Logger.Log("[Adjust]: Play Store purchase verification is only supported for Android platform.");
 #elif UNITY_ANDROID
             if (purchase == null ||
                 purchase.productId == null ||
                 purchase.purchaseToken == null)
             {
-                Debug.Log("[Adjust]: Invalid Play Store purchase parameters.");
+                Logger.Log("[Adjust]: Invalid Play Store purchase parameters.");
                 return;
             }
 
             AdjustAndroid.VerifyPlayStorePurchase(purchase, verificationInfoDelegate);
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Play Store purchase verification is only supported for Android platform.");
+            Logger.Log("[Adjust]: Play Store purchase verification is only supported for Android platform.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -976,9 +976,9 @@ namespace com.adjust.sdk
 #elif UNITY_ANDROID
             AdjustAndroid.ProcessDeeplink(url, resolvedLinkDelegate);
 #elif (UNITY_WSA || UNITY_WP8)
-            Debug.Log("[Adjust]: Deep link processing is only supported for Android and iOS platform.");
+            Logger.Log("[Adjust]: Deep link processing is only supported for Android and iOS platform.");
 #else
-            Debug.Log(errorMsgPlatform);
+            Logger.Log(errorMsgPlatform);
 #endif
         }
 
@@ -992,7 +992,7 @@ namespace com.adjust.sdk
 
             if (Adjust.attributionChangedDelegate == null)
             {
-                Debug.Log("[Adjust]: Attribution changed delegate was not set.");
+                Logger.Log("[Adjust]: Attribution changed delegate was not set.");
                 return;
             }
 
@@ -1009,7 +1009,7 @@ namespace com.adjust.sdk
 
             if (Adjust.eventSuccessDelegate == null)
             {
-                Debug.Log("[Adjust]: Event success delegate was not set.");
+                Logger.Log("[Adjust]: Event success delegate was not set.");
                 return;
             }
 
@@ -1026,7 +1026,7 @@ namespace com.adjust.sdk
 
             if (Adjust.eventFailureDelegate == null)
             {
-                Debug.Log("[Adjust]: Event failure delegate was not set.");
+                Logger.Log("[Adjust]: Event failure delegate was not set.");
                 return;
             }
 
@@ -1043,7 +1043,7 @@ namespace com.adjust.sdk
 
             if (Adjust.sessionSuccessDelegate == null)
             {
-                Debug.Log("[Adjust]: Session success delegate was not set.");
+                Logger.Log("[Adjust]: Session success delegate was not set.");
                 return;
             }
 
@@ -1060,7 +1060,7 @@ namespace com.adjust.sdk
 
             if (Adjust.sessionFailureDelegate == null)
             {
-                Debug.Log("[Adjust]: Session failure delegate was not set.");
+                Logger.Log("[Adjust]: Session failure delegate was not set.");
                 return;
             }
 
@@ -1077,7 +1077,7 @@ namespace com.adjust.sdk
 
             if (Adjust.deferredDeeplinkDelegate == null)
             {
-                Debug.Log("[Adjust]: Deferred deeplink delegate was not set.");
+                Logger.Log("[Adjust]: Deferred deeplink delegate was not set.");
                 return;
             }
 
@@ -1093,7 +1093,7 @@ namespace com.adjust.sdk
 
             if (Adjust.conversionValueUpdatedDelegate == null)
             {
-                Debug.Log("[Adjust]: Conversion value updated delegate was not set.");
+                Logger.Log("[Adjust]: Conversion value updated delegate was not set.");
                 return;
             }
 
@@ -1116,7 +1116,7 @@ namespace com.adjust.sdk
 
             if (Adjust.skad4ConversionValueUpdatedDelegate == null)
             {
-                Debug.Log("[Adjust]: SKAD4 Conversion value updated delegate was not set.");
+                Logger.Log("[Adjust]: SKAD4 Conversion value updated delegate was not set.");
                 return;
             }
 
@@ -1136,7 +1136,7 @@ namespace com.adjust.sdk
 
             if (Adjust.skadUpdateConversionValueDelegate == null)
             {
-                Debug.Log("[Adjust]: SKAD completion delegate was not set.");
+                Logger.Log("[Adjust]: SKAD completion delegate was not set.");
                 return;
             }
 
@@ -1155,7 +1155,7 @@ namespace com.adjust.sdk
 
             if (Adjust.skad4UpdateConversionValueDelegate == null)
             {
-                Debug.Log("[Adjust]: SKAD4 completion delegate was not set.");
+                Logger.Log("[Adjust]: SKAD4 completion delegate was not set.");
                 return;
             }
 
@@ -1174,7 +1174,7 @@ namespace com.adjust.sdk
 
             if (Adjust.authorizationStatusDelegates == null)
             {
-                Debug.Log("[Adjust]: Authorization status delegates were not set.");
+                Logger.Log("[Adjust]: Authorization status delegates were not set.");
                 return;
             }
 
@@ -1194,7 +1194,7 @@ namespace com.adjust.sdk
 
             if (Adjust.verificationInfoDelegate == null)
             {
-                Debug.Log("[Adjust]: Purchase verification info delegate was not set.");
+                Logger.Log("[Adjust]: Purchase verification info delegate was not set.");
                 return;
             }
 
@@ -1211,7 +1211,7 @@ namespace com.adjust.sdk
 
             if (Adjust.deeplinkResolutionDelegate == null)
             {
-                Debug.Log("[Adjust]: Deep link reoslution delegate was not set.");
+                Logger.Log("[Adjust]: Deep link reoslution delegate was not set.");
                 return;
             }
 
@@ -1222,7 +1222,7 @@ namespace com.adjust.sdk
         private static bool IsEditor()
         {
 #if UNITY_EDITOR
-            Debug.Log(errorMsgEditor);
+            Logger.Log(errorMsgEditor);
             return true;
 #else
             return false;
@@ -1243,7 +1243,7 @@ namespace com.adjust.sdk
 #elif (UNITY_WSA || UNITY_WP8)
             AdjustWindows.SetTestOptions(testOptions);
 #else
-            Debug.Log("[Adjust]: Cannot run integration tests. None of the supported platforms selected.");
+            Logger.Log("[Adjust]: Cannot run integration tests. None of the supported platforms selected.");
 #endif
         }
     }

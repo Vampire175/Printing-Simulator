@@ -28,7 +28,9 @@ namespace VampireStudios.NPC
         public GameObject waitingBox;
         private int infillIndex, colorIndex;
         private const int unhappyBelowAccuracy = 50; // below this the customer leaves unhappy
-        private int agreedPrice = -1; // -1 = no bargaining, use the normal price
+        private int agreedPrice = -1;
+ private bool accepted, finished;
+ public bool CanReceive => accepted && !finished; // -1 = no bargaining, use the normal price
 
 
         public void Order()
@@ -48,8 +50,8 @@ namespace VampireStudios.NPC
                     standingAtPlayerDesk = true;
                     SoundManager.PlaySound(SoundType.Order);
                     orderPanel.SetActive(true);
-                    if (CurrencySystem.coins == 100)
-                    {
+                    if (!TutorialSystem.isTutorialFinished) {
+ rawFilamentName = "PLA";
                         filamentName.text = "Filament:-PLA";
                         filamentColor.text = "Color:-Red";
                         orderDetails = $"Order Details:\nFilament: PLA\nColor: Red\nInfill: {infillIndex}%";
@@ -63,7 +65,7 @@ namespace VampireStudios.NPC
                         orderDetails = $"Order Details:\nFilament: {rawFilamentName}\nColor: {FilamentColorList.filamentColors[colorIndex]}\nInfill: {infillIndex}%";
                     }
                     acceptButton.gameObject.SetActive(true);
-                    rejectButton.gameObject.SetActive(true);
+                    rejectButton.gameObject.SetActive(TutorialSystem.isTutorialFinished);
                     acceptButton.onClick.AddListener(OnAcceptClicked);
                     rejectButton.onClick.AddListener(RejectOrder);
                 }
@@ -116,10 +118,13 @@ namespace VampireStudios.NPC
         private void OnDestroy()
         {
             RemoveButtonListeners();
+
+            // The box is freed here, so every way a customer can leave releases it exactly once.
+            if (waitingBox != null) waitingBox.GetComponent<WaitingBox>().isOccupied = false;
         }
 
-        public void AcceptOrder()
-        {
+        public void AcceptOrder() {
+ accepted = true;
             RemoveButtonListeners();
             if (standingAtPlayerDesk)
             {
@@ -158,11 +163,14 @@ namespace VampireStudios.NPC
             timeslider.value--;
         }
 
-        private void AngryMode()
-        {
-
-            if (standingAtPlayerDesk)
-            {
+        private void AngryMode() {
+ finished = true;
+ CancelInvoke(nameof(UpdateTimeSlider));
+ if (standingAtPlayerDesk) {
+ VampireStudios.Systems.GameJuice.Lost();
+ if (timeslider) timeslider.value = timeslider.maxValue;
+ if (timeSliderObj) timeSliderObj.SetActive(false);
+ if (modelReadyText) modelReadyText.SetActive(false);
                 angryModePanel.SetActive(true);
                 HapticFeedback.MediumFeedback();
                 SoundManager.PlaySound(SoundType.Angry);
@@ -183,7 +191,7 @@ namespace VampireStudios.NPC
         {
             angryModePanel.SetActive(false);
             happyModePanel.SetActive(false);
-            image.color = Color.black;
+            if (image) image.color = Color.black;
             TinySauce.TrackCustomEvent("CustomerLeft");
             Destroy(gameObject);
         }
@@ -203,7 +211,10 @@ namespace VampireStudios.NPC
         {
             if (orderDelivered)
             {
-                orderDelivered = false;
+                if (finished) { orderDelivered = false; return; }
+ finished = true;
+ orderDelivered = false; CancelInvoke(nameof(AngryMode));        // delivered, so stop the patience timer
+                CancelInvoke(nameof(UpdateTimeSlider));
                 TinySauce.TrackCustomEvent("OrderCompleted");
                 if (standingAtPlayerDesk)
                 {
@@ -228,7 +239,9 @@ namespace VampireStudios.NPC
 
                     CurrencySystem.instance.UpdateCoins(pay);
                     EarningsProfitLossManager.instance.UpdateEarnings(pay);
-                    if (accuracy < unhappyBelowAccuracy)
+                    VampireStudios.Systems.Business.BusinessManager.OnSale(pay);   // loan repayment
+                    VampireStudios.Systems.GameJuice.Sale(pay, accuracy);
+ if (accuracy < unhappyBelowAccuracy)
                     {
                         AngryMode();
                     }
@@ -242,7 +255,6 @@ namespace VampireStudios.NPC
                     else
                     {
                         Destroy(gameObject);
-                        waitingBox.GetComponent<WaitingBox>().isOccupied = false;
                     }
                 }
                 else
@@ -251,9 +263,6 @@ namespace VampireStudios.NPC
                     AngryMode();
 
                 }
-
-                waitingBox.GetComponent<WaitingBox>().isOccupied = false;
-
 
                 LeaderboardsMenu.AddScore();
             }

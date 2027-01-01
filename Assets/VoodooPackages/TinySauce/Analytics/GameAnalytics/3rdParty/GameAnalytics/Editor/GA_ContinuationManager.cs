@@ -49,7 +49,7 @@ namespace GameAnalyticsSDK
 				{
 					if (!jobIt.Routine.MoveNext()) //movenext is false if coroutine completed
 					{
-                        Debug.Log("GA_ContinuationManager.Update: Routine finished");
+                        Logger.Log("GA_ContinuationManager.Update: Routine finished");
                         jobs.RemoveAt(i);
 					}
 				}

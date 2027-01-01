@@ -64,7 +64,7 @@ namespace VampireStudios.Player
             Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
 
             if (Physics.Raycast(ray, out RaycastHit hit, 8f) &&
-                hit.collider.GetComponent<Interact>().isInteractable)
+                hit.collider.TryGetComponent(out Interact interact) && interact.isInteractable)
             {
                 if (hit.collider.CompareTag("Computer"))
                 {
@@ -77,20 +77,23 @@ namespace VampireStudios.Player
 
                 if (hit.collider.CompareTag("Model"))
                 {
-                    hit.collider.GetComponent<ModelLogic>().PickupModel();
-                    hasModelinHand = true;
-                    model = hit.collider.gameObject;
+                    var picked = hit.collider.gameObject;
+ if (hasModelinHand && model && picked != model) // swap, so a stale print never blocks the hand
+ { model.transform.SetParent(null); model.transform.position = picked.transform.position; }
+ picked.GetComponent<ModelLogic>().PickupModel();
+ hasModelinHand = true;
+ model = picked;
                     
                 }
 
-                if (hit.collider.CompareTag("Customer") && hasModelinHand && canInteractWithCustomer)
-                {
-                    TutorialSystem.currentTask++;
-                    hit.collider.GetComponent<NPCOrder>().orderDelivered = true;
+                if (hit.collider.CompareTag("Customer") && hasModelinHand && canInteractWithCustomer
+ && hit.collider.TryGetComponent(out NPC.NPCOrder order) && order.CanReceive) {
+                    if (!TutorialSystem.isTutorialFinished) TutorialSystem.currentTask++;
+ order.orderDelivered = true;
                     model.transform.SetParent(hit.transform);
                     hasModelinHand= false;
-                    MakeTransparent(model, 0);
-                    model.GetComponent<Collider>().isTrigger = true;
+                    foreach (var r in model.GetComponentsInChildren<Renderer>()) r.enabled = false;
+ foreach (var c in model.GetComponentsInChildren<Collider>()) c.enabled = false;
                 }
             }
         }

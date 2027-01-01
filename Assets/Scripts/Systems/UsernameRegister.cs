@@ -60,7 +60,7 @@ namespace VampireStudios.Systems
             // Release the asset handle to free memory
             Addressables.Release(handle);
 
-            Debug.Log($"Loaded {bannedWords.Count} banned words.");
+            Logger.Log($"Loaded {bannedWords.Count} banned words.");
         }
 
 
@@ -168,7 +168,7 @@ namespace VampireStudios.Systems
             {
                 
                 await Unity.Services.Authentication.AuthenticationService.Instance.DeleteAccountAsync();
-                Debug.Log("Account deleted successfully");
+                Logger.Log("Account deleted successfully");
             }
             catch (Exception ex)
             {

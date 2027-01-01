@@ -17,7 +17,7 @@ namespace Voodoo.Analytics
         public static void Log(string tag, string message)
         {
             if (_logLevel >= AnalyticsLogLevel.DEBUG)
-                Debug.Log(Format(tag, message));
+                Logger.Log(Format(tag, message));
         }
 
         public static void LogE(string tag, string message)

@@ -9,7 +9,7 @@ namespace VampireStudios.Player
         void Update()
         {
             Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
-            Debug.DrawRay(ray.origin, ray.direction, Color.red);
+            
 
             if (Physics.Raycast(ray, out RaycastHit hit, 8f))
             {

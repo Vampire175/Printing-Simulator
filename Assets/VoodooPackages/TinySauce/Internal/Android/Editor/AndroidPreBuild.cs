@@ -66,7 +66,7 @@ namespace Voodoo.Sauce.Internal.Editor
             {
                 try
                 {
-                    Debug.Log($"[TinySauce] Checking Android template file to apply: '{templateFile}'");
+                    Logger.Log($"[TinySauce] Checking Android template file to apply: '{templateFile}'");
                     string content = File.ReadAllText(templateFile);
                     var templateProperties = JsonConvert.DeserializeObject<AndroidTemplateProperties>(content);
                     TemplateProperties.Merge(templateProperties);
@@ -168,7 +168,7 @@ namespace Voodoo.Sauce.Internal.Editor
                 }
 
                 content = content.Replace("**BUILD_SCRIPT_DEPS**", $"{dependency}\n\t\t\t**BUILD_SCRIPT_DEPS**");
-                Debug.Log($"[VoodooSauce] Add dependency to {GradleTemplateFilePathHelper.BASE_PROJECT_TEMPLATE_GRADLE_FILE_NAME}: '{dependency}'");
+                Logger.Log($"[VoodooSauce] Add dependency to {GradleTemplateFilePathHelper.BASE_PROJECT_TEMPLATE_GRADLE_FILE_NAME}: '{dependency}'");
             }
 
             foreach (string repository in TemplateProperties.baseProjectTemplate.repositories)
@@ -180,7 +180,7 @@ namespace Voodoo.Sauce.Internal.Editor
                 }
 
                 content = content.Replace("**ARTIFACTORYREPOSITORY**", $"**ARTIFACTORYREPOSITORY**\n\t\t\t{fullRepositoryName}");
-                Debug.Log($"[VoodooSauce] Add repository to {GradleTemplateFilePathHelper.BASE_PROJECT_TEMPLATE_GRADLE_FILE_NAME}: '{repository}'");
+                Logger.Log($"[VoodooSauce] Add repository to {GradleTemplateFilePathHelper.BASE_PROJECT_TEMPLATE_GRADLE_FILE_NAME}: '{repository}'");
             }
 
             string destPath = Path.Combine(Application.dataPath, GradleTemplateFilePathHelper.DestBaseProjectTemplateGradlePath);
@@ -224,7 +224,7 @@ namespace Voodoo.Sauce.Internal.Editor
                 }
 
                 content = content.Replace("**APPLY_PLUGIN**", $"{applyPlugin}\n**APPLY_PLUGIN**");
-                Debug.Log($"[VoodooSauce] Apply to {GradleTemplateFilePathHelper.LAUNCHER_TEMPLATE_GRADLE_FILE_NAME}: '{applyPlugin}'");
+                Logger.Log($"[VoodooSauce] Apply to {GradleTemplateFilePathHelper.LAUNCHER_TEMPLATE_GRADLE_FILE_NAME}: '{applyPlugin}'");
             }
 
             content = content.Replace("**APPLY_PLUGIN**", "");
@@ -237,7 +237,7 @@ namespace Voodoo.Sauce.Internal.Editor
                 }
 
                 content = content.Replace("**CONFIGURATIONS**", $"{configuration}\n**CONFIGURATIONS**");
-                Debug.Log($"[VoodooSauce] Apply to {GradleTemplateFilePathHelper.LAUNCHER_TEMPLATE_GRADLE_FILE_NAME}: '{configuration}'");
+                Logger.Log($"[VoodooSauce] Apply to {GradleTemplateFilePathHelper.LAUNCHER_TEMPLATE_GRADLE_FILE_NAME}: '{configuration}'");
             }
 
             content = content.Replace("**CONFIGURATIONS**", "");
@@ -251,7 +251,7 @@ namespace Voodoo.Sauce.Internal.Editor
                 }
 
                 packagingOptionsContents = $"\t\t{packagingOption}\n{packagingOptionsContents}";
-                Debug.Log(
+                Logger.Log(
                     $"[VoodooSauce] Apply to {GradleTemplateFilePathHelper.LAUNCHER_TEMPLATE_GRADLE_FILE_NAME} (packagingOptions): '{packagingOption}'");
             }
 
@@ -288,7 +288,7 @@ namespace Voodoo.Sauce.Internal.Editor
                 }
 
                 content = $"{content}\n{property}";
-                Debug.Log($"[VoodooSauce] Apply to {GradleTemplateFilePathHelper.GRADLE_TEMPLATE_PROPERTIES_FILE_NAME}: '{property}'");
+                Logger.Log($"[VoodooSauce] Apply to {GradleTemplateFilePathHelper.GRADLE_TEMPLATE_PROPERTIES_FILE_NAME}: '{property}'");
             }
 
             string destPath = Path.Combine(Application.dataPath, GradleTemplateFilePathHelper.DestGradleTemplatePropertiesPath);
@@ -302,7 +302,7 @@ namespace Voodoo.Sauce.Internal.Editor
             string sourcePath = Path.Combine(Application.dataPath, GradleTemplateFilePathHelper.SourceSettingsGradleTemplatePath);
             if (File.Exists(sourcePath) == false)
             {
-                Debug.Log("[VoodooSauce] No settings gradle for update");
+                Logger.Log("[VoodooSauce] No settings gradle for update");
                 return;
             }
 
@@ -317,7 +317,7 @@ namespace Voodoo.Sauce.Internal.Editor
                 }
 
                 content = content.Replace("**ARTIFACTORYREPOSITORY**", $"**ARTIFACTORYREPOSITORY**\n\t\t\t{fullRepositoryName}");
-                Debug.Log($"[VoodooSauce] Add repository to {GradleTemplateFilePathHelper.SETTINGS_GRADLE_TEMPLATE_FILE_NAME}: '{repository}'");
+                Logger.Log($"[VoodooSauce] Add repository to {GradleTemplateFilePathHelper.SETTINGS_GRADLE_TEMPLATE_FILE_NAME}: '{repository}'");
             }
 
             string destPath = Path.Combine(Application.dataPath, GradleTemplateFilePathHelper.DestSettingsGradleTemplatePath);

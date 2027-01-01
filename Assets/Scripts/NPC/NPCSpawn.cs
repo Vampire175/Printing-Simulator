@@ -45,7 +45,7 @@ namespace VampireStudios.NPC
         private void Update()
         {
 
-            if (int.Parse(rating.text) == 0 && !firstCustomerSpawned)
+            if (int.TryParse(rating.text, out int startRating) && startRating == 0 && !firstCustomerSpawned)
             {
                 Invoke(nameof(Spawn), 10f);
                 firstCustomerSpawned = true;
@@ -93,11 +93,15 @@ namespace VampireStudios.NPC
         [ContextMenu("Spawn NPC")]
         public void Spawn()
         {
+            // No customers while the shop is closed for an unpaid bill.
+            if (VampireStudios.Systems.Business.BusinessManager.IsShopClosed) return;
+
             int filamentIndex = Random.Range(0, FilamentColorList.filaments.Count);
 
             string rawFilamentName = CleanString(FilamentColorList.filaments[filamentIndex]);
 
-            if (PriceSetter.GetMarketPrice(rawFilamentName) < PriceManager.GetPrice(rawFilamentName))
+            int market = PriceSetter.GetMarketPrice(rawFilamentName); // 0 = not downloaded (offline)
+ if (TutorialSystem.isTutorialFinished && market > 0 && market < PriceManager.GetPrice(rawFilamentName))
             {
 
                 return; // Skip spawning if the market price is lower than the set price
@@ -110,7 +114,7 @@ namespace VampireStudios.NPC
 
                 if (waitingBoxesNO.Count <= 0)
                 {
-                    Debug.Log("No empty waiting boxes available.");
+                    
                     return;
                 }
 
@@ -129,7 +133,8 @@ namespace VampireStudios.NPC
                     npc.GetComponent<Interact>().isInteractable = false;
                 }
 
-                // Set up the movement target
+                if (!npc.GetComponent<NPCPolish>()) npc.AddComponent<NPCPolish>();
+ // Set up the movement target
                 npc.GetComponent<NPCController>().target = targetBox.transform;
 
                 // Pass down UI data to the NPC's order script

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 using GameAnalyticsSDK.Utilities;
@@ -40,7 +40,7 @@ public class GAMaxIntegration
 #if gameanalytics_max_enabled && !(UNITY_EDITOR)
         if (_subscribed)
         {
-            Debug.Log("Ignoring duplicate gameanalytics subscription");
+            Logger.Log("Ignoring duplicate gameanalytics subscription");
             return;
         }
 

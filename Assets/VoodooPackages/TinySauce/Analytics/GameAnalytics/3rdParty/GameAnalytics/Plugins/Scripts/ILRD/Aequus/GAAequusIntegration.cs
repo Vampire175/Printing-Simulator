@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 using GameAnalyticsSDK.Utilities;
@@ -33,7 +33,7 @@ public class GAAequusIntegration
 #if gameanalytics_aequus_enabled && !(UNITY_EDITOR)
         if (_subscribed)
         {
-            Debug.Log("Ignoring duplicate gameanalytics subscription");
+            Logger.Log("Ignoring duplicate gameanalytics subscription");
             return;
         }
 
