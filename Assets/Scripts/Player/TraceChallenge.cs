@@ -9,7 +9,14 @@ namespace VampireStudios.Player
 {
     public class TraceChallenge : MonoBehaviour
     {
-        public enum Shape { Circle, Square, Triangle, Star, Heart, Custom }
+        // New shapes go at the end, because the scene saves these as numbers.
+        public enum Shape { Circle, Square, Triangle, Star, Heart, Custom, Diamond, Hexagon, Cross, Arrow, Lightning }
+
+        // One more VIP design unlocks at each rank above the first, in this order.
+        public static readonly Shape[] VipShapes = { Shape.Heart, Shape.Diamond, Shape.Hexagon, Shape.Cross, Shape.Arrow, Shape.Lightning };
+        const float vipChance = 0.15f;
+        const int vipPay = 3;
+        public int PayMultiplier { get; private set; } = 1;
 
         static TraceChallenge instance;
         public static TraceChallenge Instance
@@ -166,6 +173,7 @@ namespace VampireStudios.Player
             hasOrder = true;
             shape = ShapeForProduct(productIndex);
             difficulty = CurrentDifficulty();
+            RollVip();
             ResetDrawingState();
             RefreshNowOrLater();
         }
@@ -174,6 +182,7 @@ namespace VampireStudios.Player
         public void ClearOrder()
         {
             hasOrder = false;
+            PayMultiplier = 1;
             ResetDrawingState();
             RefreshNowOrLater();
         }
@@ -213,6 +222,19 @@ namespace VampireStudios.Player
             if (hasOrder) BuildGuide(); else ShowIdle();
         }
 
+        void RollVip()
+        {
+            PayMultiplier = 1;
+            if (!VampireStudios.Systems.TutorialSystem.isTutorialFinished) return;
+            if (rankSystem == null) rankSystem = FindFirstObjectByType<RankSystem>(FindObjectsInactive.Include);
+            if (rankSystem == null) return;
+            int unlocked = Mathf.Min(rankSystem.RankNow(), VipShapes.Length);
+            if (unlocked <= 0 || UnityEngine.Random.value >= vipChance) return;
+            shape = VipShapes[UnityEngine.Random.Range(0, unlocked)];
+            PayMultiplier = vipPay;
+            VampireStudios.Systems.GameJuice.Cheer($"VIP DESIGN: {shape.ToString().ToUpper()}  x{vipPay} PAY!");
+        }
+
         float CurrentDifficulty()
         {
             if (testDifficulty >= 0f) return testDifficulty;
@@ -228,7 +250,7 @@ namespace VampireStudios.Player
             pad.enabled = true;
             pad.SetGuide(trace);
             SetOrderUi(true);
-            Say("Trace the shape, then press Done");
+            Say(PayMultiplier > 1 ? $"VIP {shape}: pays x{PayMultiplier}. Trace it, then press Done" : "Trace the shape, then press Done");
         }
 
         // No active order: blank locked pad, no trace, no buttons
@@ -455,6 +477,14 @@ namespace VampireStudios.Player
             return s;
         }
 
+        // x,y pairs in units of the shape size
+        static List<Vector2> ShapePoints(float size, params float[] xy)
+        {
+            var list = new List<Vector2>();
+            for (int i = 0; i + 1 < xy.Length; i += 2) list.Add(new Vector2(xy[i], xy[i + 1]) * size);
+            return list;
+        }
+
         List<Vector2> BuildTrace()
         {
             float size = EffectiveSize();
@@ -482,6 +512,22 @@ namespace VampireStudios.Player
                         float y = 13f * Mathf.Cos(t) - 5f * Mathf.Cos(2 * t) - 2f * Mathf.Cos(3 * t) - Mathf.Cos(4 * t);
                         pts.Add(new Vector2(x, y) * size / 17f);
                     }
+                    break;
+                case Shape.Diamond:
+                    pts.AddRange(ShapePoints(size, 0f, 1f, -0.7f, 0f, 0f, -1f, 0.7f, 0f));
+                    break;
+                case Shape.Hexagon:
+                    for (int i = 0; i < 6; i++) pts.Add(Polar(i * 60f, size));
+                    break;
+                case Shape.Cross:
+                    pts.AddRange(ShapePoints(size, -0.33f, 1f, 0.33f, 1f, 0.33f, 0.33f, 1f, 0.33f, 1f, -0.33f, 0.33f, -0.33f,
+                        0.33f, -1f, -0.33f, -1f, -0.33f, -0.33f, -1f, -0.33f, -1f, 0.33f, -0.33f, 0.33f));
+                    break;
+                case Shape.Arrow:
+                    pts.AddRange(ShapePoints(size, 0f, 1f, 0.9f, 0.1f, 0.35f, 0.1f, 0.35f, -1f, -0.35f, -1f, -0.35f, 0.1f, -0.9f, 0.1f));
+                    break;
+                case Shape.Lightning:
+                    pts.AddRange(ShapePoints(size, 0.15f, 1f, -0.6f, -0.1f, -0.05f, -0.1f, -0.25f, -1f, 0.6f, 0.2f, 0.05f, 0.2f, 0.5f, 1f));
                     break;
                 case Shape.Custom:
                     pts.AddRange(customPoints);

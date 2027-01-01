@@ -24,7 +24,7 @@ namespace VampireStudios.Systems.Worker
             printer.isPrinting = true;
             printer.CalculateCosts();   // workers use electricity too
 
-            yield return new WaitForSeconds(printer.printingTime);
+            yield return new WaitForSeconds(printer.PrintDuration);
 
             GameObject printedModel = new GameObject("Worker Print");
             ModelLogic model = printedModel.AddComponent<ModelLogic>();

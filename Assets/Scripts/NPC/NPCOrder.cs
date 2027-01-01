@@ -29,6 +29,7 @@ namespace VampireStudios.NPC
         private int infillIndex, colorIndex;
         private const int unhappyBelowAccuracy = 50; // below this the customer leaves unhappy
         private int agreedPrice = -1;
+        private int payMultiplier = 1;              // above 1 for VIP designs
  private bool accepted, finished;
  public bool CanReceive => accepted && !finished; // -1 = no bargaining, use the normal price
 
@@ -129,7 +130,11 @@ namespace VampireStudios.NPC
             if (standingAtPlayerDesk)
             {
                 TinySauce.TrackCustomEvent("OrderAccepted");
-                if (TraceChallenge.Instance != null) TraceChallenge.Instance.SetOrder(imageIndex); // player must draw this product's trace
+                if (TraceChallenge.Instance != null)
+                {
+                    TraceChallenge.Instance.SetOrder(imageIndex); // player must draw this product's trace
+                    payMultiplier = TraceChallenge.Instance.PayMultiplier;
+                }
                 image = imageShowingTab.GetComponent<RawImage>();
                 image.color = Color.white;
 
@@ -233,7 +238,7 @@ namespace VampireStudios.NPC
                     // The customer judges the model: rating and money are reduced by its accuracy
                     int accuracy = Mathf.Clamp(model.accuracy, 0, 100);
                     float fullPrice = agreedPrice >= 0 ? agreedPrice : ListPrice();
-                    int pay = Mathf.RoundToInt(fullPrice * accuracy / 100f);
+                    int pay = Mathf.RoundToInt(fullPrice * accuracy / 100f) * payMultiplier;
                     gameObject.GetComponent<RatingSystem>().Rate(true, model.time, model.quality, accuracy);
                     TinySauce.OnUpgradeEvent("Coins", pay);
 

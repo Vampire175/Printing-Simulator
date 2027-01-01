@@ -14,6 +14,11 @@ namespace VampireStudios.Systems
         [SerializeField] private GameObject npcDataObject;
         public int printingTime = 60, printingQuality = 1;
         public bool isPrinting = false;
+
+        [Tooltip("Real print seconds = printingTime x this. printingTime still decides upgrades, rating and electricity.")]
+        [SerializeField, Range(0.1f, 1f)] private float printDurationScale = 0.35f;
+        private const int printsBeforeRepair = 5;
+        public int PrintDuration => Mathf.Max(1, Mathf.RoundToInt(printingTime * printDurationScale));
         public CashCounterManager npcData;
         public int index = 0;
         private int totalprints = 0;
@@ -119,30 +124,12 @@ namespace VampireStudios.Systems
                 SaveProperties();
             return true;
         }
-        private bool IsNumeric(string str)
-        {
-            if (str == "0")
-            {
-                return false;
-            }
-            try
-            {
-                str = str.Trim();
-                int foo = int.Parse(str);
-                return (true);
-            }
-            catch (FormatException)
-            {
-                // Not a numeric value
-                return (false);
-            }
-        }
-        public bool NeedsRepair => PlayerPrefs.GetInt($"TotalModelsPrinted{index}", 0) >= 5;
+        public bool NeedsRepair => PlayerPrefs.GetInt($"TotalModelsPrinted{index}", 0) >= printsBeforeRepair;
  private void Update() {
             totalprints = PlayerPrefs.GetInt($"TotalModelsPrinted{index}", 0);
 
             // Worker printers have no buttons or repair zone, so every reference is optional.
-            bool needsRepair = IsNumeric((totalprints / 5).ToString());
+            bool needsRepair = totalprints >= printsBeforeRepair;
 
             if (printButton && needsRepair) printButton.GetComponent<Button>().interactable = false;
             if (printerRepairUpgrader) printerRepairUpgrader.SetActive(needsRepair);

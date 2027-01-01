@@ -72,6 +72,8 @@ namespace VampireStudios.Systems.TimeManager
                   
                     TinySauce.TrackCustomEvent("ShopClosed");
                     endDayUI.SetActive(true);
+                    var rankSystem = FindFirstObjectByType<VampireStudios.NPC.RankSystem>(FindObjectsInactive.Include);
+                    VampireStudios.Systems.GameJuice.ShowTomorrow(endDayUI, rankSystem ? rankSystem.NextRankTeaser() : "");
                     int earnings=EarningsProfitLossManager.instance.earnings;
                     int cost=EarningsProfitLossManager.instance.cost;
                     int profit=EarningsProfitLossManager.instance.profit;

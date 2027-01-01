@@ -9,7 +9,7 @@ public class Logger : MonoBehaviour
 #elif UNITY_ANDROID && !UNITY_EDITOR
         // Logging disabled in Android builds.
 #else
-        Debug.Log(logText);
+        
 #endif
     }
 }

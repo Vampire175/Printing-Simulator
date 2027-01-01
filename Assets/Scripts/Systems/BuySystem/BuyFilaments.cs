@@ -17,6 +17,12 @@ namespace VampireStudios.Systems
                 if (item.activeInHierarchy)
                 {
                     FilamentConnector filamentConnector = item.GetComponent<FilamentConnector>();
+                    string wanted = filamentConnector.filamentScriptableObject.filamentName;
+                    if (!VampireStudios.NPC.RankSystem.IsFilamentUnlocked(wanted))
+                    {
+                        GameJuice.Notice($"{wanted} unlocks at {VampireStudios.NPC.RankSystem.FilamentRankName(wanted)}");
+                        continue;
+                    }
                     if (CurrencySystem.coins >= filamentConnector.filamentScriptableObject.price)
                     {
                         SoundManager.PlaySound(SoundType.PurchaseSound);

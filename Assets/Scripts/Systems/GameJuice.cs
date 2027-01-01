@@ -30,7 +30,7 @@ namespace VampireStudios.Systems
             i = this;
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             var c = gameObject.AddComponent<Canvas>();
-            c.renderMode = RenderMode.ScreenSpaceOverlay; c.sortingOrder = 500;
+            c.renderMode = RenderMode.ScreenSpaceOverlay; c.sortingOrder = 3278;
             var scale = gameObject.AddComponent<CanvasScaler>();
             scale.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scale.referenceResolution = new Vector2(1920, 1080); scale.matchWidthOrHeight = 0.5f;
@@ -69,6 +69,39 @@ namespace VampireStudios.Systems
             if (!i) return;
             i.StartCoroutine(i.Float(msg, new Vector2(0, 180), 56, Color.cyan));
             i.Burst(25);
+        }
+
+        // Hides the goal line while a full-screen window is open.
+        public static void ShowGoal(bool show)
+        {
+            if (i && i.hud) i.hud.enabled = show;
+        }
+
+        // A message without confetti, for bad or neutral news.
+        public static void Notice(string msg)
+        {
+            if (i) i.StartCoroutine(i.Float(msg, new Vector2(0, 300), 34, new Color(1f, 0.6f, 0.2f)));
+        }
+
+        // Stays on screen for as long as the panel is open.
+        public static void ShowTomorrow(GameObject panel, string rankTeaser)
+        {
+            if (!i || !panel) return;
+            string msg = $"TOMORROW: {Mathf.Max(1, Target - Done)} more customers for your goal bonus";
+            if (!string.IsNullOrEmpty(rankTeaser)) msg += "\n" + rankTeaser;
+            // The day summary draws above every other canvas, so the text has to be inside it.
+            var label = i.Label(msg, Vector2.zero, 14, Color.cyan);
+            label.transform.SetParent(panel.transform, false);
+            label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(0.5f, 0f);
+            label.rectTransform.anchoredPosition = new Vector2(0, 76);
+            label.GetComponent<Outline>().effectDistance = new Vector2(1, -1);
+            i.StartCoroutine(i.While(panel, label));
+        }
+
+        IEnumerator While(GameObject panel, Text label)
+        {
+            while (panel && panel.activeInHierarchy) yield return null;
+            Destroy(label.gameObject);
         }
 
         public static void Sale(int pay, int accuracy)

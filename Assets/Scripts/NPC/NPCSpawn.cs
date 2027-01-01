@@ -29,6 +29,7 @@ namespace VampireStudios.NPC
         [Header("Spawn Timing")]
         public float minSpawnTime = 4f;
         public float maxSpawnTime = 60f;
+        private float nextPriceNoticeTime;
 
         private List<GameObject> waitingBoxesNO = new List<GameObject>();
         private WaitingBox[] waitingBoxesAll;
@@ -96,15 +97,23 @@ namespace VampireStudios.NPC
             // No customers while the shop is closed for an unpaid bill.
             if (VampireStudios.Systems.Business.BusinessManager.IsShopClosed) return;
 
-            int filamentIndex = Random.Range(0, FilamentColorList.filaments.Count);
-
-            string rawFilamentName = CleanString(FilamentColorList.filaments[filamentIndex]);
+            // Customers only order filaments the player's rank has unlocked
+            var available = FilamentColorList.filaments.FindAll(f => RankSystem.IsFilamentUnlocked(CleanString(f)));
+            if (available.Count == 0) return;
+            string rawFilamentName = CleanString(available[Random.Range(0, available.Count)]);
 
             int market = PriceSetter.GetMarketPrice(rawFilamentName); // 0 = not downloaded (offline)
  if (TutorialSystem.isTutorialFinished && market > 0 && market < PriceManager.GetPrice(rawFilamentName))
             {
 
-                return; // Skip spawning if the market price is lower than the set price
+                // Skip spawning if the market price is lower than the set price, and say why
+                SearchForBoxes();
+                if (waitingBoxesNO.Count > 0 && Time.time >= nextPriceNoticeTime)
+                {
+                    nextPriceNoticeTime = Time.time + 30f;
+                    VampireStudios.Systems.GameJuice.Notice($"Customer left: your {rawFilamentName} price is too high");
+                }
+                return;
 
             }
             else

@@ -47,14 +47,14 @@ namespace VampireStudios.Systems
             {
                 data.gameObject.transform.localPosition = new Vector3(295.391998f, 3.13499999f, 147.110001f);
                 data.gameObject.transform.localRotation = Quaternion.Euler(53.3060226f, 270, 90.0000153f);
-                slider.maxValue = TableDataManager.printers[tableid].printingTime;
+                slider.maxValue = TableDataManager.printers[tableid].PrintDuration;
                 slider.value = 0;
                 InvokeRepeating(nameof(UpdatePrintingUI), 0, 1);
             }
 
             TableDataManager.printers[tableid].isPrinting = true;
             TableDataManager.printers[tableid].CalculateCosts();
-            Invoke(nameof(PrintingComplete), TableDataManager.printers[tableid].printingTime);
+            Invoke(nameof(PrintingComplete), TableDataManager.printers[tableid].PrintDuration);
             
             
             filamentNameGiven = filamentName;

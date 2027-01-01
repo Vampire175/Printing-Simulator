@@ -37,7 +37,7 @@ namespace VampireStudios.Systems.Business
             root.transform.SetParent(transform, false);
             var canvas = root.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 450;  // above the computer, below GameJuice and the day summary
+            canvas.sortingOrder = 3277; // above the HUD (money is 3275), below GameJuice, NoInternet and the day summary
             var scaler = root.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280, 720);
@@ -65,6 +65,7 @@ namespace VampireStudios.Systems.Business
             nextCheck = Time.unscaledTime + 0.25f;
 
             if (redDot) redDot.SetActive(b.HasBill);
+            GameJuice.ShowGoal(!app.activeSelf && !report.activeSelf);
             RefreshHud();
 
             // Rebuild only when something changed, so taps are never swallowed.
